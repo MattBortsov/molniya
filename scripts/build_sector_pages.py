@@ -171,18 +171,12 @@ def render_nav_html(active_item: str = "", asset_prefix: str = "", beta_cta: boo
     blog_active = ' aria-current="page"' if active_item == "blog" else ''
     pricing_active = ' aria-current="page"' if active_item == "pricing" else ''
     about_active = ' aria-current="page"' if active_item == "about" else ''
-    cta_href = "/#beta" if beta_cta else "https://t.me/molniya_tex"
-    cta_attrs = "" if beta_cta else ' target="_blank" rel="noopener"'
-    cta_label = "Бета-тест" if beta_cta else "Подписаться"
-    cta_mobile_label = "Участвовать в бета-тесте" if beta_cta else "Подписаться в мессенджере"
-    cta_nav_icon = ('<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-                    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                    '<path d="M5 12h14m-6-6 6 6-6 6"/></svg>' if beta_cta else
-                    '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"></path></svg>')
-    cta_mobile_icon = ('<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-                       'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                       '<path d="M5 12h14m-6-6 6 6-6 6"/></svg>' if beta_cta else
-                       '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"></path></svg>')
+    cta_href = "/#beta"
+    cta_attrs = ""
+    cta_label = "Получить доступ"
+    cta_mobile_label = "Получить тестовый доступ"
+    cta_nav_icon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>'
+    cta_mobile_icon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>'
 
     return f'''      <!-- NAV -->
       <nav class="mt-nav">
@@ -264,9 +258,9 @@ def render_nav_html(active_item: str = "", asset_prefix: str = "", beta_cta: boo
 def render_sticky_cta_html() -> str:
     """Render the sticky floating CTA button across all pages."""
     return '''    <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>'''
 
 
@@ -287,7 +281,7 @@ def render_footer_nav_html() -> str:
               <a class="mt-footer-link" href="/#features">Функции</a>
               <a class="mt-footer-link" href="/pricing">Тарифы</a>
               <a class="mt-footer-link" href="/about">О компании</a>
-              <a class="mt-footer-link" href="/#beta">Бета-тестирование</a>
+              <a class="mt-footer-link" href="/#beta">Тестовый доступ</a>
               <a class="mt-footer-link" href="/blog">Блог</a>
             </div>
             <div class="mt-footer-nav-group">
@@ -376,7 +370,7 @@ def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikid
             <div class="mt-footer-brand">
               <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
             </div>
-            <p class="mt-footer-sub">Заряжает ваш бизнес на генерацию заработка</p>
+            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
             <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
           </div>
 {footer_nav_html}
@@ -433,7 +427,7 @@ def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikid
             <div class="mt-footer-brand">
               <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
             </div>
-            <p class="mt-footer-sub">Заряжает ваш бизнес на генерацию заработка</p>
+            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
             <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
           </div>
 {footer_nav_html}
@@ -490,7 +484,7 @@ def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikid
             <div class="mt-footer-brand">
               <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
             </div>
-            <p class="mt-footer-sub">Заряжает ваш бизнес на генерацию заработка</p>
+            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
             <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
           </div>
 {footer_nav_html}
@@ -505,7 +499,7 @@ def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikid
         <div class="mt-footer-showcase">
           <div class="mt-footer-intro">
             <div class="mt-footer-signup">
-              <h2 id="beta-title">Попробуйте Молнию <em>в своём бизнесе</em></h2>
+              <h2 id="beta-title">Больше времени на бизнес. <em>Начните с тестового доступа.</em></h2>
               <form class="mt-lead-form mt-footer-beta-form" data-lead-form data-lead-source="beta">
                 <div class="mt-lead-fields">
                   <label class="mt-lead-field" for="beta-name">Имя<input id="beta-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
@@ -514,16 +508,16 @@ def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikid
                 </div>
                 <div class="mt-lead-honeypot" aria-hidden="true"><label for="beta-website">Сайт</label><input id="beta-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
                 <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-                <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Подать заявку на бета-тестирование</button>
+                <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить тестовый доступ</button>
                 <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
               </form>
             </div>
             <div class="mt-footer-process">
-              <p class="mt-footer-process-intro">Дадим тестовый доступ, проведём демонстрацию и поможем настроить Молнию.</p>
+              <p class="mt-footer-process-intro">Попробуйте Молнию 14 дней бесплатно. Покажем продукт на ваших задачах и поможем с настройкой.</p>
               <ol>
-                <li><span>01</span><div><strong>Начинаем вместе</strong><p>Покажем продукт и поможем настроить его под ваши задачи.</p></div></li>
-                <li><span>02</span><div><strong>Вы работаете — мы слушаем</strong><p>Пользуйтесь Молнией в реальной работе. Мы изучаем технические логи и созваниваемся 1–2 раза в неделю на 15–30 минут: что удобно, что мешает, чего не хватает.</p></div></li>
-                <li><span>03</span><div><strong>Помогаем и улучшаем</strong><p>Отвечаем на вопросы, исправляем ошибки и даём небольшой бонус за найденные баги.</p></div></li>
+                <li><span>01</span><div><strong>Покажем на ваших задачах</strong><p>Разберём, как вы принимаете клиентов, ведёте расписание и рассчитываетесь с командой. Покажем эти сценарии в Молнии.</p></div></li>
+                <li><span>02</span><div><strong>Поможем запустить работу</strong><p>Настроим услуги, расписание и роли сотрудников. Поможем перенести данные из текущего сервиса.</p></div></li>
+                <li><span>03</span><div><strong>Останемся на связи</strong><p>Пробуйте Молнию в реальной работе. Поможем команде освоиться, ответим на вопросы и учтём обратную связь.</p></div></li>
               </ol>
             </div>
           </div>
@@ -547,7 +541,7 @@ def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikid
             <div class="mt-footer-brand">
               <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
             </div>
-            <p class="mt-footer-sub">Заряжает ваш бизнес на генерацию заработка</p>
+            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
             <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
           </div>
 {footer_nav_html}
@@ -564,7 +558,7 @@ def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikid
             <div class="mt-footer-brand">
               <img class="mt-footer-brand-logo" src="{logo_path}" width="327" height="96" alt="Молния Тех">
             </div>
-            <p class="mt-footer-sub">Заряжает ваш бизнес на генерацию заработка</p>
+            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
             <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
           </div>
 {footer_nav_html}
@@ -592,7 +586,7 @@ def render_lead_form_html(source: str, title_html: str, description: str) -> str
             </div>
             <div class="mt-lead-honeypot" aria-hidden="true"><label for="lead-website">Сайт</label><input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-            <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить бесплатный доступ</button>
+            <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить тестовый доступ</button>
             <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -743,7 +737,7 @@ def build_auto_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -791,7 +785,7 @@ def build_auto_page() -> str:
                 <span class="mt-facet-note">нормочасы и % за смену в телефоне</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Сезон</span>
+                <span class="mt-facet-name mt-facet-name--soon">AI & Сезон · скоро</span>
                 <span class="mt-facet-note">прогноз очередей и динамический прайс</span>
               </li>
             </ul>
@@ -1112,9 +1106,9 @@ def build_auto_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -1242,7 +1236,7 @@ def build_detailing_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -1593,9 +1587,9 @@ def build_detailing_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -1751,7 +1745,7 @@ def build_beauty_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -1799,7 +1793,7 @@ def build_beauty_page() -> str:
                 <span class="mt-facet-note">списание красителей и расходников</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Возвраты</span>
+                <span class="mt-facet-name mt-facet-name--soon">AI & Возвраты · скоро</span>
                 <span class="mt-facet-note">Напоминания в мессенджер и повторные визиты</span>
               </li>
             </ul>
@@ -2166,9 +2160,9 @@ def build_beauty_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -2319,7 +2313,7 @@ def build_barbershop_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -2670,9 +2664,9 @@ def build_barbershop_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -2823,7 +2817,7 @@ def build_nails_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -3174,9 +3168,9 @@ def build_nails_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -3327,7 +3321,7 @@ def build_massage_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -3678,9 +3672,9 @@ def build_massage_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -3831,7 +3825,7 @@ def build_brows_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -4182,9 +4176,9 @@ def build_brows_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -4335,7 +4329,7 @@ def build_epilation_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -4686,9 +4680,9 @@ def build_epilation_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -4816,7 +4810,7 @@ def build_tattoo_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -5167,9 +5161,9 @@ def build_tattoo_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -5291,7 +5285,7 @@ def build_health_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -5339,7 +5333,7 @@ def build_health_page() -> str:
                 <span class="mt-facet-note">сдельная оплата за прием и процедуры</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Профилактика</span>
+                <span class="mt-facet-name mt-facet-name--soon">AI & Профилактика · скоро</span>
                 <span class="mt-facet-note">Напоминания в мессенджер и повторные визиты</span>
               </li>
             </ul>
@@ -5720,9 +5714,9 @@ def build_health_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -5872,7 +5866,7 @@ def build_spaces_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -5920,7 +5914,7 @@ def build_spaces_page() -> str:
                 <span class="mt-facet-note">учет предоплат, залогов и оборудования</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Комьюнити</span>
+                <span class="mt-facet-name mt-facet-name--soon">AI & Комьюнити · скоро</span>
                 <span class="mt-facet-note">Напоминания в мессенджер и повторные брони</span>
               </li>
             </ul>
@@ -6322,9 +6316,9 @@ def build_spaces_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -6474,7 +6468,7 @@ def build_photostudios_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -6522,7 +6516,7 @@ def build_photostudios_page() -> str:
                 <span class="mt-facet-note">учет приборов, насадок, фонов и гримёрных мест</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Напоминания</span>
+                <span class="mt-facet-name mt-facet-name--soon">AI & Напоминания · скоро</span>
                 <span class="mt-facet-note">автосообщения в мессенджер с кодом двери и правилами</span>
               </li>
             </ul>
@@ -6843,9 +6837,9 @@ def build_photostudios_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -6995,7 +6989,7 @@ def build_cleaning_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -7043,7 +7037,7 @@ def build_cleaning_page() -> str:
                 <span class="mt-facet-note">прозрачный процент клинерам за каждый заказ</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Напоминания</span>
+                <span class="mt-facet-name mt-facet-name--soon">AI & Напоминания · скоро</span>
                 <span class="mt-facet-note">автосообщения клиентам о выезде бригады и оценка</span>
               </li>
             </ul>
@@ -7396,9 +7390,9 @@ def build_cleaning_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -7549,7 +7543,7 @@ def build_psychologist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -7918,9 +7912,9 @@ def build_psychologist_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -8071,7 +8065,7 @@ def build_psychotherapist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -8432,9 +8426,9 @@ def build_psychotherapist_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -8585,7 +8579,7 @@ def build_stretching_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -8954,9 +8948,9 @@ def build_stretching_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -9109,7 +9103,7 @@ def build_yoga_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -9478,9 +9472,9 @@ def build_yoga_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -9518,7 +9512,7 @@ def build_thanks_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -9570,9 +9564,9 @@ def build_thanks_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -9663,7 +9657,7 @@ def build_start_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -9714,7 +9708,7 @@ def build_start_page() -> str:
                   </div>
                   <div class="mt-lead-honeypot" aria-hidden="true"><label for="lead-website">Сайт</label><input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
                   <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-                  <button class="mt-btn mt-btn-cta mt-lead-submit mt-start-submit" type="submit">Получить бесплатный доступ</button>
+                  <button class="mt-btn mt-btn-cta mt-lead-submit mt-start-submit" type="submit">Получить тестовый доступ</button>
                   <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
                 </form>
               </div>
@@ -9738,9 +9732,9 @@ def build_start_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -9897,7 +9891,7 @@ def build_calendar_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -10338,9 +10332,9 @@ def build_calendar_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -10498,7 +10492,7 @@ def build_inn_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -10934,9 +10928,9 @@ def build_inn_page() -> str:
     </div>
 
     <!-- sticky mobile telegram CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -11094,7 +11088,7 @@ def build_margin_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -11619,9 +11613,9 @@ def build_margin_page() -> str:
     </div>
 
     <!-- sticky mobile telegram CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -11778,7 +11772,7 @@ def build_carwash_weather_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -12189,9 +12183,9 @@ def build_carwash_weather_page() -> str:
     </div>
 
     <!-- sticky mobile telegram CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -12346,7 +12340,7 @@ def build_qr_page() -> str:
   <meta name="twitter:description" content="{html.escape(description)}">
   <meta name="twitter:image" content="https://molniya-tech.ru/assets/img/logo/molniya-logo-horizontal.svg">
 
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
   {json_ld_str}
   </script>
@@ -12958,7 +12952,7 @@ def build_salary_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -13504,9 +13498,9 @@ def build_salary_page() -> str:
     </div>
 
     <!-- sticky mobile telegram CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -13657,7 +13651,7 @@ def build_education_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -13705,7 +13699,7 @@ def build_education_page() -> str:
                 <span class="mt-facet-note">сдельная ставка за ученика или группу</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Забота</span>
+                <span class="mt-facet-name mt-facet-name--soon">AI & Забота · скоро</span>
                 <span class="mt-facet-note">Напоминания в мессенджер об уроках и продлениях</span>
               </li>
             </ul>
@@ -14051,9 +14045,9 @@ def build_education_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -14181,7 +14175,7 @@ def build_dance_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -14532,9 +14526,9 @@ def build_dance_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -14662,7 +14656,7 @@ def build_kids_center_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -15013,9 +15007,9 @@ def build_kids_center_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -15165,7 +15159,7 @@ def build_pets_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -15213,7 +15207,7 @@ def build_pets_page() -> str:
                 <span class="mt-facet-note">сдельный расчет % от услуг с вычетом косметики</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Забота</span>
+                <span class="mt-facet-name mt-facet-name--soon">AI & Забота · скоро</span>
                 <span class="mt-facet-note">Напоминания в мессенджер о повторной стрижке через 4 недели</span>
               </li>
             </ul>
@@ -15536,9 +15530,9 @@ def build_pets_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -15688,7 +15682,7 @@ def build_repair_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -16059,9 +16053,9 @@ def build_repair_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -16079,7 +16073,7 @@ def build_pricing_page() -> str:
     footer_html = render_footer_html(asset_prefix="", pricing_variant=True)
 
     title = "Тарифы CRM Молния — 3 000 ₽/мес | Честные цены без переплат за мастеров"
-    description = "Прозрачные тарифы CRM Молния для сферы услуг. Базовый тариф 3 000 ₽/мес включает журнал визитов, онлайн-запись, базу клиентов и лояльность без доплат за сотрудников (до 1000 мастеров). Подключаемые блоки: ЗП, склад, аналитика, ИИ, CRM, касса."
+    description = "Прозрачные тарифы CRM Молния для сферы услуг. Базовый тариф 3 000 ₽/мес включает журнал визитов, онлайн-запись, базу клиентов и лояльность без доплат за сотрудников (до 1000 мастеров). Подключаемые блоки: ЗП, склад, аналитика, CRM и касса. AI-ассистент — в разработке."
     canonical = "https://molniya-tech.ru/pricing"
 
     faq_items = [
@@ -16093,7 +16087,7 @@ def build_pricing_page() -> str:
         },
         {
             "q": "Как работают подключаемые блоки (ЗП, склад, аналитика, ИИ, CRM, касса)?",
-            "a": "Молния построена по модульной архитектуре: вы платите только за то, что реально используете. Если вам нужен автоматический расчет сдельной зарплаты мастеров, складской учет с автосписанием по техкартам, управленческая аналитика, ИИ-ассистент, CRM-автоворонки или интеграция с онлайн-кассой 54-ФЗ — нужный блок активируется в один клик."
+            "a": "Молния построена по модульной архитектуре: вы платите только за то, что реально используете. Если вам нужен автоматический расчет сдельной зарплаты мастеров, складской учет с автосписанием по техкартам, управленческая аналитика, CRM-автоворонки или интеграция с онлайн-кассой 54-ФЗ — подберите нужные блоки при подключении. AI-ассистент находится в разработке."
         },
         {
             "q": "Есть ли бесплатный пробный период?",
@@ -16138,7 +16132,7 @@ def build_pricing_page() -> str:
                 {
                     "@type": "Offer",
                     "name": "Подключаемые блоки",
-                    "description": "Зарплата (ЗП), складской учет, аналитика и отчеты, ИИ-ассистент, CRM и автоворонки, касса 54-ФЗ"
+                    "description": "Зарплата (ЗП), складской учет, аналитика и отчеты, CRM и автоворонки, касса 54-ФЗ"
                 }
             ]
         },
@@ -16220,7 +16214,7 @@ def build_pricing_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -16354,15 +16348,15 @@ def build_pricing_page() -> str:
               <div class="mt-module-icon">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
               </div>
-              <h3 class="mt-module-title">ИИ (Искусственный интеллект)</h3>
+              <h3 class="mt-module-title">ИИ · в разработке</h3>
             </div>
-            <p class="mt-module-desc">Умный AI-ассистент для оптимизации расписания, прогнозирования нагрузки и удержания клиентов.</p>
+            <p class="mt-module-desc">Готовим AI-ассистента с подсказками по расписанию, спросу и работе с клиентами.</p>
             <ul class="mt-module-features">
               <li class="mt-module-feature">{check_icon}<span>Предиктивное прогнозирование пиковой загрузки и свободных окон</span></li>
               <li class="mt-module-feature">{check_icon}<span>AI-подсказки по выводу мастеров и специальным предложениям</span></li>
               <li class="mt-module-feature">{check_icon}<span>Автогенерация ответов на отзывы и сервисных сообщений</span></li>
             </ul>
-            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#contact">Подключить</a>
+            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#contact">Узнать о запуске</a>
           </article>
 
           <!-- Module 5: CRM -->
@@ -16531,7 +16525,7 @@ def build_pricing_page() -> str:
               <tr>
                 <td>ИИ-ассистент и предиктивное расписание</td>
                 <td>{table_dash}</td>
-                <td><span class="mt-compare-check">✓ Блок «ИИ»</span></td>
+                <td><span class="mt-compare-check">В разработке</span></td>
               </tr>
               <tr>
                 <td>CRM, сегментация базы и автоворонки возврата</td>
@@ -16579,9 +16573,9 @@ def build_pricing_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -16726,7 +16720,7 @@ def build_dikidi_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -16941,8 +16935,8 @@ def build_dikidi_page() -> str:
           </article>
 
           <article class="mt-overview-card mt-overview-card--featured">
-            <h3>Зарплаты мастеров и <span class="mt-overview-hook">AI-аналитика выручки</span></h3>
-            <p>Любые схемы мотивации: процент от чека за услугу, процент от продажи витрины, оклады, ставка за смену или аренда кресел. Мастера видят свой доход в телефоне, а ИИ прогнозирует выручку и загрузку филиалов.</p>
+            <h3>Расчёты с мастерами и <span class="mt-overview-hook">контроль выручки</span></h3>
+            <p>Любые схемы мотивации: процент от чека за услугу, процент от продажи витрины, оклады, ставка за смену или аренда кресел. Мастера видят свой доход в телефоне, а руководитель — выручку и загрузку филиалов.</p>
             <div class="mt-overview-preview mt-overview-preview--metrics" aria-hidden="true">
               <div class="mt-overview-ui-head"><span>Выработка мастера</span><span>Елена К. (Смена)</span></div>
               <div class="mt-overview-metrics"><span>Услуги<b>40%</b></span><span>Косметика<b>10%</b></span><span>Баланс<b>₽</b></span></div>
@@ -17064,7 +17058,7 @@ def build_dikidi_page() -> str:
                   <span>Боты в мессенджерах 0 ₽</span>
                   <span>Расчёт зарплат</span>
                   <span>Склад и техкарты</span>
-                  <span>AI-аналитика</span>
+                  <span>Аналитика выручки</span>
                 </div>
               </div>
             </div>
@@ -17159,9 +17153,9 @@ def build_dikidi_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -17307,7 +17301,7 @@ def build_yclients_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -17522,8 +17516,8 @@ def build_yclients_page() -> str:
           </article>
 
           <article class="mt-overview-card mt-overview-card--featured">
-            <h3>Зарплаты мастеров и <span class="mt-overview-hook">AI-аналитика выручки</span></h3>
-            <p>Любые схемы мотивации: процент от чека за услугу, процент от продажи витрины, оклады, ставка за смену или аренда кресел. Мастера видят свой доход в телефоне, а ИИ прогнозирует выручку и загрузку филиалов.</p>
+            <h3>Расчёты с мастерами и <span class="mt-overview-hook">контроль выручки</span></h3>
+            <p>Любые схемы мотивации: процент от чека за услугу, процент от продажи витрины, оклады, ставка за смену или аренда кресел. Мастера видят свой доход в телефоне, а руководитель — выручку и загрузку филиалов.</p>
             <div class="mt-overview-preview mt-overview-preview--metrics" aria-hidden="true">
               <div class="mt-overview-ui-head"><span>Выработка мастера</span><span>Елена К. (Смена)</span></div>
               <div class="mt-overview-metrics"><span>Услуги<b>40%</b></span><span>Косметика<b>10%</b></span><span>Баланс<b>₽</b></span></div>
@@ -17650,7 +17644,7 @@ def build_yclients_page() -> str:
                   <span>Боты в мессенджерах 0 ₽</span>
                   <span>Расчёт зарплат</span>
                   <span>Склад и техкарты</span>
-                  <span>AI-аналитика</span>
+                  <span>Аналитика выручки</span>
                 </div>
               </div>
             </div>
@@ -17745,9 +17739,9 @@ def build_yclients_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -17905,7 +17899,7 @@ def build_pricelist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -18479,7 +18473,7 @@ def build_acquiring_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -19217,7 +19211,7 @@ def build_tools_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -19479,7 +19473,7 @@ def build_shifts_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20443,7 +20437,7 @@ def build_about_page() -> str:
     footer_html = render_footer_html(asset_prefix="")
 
     title = "О компании Молния Тех — разработчик CRM платформы для сервисного бизнеса"
-    description = "«Молния Тех» создаёт операционную платформу для сферы услуг. Онлайн-запись, расписание, процессы, склад, расчет зарплат и AI-прогноз бизнеса связаны в одном приложении."
+    description = "«Молния Тех» помогает бизнесу в сфере услуг принимать записи онлайн, управлять загрузкой и сокращать ручную работу. Расписание, клиенты и расчёты с командой в одной CRM."
     canonical = "https://molniya-tech.ru/about"
 
     return f"""<!DOCTYPE html>
@@ -20514,7 +20508,7 @@ def build_about_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20541,7 +20535,7 @@ def build_about_page() -> str:
         <section class="mt-section mt-hero--about mt-reveal" data-screen-label="О компании" data-mt-reveal>
           <div class="mt-about-hero-full">
             <h1 class="mt-about-hero-title">Молния Тех: наводим порядок в операциях сервисного бизнеса</h1>
-            <p class="mt-about-hero-anchor">Онлайн-запись, расписание, процесс работ, склад, расчёт зарплат и AI-прогноз будущего бизнеса связаны в одном приложении.</p>
+            <p class="mt-about-hero-anchor">Принимайте записи онлайн, следите за выполнением работ и рассчитывайтесь с командой в одной системе. Меньше ручных операций — больше времени на клиентов.</p>
             <p class="mt-about-hero-lead">«Молния Тех» создаёт операционно-аналитическую платформу для сервисного бизнеса: автосервисов, детейлинга, салонов красоты, клиник, груминга и аренды пространств. Мы убрали перегруженные меню, зависания и скрытые доплаты за мастеров, чтобы команды управляли записью, процессами и финансами на высокой скорости и с полным контролем.</p>
           </div>
         </section>
@@ -20596,8 +20590,8 @@ def build_about_page() -> str:
               <p>Гибкие сдельные ставки, проценты от услуг и продаж. Прозрачные начисления рассчитываются автоматически за смену.</p>
             </article>
             <article class="mt-overview-card">
-              <h3>AI-прогнозирование <span class="mt-overview-hook">и аналитика</span></h3>
-              <p>Умная оценка плотности загрузки по часам, прогноз выручки и заблаговременное предупреждение о кассовых разрывах.</p>
+              <h3>AI-прогнозирование <span class="mt-overview-hook">— в разработке</span></h3>
+              <p>Развиваем подсказки по спросу, загрузке и выручке на данных бизнеса. Уже сейчас фактические показатели помогают видеть результаты работы.</p>
             </article>
           </div>
         </section>
@@ -20704,7 +20698,7 @@ def build_about_page() -> str:
               </div>
               <div class="mt-lead-honeypot" aria-hidden="true"><label for="about-website">Сайт</label><input id="about-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
               <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-              <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить бесплатный доступ</button>
+              <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить тестовый доступ</button>
               <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -20749,9 +20743,9 @@ def build_about_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -20793,7 +20787,7 @@ def build_404_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20846,9 +20840,9 @@ def build_404_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -20922,7 +20916,7 @@ def build_requisites_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -21106,9 +21100,9 @@ def build_requisites_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -21173,7 +21167,7 @@ def build_privacy_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -21450,9 +21444,9 @@ def build_privacy_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -21522,7 +21516,7 @@ def build_terms_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -21731,9 +21725,9 @@ def build_terms_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -21885,7 +21879,7 @@ def build_trainers_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -22236,9 +22230,9 @@ def build_trainers_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -22390,7 +22384,7 @@ def build_martial_arts_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -22741,9 +22735,9 @@ def build_martial_arts_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -22878,7 +22872,7 @@ def build_quests_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -23216,9 +23210,9 @@ def build_quests_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -23353,7 +23347,7 @@ def build_vr_arena_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -23691,9 +23685,9 @@ def build_vr_arena_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -23828,7 +23822,7 @@ def build_karting_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -24166,9 +24160,9 @@ def build_karting_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -24303,7 +24297,7 @@ def build_anticafe_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -24641,9 +24635,9 @@ def build_anticafe_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -24778,7 +24772,7 @@ def build_saunas_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -25116,9 +25110,9 @@ def build_saunas_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -25253,7 +25247,7 @@ def build_glamping_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -25591,9 +25585,9 @@ def build_glamping_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -25743,7 +25737,7 @@ def build_furniture_cleaning_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -26094,9 +26088,9 @@ def build_furniture_cleaning_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -26230,7 +26224,7 @@ def build_window_cleaning_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -26568,9 +26562,9 @@ def build_window_cleaning_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -26705,7 +26699,7 @@ def build_pest_control_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -27043,9 +27037,9 @@ def build_pest_control_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -27181,7 +27175,7 @@ def build_videopavilion_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -27523,9 +27517,9 @@ def build_videopavilion_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -27661,7 +27655,7 @@ def build_recording_studio_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -28003,9 +27997,9 @@ def build_recording_studio_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
@@ -28141,7 +28135,7 @@ def build_equipment_rental_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261209-offers">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -28483,9 +28477,9 @@ def build_equipment_rental_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
-      Обновления в ТГ-канале
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
     </a>
 
   </div>
