@@ -7,3 +7,19 @@
 })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110503215', 'ym');
 
 ym(110503215, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+
+document.addEventListener('click', function (event) {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest('a[href]');
+    if (!link) return;
+
+    const url = new URL(link.href, window.location.href);
+    if (url.protocol === 'tel:') {
+        ym(110503215, 'reachGoal', 'phone');
+    } else if (url.protocol === 'mailto:') {
+        ym(110503215, 'reachGoal', 'email');
+    } else if (url.protocol === 'tg:' || url.hostname === 't.me' || url.hostname === 'telegram.me') {
+        ym(110503215, 'reachGoal', 'telegram');
+    }
+}, true);
