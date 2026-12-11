@@ -12344,6 +12344,7 @@ def build_qr_page() -> str:
   <script type="application/ld+json">
   {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
 
@@ -22876,6 +22877,7 @@ def build_quests_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -23351,6 +23353,7 @@ def build_vr_arena_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -23826,6 +23829,7 @@ def build_karting_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -24301,6 +24305,7 @@ def build_anticafe_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -24776,6 +24781,7 @@ def build_saunas_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -25251,6 +25257,7 @@ def build_glamping_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -26228,6 +26235,7 @@ def build_window_cleaning_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -26703,6 +26711,7 @@ def build_pest_control_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -27179,6 +27188,7 @@ def build_videopavilion_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -27659,6 +27669,7 @@ def build_recording_studio_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
@@ -28139,6 +28150,7 @@ def build_equipment_rental_page() -> str:
   <script type="application/ld+json">
 {json_ld_str}
   </script>
+  <script src="/metrika.js" defer></script>
 </head>
 <body>
   <div class="mt-page">
