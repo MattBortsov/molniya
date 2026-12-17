@@ -29,7 +29,7 @@ SECTORS = [
         "id": "auto",
         "slug": "auto",
         "title": "Автобизнес",
-        "desc": "Автомойки, детейлинг, автосервисы, шиномонтаж",
+        "desc": "Автомойки, детейлинг, шиномонтаж",
         "icon": '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>',
         "emoji": "🚗",
         "active": True,
@@ -527,7 +527,7 @@ def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikid
               <figcaption><span>01 / Запись</span><strong>Простая Онлайн-запись</strong></figcaption>
             </figure>
             <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/team-auto.webp" alt="Команда автосервиса сверяет рабочее расписание на планшете" width="1536" height="1024" loading="lazy" decoding="async">
+              <img src="/assets/img/footer/team-auto.webp" alt="Команда шиномонтажа и детейлинга сверяет рабочее расписание на планшете" width="1536" height="1024" loading="lazy" decoding="async">
               <figcaption><span>02 / Команда</span><strong>Ясная загрузка дня</strong></figcaption>
             </figure>
             <figure class="mt-footer-photo">
@@ -599,18 +599,18 @@ def build_auto_page() -> str:
     footer_html = render_footer_html(asset_prefix="")
     lead_html = render_lead_form_html(
         "auto",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для детейлинга и автомойки',
-        "Оставьте контакты — поможем настроить журнал постов, акты осмотра кузова с фото дефектов ЛКП и сдельную зарплату мастеров.",
+        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для детейлинга, мойки и шиномонтажа',
+        "Оставьте контакты — поможем настроить журнал постов, акты осмотра кузова и дисков с фото, учёт сезонного хранения шин и сдельную зарплату мастеров.",
     )
 
-    title = "CRM для детейлинга и автомойки: онлайн-запись, боксы и заказ-наряды"
-    description = "Программа для детейлинг-центров и автомоек: онлайн-запись 24/7, осмотр кузова с фото дефектов ЛКП, учет постов и сдельная зарплата мастеров."
+    title = "CRM для детейлинга, автомойки и шиномонтажа: онлайн-запись, посты"
+    description = "Программа для детейлинг-центров, автомоек и шиномонтажей: онлайн-запись 24/7, осмотр кузова и дисков с фото, учет постов, сезонное хранение шин и сдельная зарплата мастеров."
     canonical = "https://molniya-tech.ru/auto"
 
     faq_items = [
         {
-            "q": "Подходит ли программа одновременно для детейлинг-студии и постов автомойки?",
-            "a": "Да. В Молнии можно разделить расписание на сухие посты детейлинга (полировка, химчистка салона, оклейка пленкой на 4–8 часов) и мокрые посты быстрой мойки (экспресс, 3-фазная мойка на 30–60 минут). Каждый пост имеет свои нормативы времени, требования к квалификации мастера и прайс-лист."
+            "q": "Подходит ли программа одновременно для детейлинг-студии, автомойки и шиномонтажа?",
+            "a": "Да. В Молнии можно разделить расписание на сухие посты детейлинга (полировка, химчистка салона, оклейка пленкой на 4–8 часов), мокрые посты автомойки (экспресс, 3-фазная мойка на 30–60 минут) и посты шиномонтажа (переобувка за 30–40 минут по радиусу колёс R13–R22, балансировка и правка дисков). Каждый пост имеет свои нормативы времени, квалификацию мастера и прайс-лист."
         },
         {
             "q": "Как работает цифровой акт осмотра ЛКП и фотофиксация дефектов кузова?",
@@ -621,8 +621,8 @@ def build_auto_page() -> str:
             "a": "В Молнии встроен классификатор кузовов. Вы один раз привязываете длительность и стоимость услуг к классу авто. При онлайн-записи система определяет класс машины и автоматически бронирует в расписании поста слот нужной длины (например, полировка седана — 6 часов, а большого внедорожника — 8 часов)."
         },
         {
-            "q": "Как рассчитывается сдельная зарплата детейлеров, оклейщиков и автомойщиков?",
-            "a": "Для каждого мастера настраивается гибкая схема: процент от чека конкретной категории (например, оклейка 40%, полировка 35%, мойка 30%), фиксированная выплата за операцию или оплата нормочасов. После закрытия заказ-наряда начисленная сумма мгновенно отображается на персональном балансе сотрудника."
+            "q": "Как рассчитывается сдельная зарплата детейлеров, мойщиков и мастеров шиномонтажа?",
+            "a": "Для каждого мастера настраивается гибкая схема: процент от чека конкретной категории (например, оклейка 40%, полировка 35%, шиномонтаж и мойка 30%), фиксированная выплата за операцию или оплата нормочасов. После закрытия заказ-наряда начисленная сумма мгновенно отображается на персональном балансе сотрудника."
         },
         {
             "q": "Как списываются расходные материалы, автохимия и полиуретановые плёнки?",
@@ -647,7 +647,7 @@ def build_auto_page() -> str:
         {
             "@context": "https://schema.org",
             "@type": "SoftwareApplication",
-            "name": "Молния — CRM для детейлинга и автомойки",
+            "name": "Молния — CRM для детейлинга, автомойки и шиномонтажа",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android",
             "offers": {
@@ -677,7 +677,7 @@ def build_auto_page() -> str:
                 {
                     "@type": "ListItem",
                     "position": 3,
-                    "name": "Детейлинг и автобизнес",
+                    "name": "Детейлинг, мойка и шиномонтаж",
                     "item": canonical
                 }
             ]
@@ -762,23 +762,23 @@ def build_auto_page() -> str:
 
         <div class="mt-hero-lead">
           <h1 class="mt-hero-title">
-            CRM для детейлинга,<br><span class="mt-hero-accent">автомойки и автосервиса</span>
+            CRM для детейлинга,<br><span class="mt-hero-accent">автомойки и шиномонтажа</span>
           </h1>
 
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, шахматка боксов, акты приёмки авто с картой сколов и автоматический расчёт сдельной зарплаты мастеров</p>
+              <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, шахматка боксов и постов, акты приёмки авто и дисков с фото, учёт хранения шин и расчёт сдельной зарплаты мастеров</p>
               <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
             </div>
 
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для детейлинга и автобизнеса">
+            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для детейлинга, мойки и шиномонтажа">
               <li class="mt-facet">
                 <span class="mt-facet-name">Боксы и посты</span>
-                <span class="mt-facet-note">запись на полировку, оклейку и мойку</span>
+                <span class="mt-facet-note">полировка, мойка и переобувка без очередей</span>
               </li>
               <li class="mt-facet">
-                <span class="mt-facet-name">Акт осмотра ЛКП</span>
-                <span class="mt-facet-note">фотофиксация сколов со смартфона</span>
+                <span class="mt-facet-name">Акт осмотра</span>
+                <span class="mt-facet-note">фото сколов ЛКП и дисков со смартфона</span>
               </li>
               <li class="mt-facet">
                 <span class="mt-facet-name">Сдельная оплата</span>
@@ -796,7 +796,7 @@ def build_auto_page() -> str:
           <div class="mt-hero-media-motion">
             <a class="mt-tablet" href="/start" aria-label="Быстрый старт: смотреть видео и подключить">
               <span class="mt-tablet-screen">
-                <img class="mt-tablet-img" src="/assets/img/schedule.jpg" alt="Программа для детейлинга и автомойки: расписание боксов и электронный журнал записи" width="1710" height="983" fetchpriority="high">
+                <img class="mt-tablet-img" src="/assets/img/schedule.jpg" alt="Программа для детейлинга, автомойки и шиномонтажа: расписание боксов и электронный журнал записи" width="1710" height="983" fetchpriority="high">
                 <span class="mt-tablet-overlay">
                   <span class="mt-tablet-play-btn" aria-hidden="true">
                     <svg class="mt-tablet-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -840,26 +840,26 @@ def build_auto_page() -> str:
 
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
-              <span class="mt-auto-bay-title">Пост 2 · Оклейка</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--work">В работе</span>
+              <span class="mt-auto-bay-title">Пост 2 · Шиномонтаж</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--work">Переобувка</span>
             </div>
             <div class="mt-auto-car">
               <div>
                 <div class="mt-auto-car-name">BMW X5 (М 777 АА)</div>
-                <div class="mt-auto-car-tier">II класс · Внедорожник</div>
+                <div class="mt-auto-car-tier">R20 · RunFlat + балансировка</div>
               </div>
-              <span class="mt-dropdown-footer-icon">🛡️</span>
+              <span class="mt-dropdown-footer-icon">🛞</span>
             </div>
             <div class="mt-auto-service">
-              <span>Зоны риска в полиуретан</span>
-              <span class="mt-auto-price">48 000 ₽</span>
+              <span>Комплексная замена 4 колёс</span>
+              <span class="mt-auto-price">4 800 ₽</span>
             </div>
           </div>
 
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Пост 3 · Детейлинг-мойка</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Готово к выдаче</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Готово к выдаче</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -879,8 +879,8 @@ def build_auto_page() -> str:
       <!-- AUTO OVERVIEW VALUE GRID -->
       <section class="mt-section mt-section--overview mt-reveal" data-screen-label="Функции для детейлинга" data-mt-reveal>
         <div class="mt-section-head mt-section-head--center">
-          <h2 class="mt-section-title">Управляйте детейлингом и автомойкой <span class="mt-overview-hook">без потерь и рутины в тетрадях</span></h2>
-          <p class="mt-section-sub">Специализированная программа для учета в автобизнесе: электронные заказ-наряды, фиксация дефектов кузова, нормативы по классам авто и сдельные зарплаты без ручного сведения таблиц.</p>
+          <h2 class="mt-section-title">Управляйте детейлингом, мойкой и шиномонтажем <span class="mt-overview-hook">без потерь и рутины в тетрадях</span></h2>
+          <p class="mt-section-sub">Специализированная программа для учета в автобизнесе: электронные заказ-наряды, фиксация дефектов кузова и дисков, нормативы по классам авто и радиусам колёс, сдельные зарплаты без таблиц.</p>
         </div>
 
         <div class="mt-overview-grid">
@@ -957,6 +957,13 @@ def build_auto_page() -> str:
             <div class="mt-subniche-content">
               <div class="mt-subniche-title">Детейлинг-центры и студии автоухода <span class="mt-subniche-arrow">→</span></div>
               <div class="mt-subniche-desc">Онлайн-запись клиентов 24/7, фотофиксация ЛКП со смартфона, учет бронирования пленки и керамики, сдельная оплата детейлеров.</div>
+            </div>
+          </a>
+          <a class="mt-subniche-card" href="/tire-service">
+            <div class="mt-subniche-icon">🛞</div>
+            <div class="mt-subniche-content">
+              <div class="mt-subniche-title">Шиномонтажи и сезонное хранение шин <span class="mt-subniche-arrow">→</span></div>
+              <div class="mt-subniche-desc">Онлайн-запись на переобувку 24/7 без очередей, прайс по радиусу колёс R13–R22 и RunFlat, учёт ячеек хранения и сдельная зарплата мастеров.</div>
             </div>
           </a>
         </div>
@@ -1081,7 +1088,7 @@ def build_auto_page() -> str:
       <!-- AUTO FAQ -->
       <section id="faq" class="mt-section mt-reveal" data-screen-label="Вопросы и ответы" data-mt-reveal>
         <div class="mt-section-head">
-          <h2 class="mt-section-title">Вопросы о программе для детейлинга, автомойки и автосервиса</h2>
+          <h2 class="mt-section-title">Вопросы о программе для детейлинга, автомойки и шиномонтажа</h2>
         </div>
         <div class="mt-before-start-questions">
 {faq_html}
@@ -1582,6 +1589,506 @@ def build_detailing_page() -> str:
         Мы используем файлы cookie и Яндекс.Метрику для аналитики сайта.
         Продолжая пользоваться сайтом, вы соглашаетесь с этим —
         подробнее в <a href="/privacy" class="mt-link-accent">политике конфиденциальности</a>.
+      </p>
+      <button class="mt-btn mt-cookie-accept" type="button" id="mt-cookie-accept">Понятно</button>
+    </div>
+
+    <!-- sticky floating CTA -->
+    <a class="mt-btn mt-btn-sticky" href="/#beta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
+      Получить тестовый доступ
+    </a>
+
+  </div>
+
+  <script src="/script.js?v=20261026-faq12col"></script>
+</body>
+</html>
+'''
+    return page_html
+
+
+def build_tire_service_page() -> str:
+    """Builds the complete tire service and wheel storage micro-landing page matching the canonical design system."""
+    nav_html = render_nav_html(active_item="auto", asset_prefix="")
+    footer_html = render_footer_html(asset_prefix="")
+    lead_html = render_lead_form_html(
+        "tire-service",
+        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для шиномонтажа',
+        "Оставьте контакты — покажем Молнию на примере вашего шиномонтажа, поможем настроить прайс по радиусу колёс R13–R22, запись по постам и учёт сезонного хранения шин.",
+    )
+
+    title = "Программа для шиномонтажа: CRM, онлайн-запись и хранение шин"
+    description = (
+        "CRM и онлайн-запись для шиномонтажа: расписание постов без живых очередей 24/7, прайс по радиусу колёс R13–R22 "
+        "и RunFlat, сезонное хранение шин по ячейкам, фотофиксация дисков и сдельная зарплата мастеров."
+    )
+    canonical = "https://molniya-tech.ru/tire-service"
+
+    faqs = [
+        (
+            "Как клиенты записываются на шиномонтаж онлайн и распределяются по постам?",
+            "Водитель выбирает на странице записи вид работ (сезонная переобувка, балансировка, правка диска, ремонт прокола), радиус колёс от R13 до R22 и удобное окно. Программа бронирует свободный подъёмник или домкратный пост на нужное время и сразу присылает подтверждение в мессенджер.",
+        ),
+        (
+            "Как настроить прайс-лист по радиусу колёс, низкому профилю и шинам RunFlat?",
+            "В каталоге услуг создаются отдельные категории под диаметры R13–R15, R16–R17, R18–R19, R20–R22, а также модификаторы для низкого профиля, RunFlat, датчиков давления TPMS и кроссоверов/внедорожников. При выборе диаметра цена и длительность слота подставляются в запись автоматически без ручного пересчёта на ресепшене.",
+        ),
+        (
+            "Как устроен учёт сезонного хранения шин (шинного отеля)?",
+            "При сдаче комплекта мастер или приёмщик оформляет акт хранения: указывает марку и модель резины, размерность, наличие дисков, остаток протектора, фото состояния и номер стеллажа или ячейки на складе. Все данные привязаны к карточке автомобиля, а перед весенним и осенним сезоном клиенту уходит автоматическое приглашение на переобувку.",
+        ),
+        (
+            "Как защитить шиномонтаж от претензий по царапинам дисков и сорванным болтам?",
+            "Перед началом работ мастер открывает чек-лист приёмки на смартфоне и фотографирует состояние дисков («бордюрную болезнь»), колпачков, секреток и крепёжных гаек. Снимки сохраняются в заказ-наряде со временем фиксации — это снимает спорные вопросы при выдаче машины.",
+        ),
+        (
+            "Как справиться с наплывом записей в пик переобувки весной и осенью?",
+            "Вы можете включать сезонные цены на пиковые даты и вечерние часы, настраивать буфер 5–10 минут на заезд/выезд авто и отслеживать занятость всех постов на одном экране. Если клиент не подтверждает визит или отменяет бронь, окно мгновенно открывается для записи другого водителя.",
+        ),
+        (
+            "Как рассчитывается сдельная зарплата мастеров шиномонтажа?",
+            "Для каждого мастера задаётся индивидуальная ставка: процент от стоимости выполненных работ (например, 30% от переобувки и балансировки, 40% от аргонной сварки и правки дисков) или фиксированная сумма за смену. Выработка начисляется сразу после закрытия наряда, и мастер видит свой баланс в телефоне.",
+        ),
+        (
+            "Как перенести базу клиентов и список комплектов с хранения из Excel или тетради?",
+            "Служба заботы Молнии бесплатно помогает перенести клиентскую базу, госномера автомобилей, прайс-лист по диаметрам и действующие договоры сезонного хранения из таблиц Excel или других программ за 15 минут без остановки работы постов.",
+        ),
+    ]
+
+    faq_html = "\n".join(
+        f'            <details open><summary>{html.escape(q)}</summary><p>{html.escape(a)}</p></details>'
+        for q, a in faqs
+    )
+
+    json_ld = [
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://molniya-tech.ru/"},
+                {"@type": "ListItem", "position": 2, "name": "Автобизнес", "item": "https://molniya-tech.ru/auto"},
+                {"@type": "ListItem", "position": 3, "name": "CRM для шиномонтажа", "item": canonical},
+            ],
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "Молния — программа и CRM для шиномонтажа",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web, iOS, Android, macOS, Windows",
+            "url": canonical,
+            "description": description,
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "RUB",
+                "description": "Бесплатный доступ для настройки записи постов шиномонтажа и хранения шин",
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "ООО «МОЛНИЯ ТЕХ»",
+                "url": "https://molniya-tech.ru",
+            },
+        },
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": a,
+                    },
+                }
+                for q, a in faqs
+            ],
+        },
+    ]
+    json_ld_str = json.dumps(json_ld, ensure_ascii=False).replace("<", "\\u003c")
+
+    page_html = f'''<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(description)}">
+  <link rel="canonical" href="{canonical}">
+  <link rel="alternate" type="application/rss+xml" title="Молния Тех — RSS" href="https://molniya-tech.ru/rss.xml">
+  <meta name="theme-color" content="#FAF7F2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12100E" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/logo/molniya-mark-theme.svg?v=20260930">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/logo/molniya-mark-32.png?v=20260930">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/logo/molniya-mark-mono-white-32.png?v=20260930" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/logo/molniya-mark-180.png?v=20260930">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Молния Тех">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{html.escape(title)}">
+  <meta property="og:description" content="{html.escape(description)}">
+  <meta property="og:url" content="{canonical}">
+  <meta property="og:image" content="https://molniya-tech.ru/assets/img/schedule.jpg">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{html.escape(title)}">
+  <meta name="twitter:description" content="{html.escape(description)}">
+  <meta name="twitter:image" content="https://molniya-tech.ru/assets/img/schedule.jpg">
+
+  <script type="application/ld+json">{json_ld_str}</script>
+
+  <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <script src="/metrika.js" defer></script>
+</head>
+<body>
+
+  <!-- shared SVG gradients used across icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="mtgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2634A"></stop><stop offset="1" stop-color="#B8442E"></stop></linearGradient>
+  </defs></svg>
+
+  <div class="mt-page">
+
+    <!-- background atmosphere -->
+    <div class="mt-atmosphere mt-atmosphere--glow" aria-hidden="true"></div>
+    <div class="mt-atmosphere mt-atmosphere--grid" aria-hidden="true"></div>
+
+    <div class="mt-content">
+
+{nav_html}
+
+      <!-- HERO -->
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+
+        <div class="mt-hero-lead">
+          <h1 class="mt-hero-title">
+            Программа для шиномонтажа:<br><span class="mt-hero-accent">онлайн-запись, посты и хранение шин</span>
+          </h1>
+
+          <div class="mt-hero-bottom">
+            <div class="mt-hero-intro">
+              <p class="mt-hero-sub">Онлайн-запись 24/7 вместо живой очереди, прайс по радиусу колёс R13–R22 и RunFlat, учёт ячеек сезонного хранения шин, фотофиксация дисков и сдельная зарплата мастеров</p>
+              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+            </div>
+
+            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для шиномонтажей">
+              <li class="mt-facet">
+                <span class="mt-facet-name">Посты и подъёмники</span>
+                <span class="mt-facet-note">точная сетка по 30–45 мин без очередей</span>
+              </li>
+              <li class="mt-facet">
+                <span class="mt-facet-name">Радиус R13–R22</span>
+                <span class="mt-facet-note">прайс с доплатой за RunFlat и TPMS</span>
+              </li>
+              <li class="mt-facet">
+                <span class="mt-facet-name">Шинный отель</span>
+                <span class="mt-facet-note">ячейки хранения и напоминание к сезону</span>
+              </li>
+              <li class="mt-facet">
+                <span class="mt-facet-name mt-facet-name--soon">Сдельная оплата</span>
+                <span class="mt-facet-note">процент мастеров и учёт грузиков и вентилей</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="product-preview" class="mt-hero-col mt-hero-col--media">
+          <div class="mt-hero-media-motion">
+            <a class="mt-tablet" href="/start" aria-label="Быстрый старт: смотреть видео и подключить">
+              <span class="mt-tablet-screen">
+                <img class="mt-tablet-img" src="/assets/img/schedule.jpg" alt="Программа для шиномонтажа: расписание постов, подъёмников и сезонное хранение шин" width="1710" height="983" fetchpriority="high">
+                <span class="mt-tablet-overlay">
+                  <span class="mt-tablet-play-btn" aria-hidden="true">
+                    <svg class="mt-tablet-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                  <span class="mt-tablet-play-label">Быстрый старт</span>
+                </span>
+              </span>
+              <img class="mt-tablet-frame" src="/assets/img/ipad-mockup.svg?v=20260925-8" alt="" aria-hidden="true" width="1280" height="950" fetchpriority="high">
+            </a>
+            <p class="mt-hero-media-caption">Электронный журнал шиномонтажа: загрузка постов и подъёмников в реальном времени</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- LIVE BAYS STATUS -->
+      <section class="mt-section mt-reveal" data-screen-label="Загрузка постов шиномонтажа" data-mt-reveal>
+        <div class="mt-section-head mt-section-head--center">
+          <h2 class="mt-section-title">Каждый подъёмник, пост и ячейка хранения <span class="mt-overview-hook">на одном экране</span></h2>
+          <p class="mt-section-sub">Администратор и мастера видят в реальном времени, какой пост свободен, какой диаметр колёс в работе и на каком стеллаже лежит сменный комплект клиента.</p>
+        </div>
+
+        <div class="mt-auto-bays">
+          <div class="mt-auto-bay">
+            <div class="mt-auto-bay-head">
+              <span class="mt-auto-bay-title">Пост 1 · Подъёмник</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--work">Переобувка</span>
+            </div>
+            <div class="mt-auto-car">
+              <div>
+                <div class="mt-auto-car-name">Toyota Camry (А 412 КМ)</div>
+                <div class="mt-auto-car-tier">R18 · Снятие, монтаж, балансировка</div>
+              </div>
+              <span class="mt-dropdown-footer-icon">🛞</span>
+            </div>
+            <div class="mt-auto-service">
+              <span>Комплекс 4 колеса + грузики</span>
+              <span class="mt-auto-price">3 400 ₽</span>
+            </div>
+          </div>
+
+          <div class="mt-auto-bay">
+            <div class="mt-auto-bay-head">
+              <span class="mt-auto-bay-title">Пост 2 · RunFlat и диски</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--work">В работе</span>
+            </div>
+            <div class="mt-auto-car">
+              <div>
+                <div class="mt-auto-car-name">BMW X5 (М 777 АА)</div>
+                <div class="mt-auto-car-tier">R21 · RunFlat + датчики TPMS</div>
+              </div>
+              <span class="mt-dropdown-footer-icon">⚙️</span>
+            </div>
+            <div class="mt-auto-service">
+              <span>Переобувка + выдача из ячейки С-14</span>
+              <span class="mt-auto-price">6 200 ₽</span>
+            </div>
+          </div>
+
+          <div class="mt-auto-bay">
+            <div class="mt-auto-bay-head">
+              <span class="mt-auto-bay-title">Пост 3 · Ремонт и правка</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Готово к выдаче</span>
+            </div>
+            <div class="mt-auto-car">
+              <div>
+                <div class="mt-auto-car-name">Kia Sportage (Е 209 РО)</div>
+                <div class="mt-auto-car-tier">R17 · Боковой порез + правка диска</div>
+              </div>
+              <span class="mt-dropdown-footer-icon">🔧</span>
+            </div>
+            <div class="mt-auto-service">
+              <span>Вулканизация + балансировка</span>
+              <span class="mt-auto-price">2 900 ₽</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIRE SERVICE OVERVIEW VALUE GRID -->
+      <section class="mt-section mt-section--overview mt-reveal" data-screen-label="Функции для шиномонтажа" data-mt-reveal>
+        <div class="mt-section-head mt-section-head--center">
+          <h2 class="mt-section-title">Управляйте шиномонтажом в пик сезона <span class="mt-overview-hook">без хаоса на подъездной площадке</span></h2>
+          <p class="mt-section-sub">Переведите поток машин из живой очереди в управляемую онлайн-запись: точные слоты по постам, автоматический прайс по радиусу, маркировка шин на хранении и быстрый расчёт мастеров.</p>
+        </div>
+
+        <div class="mt-overview-grid">
+          <article class="mt-overview-card">
+            <h3>Прайс и длительность <span class="mt-overview-hook">по радиусу колёс и RunFlat</span></h3>
+            <p>Задайте тарифную матрицу для диаметров R13–R22, внедорожников, низкого профиля и датчиков давления TPMS. При записи клиента система автоматически выставит точную цену и забронирует нужное время на посту.</p>
+            <div class="mt-overview-preview mt-overview-preview--prices" aria-hidden="true">
+              <div class="mt-overview-ui-head"><span>Прайс переобувки</span><span>4 колеса</span></div>
+              <div class="mt-overview-price-row"><span>R16–R17 · Седан</span><strong>2 800 ₽ · 30 мин</strong></div>
+              <div class="mt-overview-price-row"><span>R20–R21 · Кроссовер + RunFlat</span><strong>5 600 ₽ · 45 мин</strong></div>
+              <div class="mt-overview-price-tag">Учёт доплат за профиль и TPMS</div>
+            </div>
+          </article>
+
+          <article class="mt-overview-card">
+            <h3>Учёт сезонного хранения <span class="mt-overview-hook">по стеллажам и ячейкам</span></h3>
+            <p>Храните номер ячейки, марку резины, размерность и фото комплекта прямо в карточке авто. Весной и осенью клиенты заранее получают приглашение достать шины со склада и записаться на удобный день.</p>
+            <div class="mt-overview-preview mt-overview-preview--schedule" aria-hidden="true">
+              <div class="mt-overview-ui-head"><span>Шинный отель</span><span>Стеллаж С</span></div>
+              <div class="mt-overview-calendar"><span>С-14</span><div class="mt-overview-slot">BMW X5 · 275/40 R21 <small>Зима на дисках · До 15.04</small></div><span>С-15</span><div class="mt-overview-slot mt-overview-slot--light">Audi Q7 · 285/45 R20 <small>Резина без дисков · До 01.05</small></div></div>
+            </div>
+          </article>
+
+          <article class="mt-overview-card">
+            <h3>Фотофиксация дисков и болтов <span class="mt-overview-hook">до заезда на пост</span></h3>
+            <p>Мастер за 30 секунд фотографирует со смартфона уже имеющуюся «бордюрку» на дисках, трещины и состояние секреток. Фото прикрепляются к наряду — споров после переобувки больше не возникает.</p>
+            <div class="mt-overview-preview mt-overview-preview--process" aria-hidden="true">
+              <div class="mt-overview-ui-head"><span>Осмотр до работ</span><span>Пост №2</span></div>
+              <div class="mt-overview-stages"><span>Приёмка</span><i></i><span>Монтаж</span><i></i><span>Выдача</span></div>
+              <div class="mt-overview-check">✓ <span>Фото 4 дисков: зафиксирована бордюрка ПП</span></div>
+              <div class="mt-overview-check">✓ <span>Секретка проверена, момент затяжки 120 Н·м</span></div>
+            </div>
+          </article>
+
+          <article class="mt-overview-card">
+            <h3>Автоприглашения к сезону <span class="mt-overview-hook">и статус «Авто готово»</span></h3>
+            <p>Когда выпадает первый снег или теплеет весной, напомните постоянным клиентам записаться первыми без живой очереди. Подтверждения записи и сообщение о готовности уходят в мессенджер за 0 ₽.</p>
+            <div class="mt-overview-preview mt-overview-preview--clients" aria-hidden="true">
+              <div class="mt-overview-ui-head"><span>Уведомления</span><span>Мессенджер · 0 ₽</span></div>
+              <div class="mt-overview-message">
+                Алексей, ваши летние шины из ячейки С-14 уже подготовлены на Пост №2. Ждём вас сегодня к 14:30.
+                <span class="mt-overview-reaction">🛞</span>
+              </div>
+              <div class="mt-overview-client-row"><span>Повторный сезон</span><strong>Запись в 2 клика →</strong></div>
+            </div>
+          </article>
+
+          <article class="mt-overview-card mt-overview-card--featured">
+            <h3>Сдельная зарплата и расходники <span class="mt-overview-hook">без споров в конце смены</span></h3>
+            <p>Мастер отмечает выполненный комплекс и расходники (грузики, вентили, латки, пакеты) прямо с телефона. Программа мгновенно списывает материалы со склада и начисляет процент в баланс смены.</p>
+            <div class="mt-overview-preview mt-overview-preview--metrics" aria-hidden="true">
+              <div class="mt-overview-ui-head"><span>Смена шиномонтажа</span><span>Мастер Денис</span></div>
+              <div class="mt-overview-metrics"><span>Машин<b>14</b></span><span>Ставка<b>35%</b></span><span>К выдаче<b>16 800 ₽</b></span></div>
+              <div class="mt-overview-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-overview-action">
+          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+        </div>
+      </section>
+
+      <!-- TIRE SERVICE JOURNEY -->
+      <section class="mt-section mt-journey" data-screen-label="Путь клиента на шиномонтаже">
+        <div class="mt-section-head mt-section-head--center" data-mt-reveal>
+          <h2 class="mt-section-title">Одна запись на переобувку. <span class="mt-hero-accent">Чёткий ритм без очередей.</span></h2>
+          <p class="mt-section-sub">Посмотрите, как Молния ведёт визит от выбора радиуса колёс на сайте до выдачи машины, размещения старого комплекта на хранение и расчёта с мастером.</p>
+        </div>
+
+        <div class="mt-journey-example" aria-label="Пример прохождения заказа" data-mt-reveal data-mt-delay="80">
+          <span>Пример</span><strong>Сезонная переобувка R21 RunFlat + сдача комплекта на хранение</strong><span>BMW X5 · Пост №2</span>
+        </div>
+
+        <div class="mt-journey-list">
+          <article class="mt-journey-step">
+            <div class="mt-journey-index">01</div>
+            <div class="mt-journey-copy">
+              <span class="mt-journey-actor">Водитель</span>
+              <h3>Онлайн-запись на точное время с выбором диаметра колёс</h3>
+              <p>Клиент открывает ссылку из карт или Telegram, выбирает услугу «Сезонная переобувка R20–R22», отмечает RunFlat и бронирует Пост №2 на 14:30. Система сразу выделяет 45 минут.</p>
+            </div>
+            <div class="mt-journey-proof" aria-label="Пример бронирования">
+              <div class="mt-journey-proof-head">
+                <span class="mt-journey-proof-title">Онлайн-запись</span>
+                <span class="mt-journey-proof-badge">Подтверждена</span>
+              </div>
+              <div class="mt-journey-proof-row"><span>Авто</span><strong>BMW X5 · R21 RunFlat</strong></div>
+              <div class="mt-journey-proof-row"><span>Услуга</span><strong>Снятие, монтаж, балансировка</strong></div>
+              <div class="mt-journey-proof-row"><span>Пост</span><strong>Пост №2 · 14:30 – 15:15</strong></div>
+            </div>
+          </article>
+
+          <article class="mt-journey-step">
+            <div class="mt-journey-index">02</div>
+            <div class="mt-journey-copy">
+              <span class="mt-journey-actor">Склад и приёмка</span>
+              <h3>Выдача летнего комплекта из ячейки и фотофиксация дисков</h3>
+              <p>По номеру ячейки С-14 шины заранее подносят к посту до приезда клиента. Мастер делает 4 фото дисков со смартфона и проверяет секретку до снятия колёс.</p>
+            </div>
+            <div class="mt-journey-proof" aria-label="Приёмка и склад">
+              <div class="mt-journey-proof-head">
+                <span class="mt-journey-proof-title">Ячейка С-14</span>
+                <span class="mt-journey-proof-badge">Подготовлено</span>
+              </div>
+              <div class="mt-journey-proof-row"><span>Комплект</span><strong>275/40 R21 · Протектор 6 мм</strong></div>
+              <div class="mt-journey-proof-row"><span>Фото осмотра</span><strong>4 диска + секретка в карточке</strong></div>
+              <div class="mt-journey-proof-row"><span>Простой поста</span><strong>0 минут ожидания</strong></div>
+            </div>
+          </article>
+
+          <article class="mt-journey-step">
+            <div class="mt-journey-index">03</div>
+            <div class="mt-journey-copy">
+              <span class="mt-journey-actor">Мастер шиномонтажа</span>
+              <h3>Переобувка, учёт расходников и приём зимних шин на хранение</h3>
+              <p>Мастер выполняет перебортировку и балансировку, добавляет в чек 2 вентиля и самоклеящиеся грузики, упаковывает зимний комплект в пакеты и сканирует бирку ячейки С-14.</p>
+            </div>
+            <div class="mt-journey-proof" aria-label="Выполненные работы">
+              <div class="mt-journey-proof-head">
+                <span class="mt-journey-proof-title">Наряд в работе</span>
+                <span class="mt-journey-proof-badge">Пост №2</span>
+              </div>
+              <div class="mt-journey-proof-row"><span>Переобувка R21</span><strong>5 600 ₽</strong></div>
+              <div class="mt-journey-proof-row"><span>Расходники</span><strong>2 вентиля + грузики (600 ₽)</strong></div>
+              <div class="mt-journey-proof-row"><span>Хранение 6 мес</span><strong>Ячейка С-14 обновлена</strong></div>
+            </div>
+          </article>
+
+          <article class="mt-journey-step">
+            <div class="mt-journey-index">04</div>
+            <div class="mt-journey-copy">
+              <span class="mt-journey-actor">Касса и команда</span>
+              <h3>Уведомление о готовности и автоматический расчёт выработки мастера</h3>
+              <p>Клиент получает акт хранения и приглашение забрать авто, оплачивает заказ удобным способом, а мастер видит начисленные 35% в телефоне без вечерних сверок.</p>
+            </div>
+            <div class="mt-journey-proof" aria-label="Закрытие наряда">
+              <div class="mt-journey-proof-head">
+                <span class="mt-journey-proof-title">Смена закрыта</span>
+                <span class="mt-journey-proof-badge">Оплачено</span>
+              </div>
+              <div class="mt-journey-proof-row"><span>Итого чек</span><strong>6 200 ₽ + договор хранения</strong></div>
+              <div class="mt-journey-proof-row"><span>Зарплата мастера</span><strong>Авторасчёт на баланс смены</strong></div>
+              <div class="mt-journey-proof-row"><span>Автонапоминание</span><strong>Запланировано через 5,5 месяцев</strong></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TIRE SERVICE MODEL CASE -->
+      <section class="mt-case-section mt-reveal" data-screen-label="Сценарий автоматизации шиномонтажа" data-mt-reveal>
+        <div class="mt-case-card">
+          <div class="mt-case-header">
+            <div class="mt-case-tag">⚡ Типовой сценарий автоматизации</div>
+            <h2 class="mt-case-title">Шиномонтаж на 3 поста с сезонным хранением шин в период переобувки</h2>
+            <p class="mt-case-quote">
+              При живой очереди на 3 поста в пиковые недели клиенты уезжают, увидев 5–6 машин перед воротами, а мастера теряют до 15 минут на поиск комплекта на складе и спор о цене за RunFlat. Переход на запись по слотам с заранее подготовленным комплектом из ячейки, готовой матрицей R13–R22 и фотофиксацией дисков убирает пустое ожидание у ворот и автоматизирует подсчёт сменных выплат.
+            </p>
+          </div>
+          <div class="mt-case-stats">
+            <div class="mt-case-stat">
+              <span class="mt-case-num">30–45 <small>мин</small></span>
+              <span class="mt-case-label">Чёткий слот на 1 машину по диаметру колёс без толчеи на подъезде</span>
+            </div>
+            <div class="mt-case-stat">
+              <span class="mt-case-num">0 ₽</span>
+              <span class="mt-case-label">За сервисные напоминания в мессенджер о визите и старте сезона переобувки</span>
+            </div>
+            <div class="mt-case-stat">
+              <span class="mt-case-num">100%</span>
+              <span class="mt-case-label">Прозрачность хранения по ячейкам и моментальный расчёт сдельщины мастеров</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIRE SERVICE FAQ -->
+      <section id="faq" class="mt-section mt-reveal" data-screen-label="Вопросы и ответы" data-mt-reveal>
+        <div class="mt-section-head">
+          <h2 class="mt-section-title">Вопросы о программе и онлайн-записи для шиномонтажа</h2>
+        </div>
+        <div class="mt-before-start-questions">
+{faq_html}
+
+        </div>
+      </section>
+
+{lead_html}
+
+{footer_html}
+
+    </div>
+
+    <!-- cookie notice -->
+    <div class="mt-cookie-banner" id="mt-cookie-banner" role="dialog" aria-live="polite">
+      <p class="mt-cookie-text">
+        Мы используем файлы cookie и Яндекс.Метрику для аналитики сайта.
+        Продолжая пользоваться сайтом, вы соглашаетесь с этим —
+        подробнее в <a href="/privacy#cookies" class="mt-link-accent">политике конфиденциальности</a>.
       </p>
       <button class="mt-btn mt-cookie-accept" type="button" id="mt-cookie-accept">Понятно</button>
     </div>
@@ -19940,7 +20447,7 @@ def sync_sitemap():
     subniche_slugs = [
         "photostudios", "videopavilion", "recording-studio", "equipment-rental", "quests", "vr-arena", "karting", "anticafe",
         "saunas", "glamping", "furniture-cleaning", "window-cleaning", "pest-control",
-        "barbershop", "nails", "brows", "epilation", "detailing", "dance", "tattoo", "kids-center", "massage", "stretching", "yoga", "trainers", "martial-arts", "psychologist", "psychotherapist",
+        "barbershop", "nails", "brows", "epilation", "detailing", "tire-service", "dance", "tattoo", "kids-center", "massage", "stretching", "yoga", "trainers", "martial-arts", "psychologist", "psychotherapist",
     ]
     for slug in subniche_slugs:
         loc = f"https://molniya-tech.ru/{slug}"
@@ -19967,6 +20474,13 @@ def sync_sitemap():
 # }
 
 RSS_ITEMS: list[dict[str, Any]] = [
+    {
+        "title": "Программа и онлайн-запись для шиномонтажа и хранения шин",
+        "slug": "tire-service",
+        "description": "CRM для шиномонтажа: онлайн-запись по постам 24/7, прайс по радиусу колёс R13–R22 и RunFlat, учёт ячеек сезонного хранения, фотофиксация дисков и сдельная зарплата мастеров.",
+        "pub_date": datetime(2026, 12, 17, 19, 55, tzinfo=MSK_TZ),
+        "category": "Отрасли",
+    },
     {
         "title": "Онлайн-запись и CRM для детских развивающих центров и клубов",
         "slug": "kids-center",
@@ -20269,9 +20783,9 @@ RSS_ITEMS: list[dict[str, Any]] = [
         "category": "Миграция",
     },
     {
-        "title": "CRM для автобизнеса, детейлинга и автосервисов",
+        "title": "CRM для автобизнеса: детейлинг, автомойки и шиномонтаж",
         "slug": "auto",
-        "description": "Специализированная система для автомоечных комплексов, детейлинг-центров, СТО и шиномонтажей: посты, подъемники, заказ-наряды и учет автозапчастей.",
+        "description": "Специализированная система для детейлинг-центров, автомоечных комплексов и шиномонтажей: запись по постам, акты осмотра с фото, сезонное хранение шин и сдельная зарплата мастеров.",
         "pub_date": datetime(2026, 9, 20, 12, 0, tzinfo=MSK_TZ),
         "category": "Отрасли",
     },
@@ -21984,7 +22498,7 @@ def build_trainers_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">12:00 · Функционал & Кардио · Кор и баланс</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -22489,7 +23003,7 @@ def build_martial_arts_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">16:30 · Татами 1 · Самбо и дзюдо (Дети 8–12 лет)</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Полная группа</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Полная группа</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -22983,7 +23497,7 @@ def build_quests_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">17:00 · «Ограбление банка» + Лаунж</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -23459,7 +23973,7 @@ def build_vr_arena_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">15:15 · Пакет «День рождения» + Лаунж</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -23935,7 +24449,7 @@ def build_karting_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">15:30 · Детский заезд · Рост 120+ см</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -24411,7 +24925,7 @@ def build_anticafe_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Комната «Мафия» · Турнир 12 игроков</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -24887,7 +25401,7 @@ def build_saunas_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Хаммам и спа-зона · Компания 8 человек</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -25363,7 +25877,7 @@ def build_glamping_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">A-frame домик #1 · Компания 6 человек</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Бронь с 17:00</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Бронь с 17:00</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -25866,7 +26380,7 @@ def build_furniture_cleaning_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Бригада 3 · Karcher Puzzi 10/1</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Выезд на адрес</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Выезд на адрес</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -26341,7 +26855,7 @@ def build_window_cleaning_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Мастер Денис Л. · Витрина кофейни (ул. Ленсовета)</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -26817,7 +27331,7 @@ def build_pest_control_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Дезинфектор Роман В. · Ресторан «Мята» (пр. Большевиков)</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -27298,7 +27812,7 @@ def build_videopavilion_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Павильон 2 «Черная студия 60 м² / Подкастная»</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -27779,7 +28293,7 @@ def build_recording_studio_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Подкастная «Podcast Room» · Съемка 3 камеры Sony FX3</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -28260,7 +28774,7 @@ def build_equipment_rental_page() -> str:
           <div class="mt-auto-bay">
             <div class="mt-auto-bay-head">
               <span class="mt-auto-bay-title">Комплект #2 «Свет Aputure + Nanlite» · Бронь на Weekend</span>
-              <span class="mt-auto-bay-status mt-auto-bay-status--ready">Подтверждено</span>
+              <span class="mt-auto-bay-status mt-auto-bay-status--done">Подтверждено</span>
             </div>
             <div class="mt-auto-car">
               <div>
@@ -28583,6 +29097,11 @@ def main():
     detailing_html = build_detailing_page()
     (ROOT_DIR / "detailing.html").write_text(detailing_html, encoding="utf-8")
     print(f"Generated {ROOT_DIR / 'detailing.html'}")
+
+    print("Building sector landing page: /tire-service...")
+    tire_service_html = build_tire_service_page()
+    (ROOT_DIR / "tire-service.html").write_text(tire_service_html, encoding="utf-8")
+    print(f"Generated {ROOT_DIR / 'tire-service.html'}")
 
     print("Building sector landing page: /beauty...")
     beauty_html = build_beauty_page()

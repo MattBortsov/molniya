@@ -5,13 +5,21 @@
     <link>https://molniya-tech.ru</link>
     <description>Платформа для сервисного бизнеса: онлайн-запись, расписание, клиенты, расчет зарплат и бесплатные инструменты для предпринимателей.</description>
     <language>ru-RU</language>
-    <lastBuildDate>Wed, 25 Nov 2026 19:16:39 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 15:56:50 +0300</lastBuildDate>
     <atom:link href="https://molniya-tech.ru/rss.xml" rel="self" type="application/rss+xml" />
     <image>
       <url>https://molniya-tech.ru/assets/img/logo/molniya-mark-180.png</url>
       <title>Молния Тех</title>
       <link>https://molniya-tech.ru</link>
     </image>
+    <item>
+      <title>Программа и онлайн-запись для шиномонтажа и хранения шин</title>
+      <link>https://molniya-tech.ru/tire-service</link>
+      <guid isPermaLink="true">https://molniya-tech.ru/tire-service</guid>
+      <pubDate>Thu, 17 Dec 2026 19:55:00 +0300</pubDate>
+      <category>Отрасли</category>
+      <description><![CDATA[CRM для шиномонтажа: онлайн-запись по постам 24/7, прайс по радиусу колёс R13–R22 и RunFlat, учёт ячеек сезонного хранения, фотофиксация дисков и сдельная зарплата мастеров.]]></description>
+    </item>
     <item>
       <title>Что делать, если мастер увёл клиентов: как защитить базу в сервисном бизнесе</title>
       <link>https://molniya-tech.ru/blog/chto-delat-esli-master-uvel-klientov-iz-salona-ili</link>
@@ -421,12 +429,12 @@
       <description><![CDATA[Быстрый перенос базы клиентов, журнала записей и финансовой истории из YCLIENTS в систему Молния без простоя сервиса и потери клиентов.]]></description>
     </item>
     <item>
-      <title>CRM для автобизнеса, детейлинга и автосервисов</title>
+      <title>CRM для автобизнеса: детейлинг, автомойки и шиномонтаж</title>
       <link>https://molniya-tech.ru/auto</link>
       <guid isPermaLink="true">https://molniya-tech.ru/auto</guid>
       <pubDate>Sun, 20 Sep 2026 12:00:00 +0300</pubDate>
       <category>Отрасли</category>
-      <description><![CDATA[Специализированная система для автомоечных комплексов, детейлинг-центров, СТО и шиномонтажей: посты, подъемники, заказ-наряды и учет автозапчастей.]]></description>
+      <description><![CDATA[Специализированная система для детейлинг-центров, автомоечных комплексов и шиномонтажей: запись по постам, акты осмотра с фото, сезонное хранение шин и сдельная зарплата мастеров.]]></description>
     </item>
     <item>
       <title>CRM для салонов красоты, барбершопов и спа</title>
