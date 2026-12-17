@@ -69,6 +69,7 @@ FORM_NAMES = {
     "tools": "Инструменты для бизнеса — бесплатный доступ",
     "shifts": "Генератор графиков смен — бесплатный доступ",
     "start": "Быстрый старт — заявка на подключение",
+    "blog": "Блог — тестовый доступ",
 }
 SOURCE_PATHS = {
     "home": "/",
@@ -125,6 +126,7 @@ SOURCE_PATHS = {
     "tools": "/tools",
     "shifts": "/tools/shifts",
     "start": "/start",
+    "blog": "/blog",
 }
 
 

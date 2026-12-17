@@ -171,7 +171,7 @@ def render_nav_html(active_item: str = "", asset_prefix: str = "", beta_cta: boo
     blog_active = ' aria-current="page"' if active_item == "blog" else ''
     pricing_active = ' aria-current="page"' if active_item == "pricing" else ''
     about_active = ' aria-current="page"' if active_item == "about" else ''
-    cta_href = "/#beta"
+    cta_href = "#beta"
     cta_attrs = ""
     cta_label = "Получить доступ"
     cta_mobile_label = "Получить тестовый доступ"
@@ -258,7 +258,7 @@ def render_nav_html(active_item: str = "", asset_prefix: str = "", beta_cta: boo
 def render_sticky_cta_html() -> str:
     """Render the sticky floating CTA button across all pages."""
     return '''    <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>'''
@@ -281,7 +281,7 @@ def render_footer_nav_html() -> str:
               <a class="mt-footer-link" href="/#features">Функции</a>
               <a class="mt-footer-link" href="/pricing">Тарифы</a>
               <a class="mt-footer-link" href="/about">О компании</a>
-              <a class="mt-footer-link" href="/#beta">Тестовый доступ</a>
+              <a class="mt-footer-link" href="#beta">Тестовый доступ</a>
               <a class="mt-footer-link" href="/blog">Блог</a>
             </div>
             <div class="mt-footer-nav-group">
@@ -320,288 +320,149 @@ def render_footer_nav_html() -> str:
           </nav>'''
 
 
-def render_footer_html(asset_prefix: str = "", home_variant: bool = False, dikidi_variant: bool = False, yclients_variant: bool = False, pricing_variant: bool = False) -> str:
+def _render_showcase_footer(
+    *,
+    footer_nav_html: str,
+    lead_source: str,
+    title_html: str,
+    submit_label: str,
+    process_intro: str,
+    steps: list[tuple[str, str, str]],
+    team_alt: str = "Команда шиномонтажа и детейлинга сверяет рабочее расписание на планшете",
+) -> str:
+    """Render the unified dark showcase footer with lead form, steps, gallery, and navigation."""
+    safe_source = html.escape(lead_source, quote=True)
+    field_prefix = html.escape(lead_source.replace("_", "-"), quote=True)
+    steps_html = "\n".join(
+        f'                <li><span>{num}</span><div><strong>{html.escape(heading)}</strong><p>{html.escape(desc)}</p></div></li>'
+        for num, heading, desc in steps
+    )
+    return f'''      <!-- FOOTER -->
+      <footer class="mt-footer mt-footer--home" id="beta" aria-labelledby="beta-title">
+        <div class="mt-footer-showcase" id="contact">
+          <div class="mt-footer-intro">
+            <div class="mt-footer-signup">
+              <h2 id="beta-title">{title_html}</h2>
+              <form class="mt-lead-form mt-footer-beta-form" data-lead-form data-lead-source="{safe_source}">
+                <div class="mt-lead-fields">
+                  <label class="mt-lead-field" for="{field_prefix}-name">Имя<input id="{field_prefix}-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
+                  <label class="mt-lead-field" for="{field_prefix}-phone">Телефон<input id="{field_prefix}-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+7 999 123-45-67" required></label>
+                  <label class="mt-lead-field" for="{field_prefix}-email">Почта<input id="{field_prefix}-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
+                </div>
+                <div class="mt-lead-honeypot" aria-hidden="true"><label for="{field_prefix}-website">Сайт</label><input id="{field_prefix}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
+                <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">{html.escape(submit_label)}</button>
+                <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
+              </form>
+            </div>
+            <div class="mt-footer-process">
+              <p class="mt-footer-process-intro">{html.escape(process_intro)}</p>
+              <ol>
+{steps_html}
+              </ol>
+            </div>
+          </div>
+          <div class="mt-footer-gallery" aria-label="Молния в работе сервисного бизнеса">
+            <figure class="mt-footer-photo">
+              <img src="/assets/img/footer/booking.webp" alt="Администратор встречает клиента и проверяет запись на планшете" width="1536" height="1024" loading="lazy" decoding="async">
+              <figcaption><span>01 / Запись</span><strong>Простая Онлайн-запись</strong></figcaption>
+            </figure>
+            <figure class="mt-footer-photo">
+              <img src="/assets/img/footer/team-auto.webp" alt="{html.escape(team_alt, quote=True)}" width="1536" height="1024" loading="lazy" decoding="async">
+              <figcaption><span>02 / Команда</span><strong>Ясная загрузка дня</strong></figcaption>
+            </figure>
+            <figure class="mt-footer-photo">
+              <img src="/assets/img/footer/insights-studio.webp" alt="Владелица студии занятий просматривает рабочие показатели за ноутбуком" width="1536" height="1024" loading="lazy" decoding="async">
+              <figcaption><span>03 / Показатели</span><strong>Данные для роста</strong></figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="mt-footer-inner">
+          <div class="mt-footer-brand-col">
+            <div class="mt-footer-brand">
+              <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
+            </div>
+            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
+            <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
+          </div>
+{footer_nav_html}
+        </div>
+        <div class="mt-footer-bottom">
+          <p class="mt-footer-copy">© 2026 ООО «МОЛНИЯ ТЕХ»</p>
+        </div>
+      </footer>'''
+
+
+def render_footer_html(
+    asset_prefix: str = "",
+    home_variant: bool = False,
+    dikidi_variant: bool = False,
+    yclients_variant: bool = False,
+    pricing_variant: bool = False,
+    lead_source: str = "beta",
+) -> str:
+    """Render the unified showcase footer across every page of the site."""
     footer_nav_html = render_footer_nav_html()
     if pricing_variant:
-        return f'''      <!-- FOOTER -->
-      <footer class="mt-footer mt-footer--home" id="contact" aria-labelledby="contact-title">
-        <div class="mt-footer-showcase">
-          <div class="mt-footer-intro">
-            <div class="mt-footer-signup">
-              <h2 id="contact-title">Подключите Молнию <em>на выгодных условиях</em></h2>
-              <form class="mt-lead-form mt-footer-beta-form" data-lead-form data-lead-source="pricing">
-                <div class="mt-lead-fields">
-                  <label class="mt-lead-field" for="pricing-name">Имя<input id="pricing-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
-                  <label class="mt-lead-field" for="pricing-phone">Телефон<input id="pricing-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+7 999 123-45-67" required></label>
-                  <label class="mt-lead-field" for="pricing-email">Почта<input id="pricing-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
-                </div>
-                <div class="mt-lead-honeypot" aria-hidden="true"><label for="pricing-website">Сайт</label><input id="pricing-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-                <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-                <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Подключить бесплатно</button>
-                <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
-              </form>
-            </div>
-            <div class="mt-footer-process">
-              <p class="mt-footer-process-intro">14 дней бесплатного доступа. Бесплатно перенесём базу из любой системы за 15 минут.</p>
-              <ol>
-                <li><span>01</span><div><strong>Быстрый старт за 15 минут</strong><p>Поможем настроить услуги, графики мастеров и онлайн-запись.</p></div></li>
-                <li><span>02</span><div><strong>14 дней без оплаты</strong><p>Тестируйте тариф «Бизнес» в реальной работе без ограничений и без ввода карты.</p></div></li>
-                <li><span>03</span><div><strong>Экономия с первого дня</strong><p>Бесплатные Боты в мессенджерах вместо SMS и никаких доплат за каждого нового мастера.</p></div></li>
-              </ol>
-            </div>
-          </div>
-          <div class="mt-footer-gallery" aria-label="Молния в работе сервисного бизнеса">
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/booking.webp" alt="Администратор встречает клиента и проверяет запись на планшете" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>01 / Запись</span><strong>Простая Онлайн-запись</strong></figcaption>
-            </figure>
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/team-auto.webp" alt="Команда сервиса сверяет рабочее расписание на планшете" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>02 / Команда</span><strong>Ясная загрузка дня</strong></figcaption>
-            </figure>
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/insights-studio.webp" alt="Владелица студии занятий просматривает рабочие показатели за ноутбуком" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>03 / Показатели</span><strong>Данные для роста</strong></figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="mt-footer-inner">
-          <div class="mt-footer-brand-col">
-            <div class="mt-footer-brand">
-              <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
-            </div>
-            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
-            <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
-          </div>
-{footer_nav_html}
-        </div>
-        <div class="mt-footer-bottom">
-          <p class="mt-footer-copy">© 2026 ООО «МОЛНИЯ ТЕХ»</p>
-        </div>
-      </footer>'''
+        return _render_showcase_footer(
+            footer_nav_html=footer_nav_html,
+            lead_source="pricing",
+            title_html="Подключите Молнию <em>на выгодных условиях</em>",
+            submit_label="Подключить бесплатно",
+            process_intro="14 дней бесплатного доступа. Бесплатно перенесём базу из любой системы за 15 минут.",
+            steps=[
+                ("01", "Быстрый старт за 15 минут", "Поможем настроить услуги, графики мастеров и онлайн-запись."),
+                ("02", "14 дней без оплаты", "Тестируйте тариф «Бизнес» в реальной работе без ограничений и без ввода карты."),
+                ("03", "Экономия с первого дня", "Бесплатные Боты в мессенджерах вместо SMS и никаких доплат за каждого нового мастера."),
+            ],
+            team_alt="Команда сервиса сверяет рабочее расписание на планшете",
+        )
     if yclients_variant:
-        return f'''      <!-- FOOTER -->
-      <footer class="mt-footer mt-footer--home" id="contact" aria-labelledby="contact-title">
-        <div class="mt-footer-showcase">
-          <div class="mt-footer-intro">
-            <div class="mt-footer-signup">
-              <h2 id="contact-title">Получите 3 месяца бесплатно <em>при переходе с YCLIENTS</em></h2>
-              <form class="mt-lead-form mt-footer-beta-form" data-lead-form data-lead-source="yclients">
-                <div class="mt-lead-fields">
-                  <label class="mt-lead-field" for="yclients-name">Имя<input id="yclients-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
-                  <label class="mt-lead-field" for="yclients-phone">Телефон<input id="yclients-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+7 999 123-45-67" required></label>
-                  <label class="mt-lead-field" for="yclients-email">Почта<input id="yclients-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
-                </div>
-                <div class="mt-lead-honeypot" aria-hidden="true"><label for="yclients-website">Сайт</label><input id="yclients-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-                <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-                <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить 3 месяца бесплатно</button>
-                <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
-              </form>
-            </div>
-            <div class="mt-footer-process">
-              <p class="mt-footer-process-intro">Бесплатно перенесём базу из YCLIENTS и настроим Молнию под ваш бизнес за 15 минут.</p>
-              <ol>
-                <li><span>01</span><div><strong>Выгрузка из YCLIENTS</strong><p>Экспортируйте базу клиентов, историю и прайс в Excel/CSV в 2 клика.</p></div></li>
-                <li><span>02</span><div><strong>Служба заботы переносит всё за вас</strong><p>Бережно импортируем базу без пауз в приёме клиентов и потери данных.</p></div></li>
-                <li><span>03</span><div><strong>3 месяца бесплатно</strong><p>Работайте на максимальном тарифе без ограничений и экономьте на SMS с первого дня.</p></div></li>
-              </ol>
-            </div>
-          </div>
-          <div class="mt-footer-gallery" aria-label="Молния в работе сервисного бизнеса">
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/booking.webp" alt="Администратор встречает клиента и проверяет запись на планшете" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>01 / Запись</span><strong>Простая Онлайн-запись</strong></figcaption>
-            </figure>
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/team-auto.webp" alt="Команда сервиса сверяет рабочее расписание на планшете" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>02 / Команда</span><strong>Ясная загрузка дня</strong></figcaption>
-            </figure>
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/insights-studio.webp" alt="Владелица студии занятий просматривает рабочие показатели за ноутбуком" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>03 / Показатели</span><strong>Данные для роста</strong></figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="mt-footer-inner">
-          <div class="mt-footer-brand-col">
-            <div class="mt-footer-brand">
-              <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
-            </div>
-            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
-            <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
-          </div>
-{footer_nav_html}
-        </div>
-        <div class="mt-footer-bottom">
-          <p class="mt-footer-copy">© 2026 ООО «МОЛНИЯ ТЕХ»</p>
-        </div>
-      </footer>'''
+        return _render_showcase_footer(
+            footer_nav_html=footer_nav_html,
+            lead_source="yclients",
+            title_html="Получите 3 месяца бесплатно <em>при переходе с YCLIENTS</em>",
+            submit_label="Получить 3 месяца бесплатно",
+            process_intro="Бесплатно перенесём базу из YCLIENTS и настроим Молнию под ваш бизнес за 15 минут.",
+            steps=[
+                ("01", "Выгрузка из YCLIENTS", "Экспортируйте базу клиентов, историю и прайс в Excel/CSV в 2 клика."),
+                ("02", "Служба заботы переносит всё за вас", "Бережно импортируем базу без пауз в приёме клиентов и потери данных."),
+                ("03", "3 месяца бесплатно", "Работайте на максимальном тарифе без ограничений и экономьте на SMS с первого дня."),
+            ],
+            team_alt="Команда сервиса сверяет рабочее расписание на планшете",
+        )
     if dikidi_variant:
-        return f'''      <!-- FOOTER -->
-      <footer class="mt-footer mt-footer--home" id="contact" aria-labelledby="contact-title">
-        <div class="mt-footer-showcase">
-          <div class="mt-footer-intro">
-            <div class="mt-footer-signup">
-              <h2 id="contact-title">Получите 3 месяца бесплатно <em>при переходе с DIKIDI</em></h2>
-              <form class="mt-lead-form mt-footer-beta-form" data-lead-form data-lead-source="dikidi">
-                <div class="mt-lead-fields">
-                  <label class="mt-lead-field" for="dikidi-name">Имя<input id="dikidi-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
-                  <label class="mt-lead-field" for="dikidi-phone">Телефон<input id="dikidi-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+7 999 123-45-67" required></label>
-                  <label class="mt-lead-field" for="dikidi-email">Почта<input id="dikidi-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
-                </div>
-                <div class="mt-lead-honeypot" aria-hidden="true"><label for="dikidi-website">Сайт</label><input id="dikidi-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-                <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-                <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить 3 месяца бесплатно</button>
-                <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
-              </form>
-            </div>
-            <div class="mt-footer-process">
-              <p class="mt-footer-process-intro">Бесплатно перенесём базу из DIKIDI и настроим Молнию под ваш бизнес за 15 минут.</p>
-              <ol>
-                <li><span>01</span><div><strong>Выгрузка из DIKIDI</strong><p>Скачайте базу клиентов, историю и прайс в Excel в 1 клик.</p></div></li>
-                <li><span>02</span><div><strong>Служба заботы переносит всё за вас</strong><p>Бережно импортируем базу без пауз в приёме клиентов и потери данных.</p></div></li>
-                <li><span>03</span><div><strong>3 месяца бесплатно</strong><p>Работайте на максимальном тарифе без ограничений и экономьте на SMS с первого дня.</p></div></li>
-              </ol>
-            </div>
-          </div>
-          <div class="mt-footer-gallery" aria-label="Молния в работе сервисного бизнеса">
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/booking.webp" alt="Администратор встречает клиента и проверяет запись на планшете" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>01 / Запись</span><strong>Простая Онлайн-запись</strong></figcaption>
-            </figure>
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/team-auto.webp" alt="Команда сервиса сверяет рабочее расписание на планшете" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>02 / Команда</span><strong>Ясная загрузка дня</strong></figcaption>
-            </figure>
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/insights-studio.webp" alt="Владелица студии занятий просматривает рабочие показатели за ноутбуком" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>03 / Показатели</span><strong>Данные для роста</strong></figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="mt-footer-inner">
-          <div class="mt-footer-brand-col">
-            <div class="mt-footer-brand">
-              <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
-            </div>
-            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
-            <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
-          </div>
-{footer_nav_html}
-        </div>
-        <div class="mt-footer-bottom">
-          <p class="mt-footer-copy">© 2026 ООО «МОЛНИЯ ТЕХ»</p>
-        </div>
-      </footer>'''
-    if home_variant:
-        return f'''      <!-- FOOTER -->
-      <footer class="mt-footer mt-footer--home" id="beta" aria-labelledby="beta-title">
-        <div class="mt-footer-showcase">
-          <div class="mt-footer-intro">
-            <div class="mt-footer-signup">
-              <h2 id="beta-title">Больше времени на бизнес. <em>Начните с тестового доступа.</em></h2>
-              <form class="mt-lead-form mt-footer-beta-form" data-lead-form data-lead-source="beta">
-                <div class="mt-lead-fields">
-                  <label class="mt-lead-field" for="beta-name">Имя<input id="beta-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
-                  <label class="mt-lead-field" for="beta-phone">Телефон<input id="beta-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+7 999 123-45-67" required></label>
-                  <label class="mt-lead-field" for="beta-email">Почта<input id="beta-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
-                </div>
-                <div class="mt-lead-honeypot" aria-hidden="true"><label for="beta-website">Сайт</label><input id="beta-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-                <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-                <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить тестовый доступ</button>
-                <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
-              </form>
-            </div>
-            <div class="mt-footer-process">
-              <p class="mt-footer-process-intro">Попробуйте Молнию 14 дней бесплатно. Покажем продукт на ваших задачах и поможем с настройкой.</p>
-              <ol>
-                <li><span>01</span><div><strong>Покажем на ваших задачах</strong><p>Разберём, как вы принимаете клиентов, ведёте расписание и рассчитываетесь с командой. Покажем эти сценарии в Молнии.</p></div></li>
-                <li><span>02</span><div><strong>Поможем запустить работу</strong><p>Настроим услуги, расписание и роли сотрудников. Поможем перенести данные из текущего сервиса.</p></div></li>
-                <li><span>03</span><div><strong>Останемся на связи</strong><p>Пробуйте Молнию в реальной работе. Поможем команде освоиться, ответим на вопросы и учтём обратную связь.</p></div></li>
-              </ol>
-            </div>
-          </div>
-          <div class="mt-footer-gallery" aria-label="Молния в работе сервисного бизнеса">
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/booking.webp" alt="Администратор встречает клиента и проверяет запись на планшете" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>01 / Запись</span><strong>Простая Онлайн-запись</strong></figcaption>
-            </figure>
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/team-auto.webp" alt="Команда шиномонтажа и детейлинга сверяет рабочее расписание на планшете" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>02 / Команда</span><strong>Ясная загрузка дня</strong></figcaption>
-            </figure>
-            <figure class="mt-footer-photo">
-              <img src="/assets/img/footer/insights-studio.webp" alt="Владелица студии занятий просматривает рабочие показатели за ноутбуком" width="1536" height="1024" loading="lazy" decoding="async">
-              <figcaption><span>03 / Показатели</span><strong>Данные для роста</strong></figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="mt-footer-inner">
-          <div class="mt-footer-brand-col">
-            <div class="mt-footer-brand">
-              <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
-            </div>
-            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
-            <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
-          </div>
-{footer_nav_html}
-        </div>
-        <div class="mt-footer-bottom">
-          <p class="mt-footer-copy">© 2026 ООО «МОЛНИЯ ТЕХ»</p>
-        </div>
-      </footer>'''
-    logo_path = f"{asset_prefix}assets/img/logo/molniya-logo-horizontal.svg" if asset_prefix else "/assets/img/logo/molniya-logo-horizontal.svg"
-    return f'''      <!-- FOOTER -->
-      <footer class="mt-footer">
-        <div class="mt-footer-inner">
-          <div class="mt-footer-brand-col">
-            <div class="mt-footer-brand">
-              <img class="mt-footer-brand-logo" src="{logo_path}" width="327" height="96" alt="Молния Тех">
-            </div>
-            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
-            <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
-          </div>
-{footer_nav_html}
-        </div>
-        <div class="mt-footer-bottom">
-          <p class="mt-footer-copy">© 2026 ООО «МОЛНИЯ ТЕХ»</p>
-        </div>
-      </footer>'''
-
-
-def render_lead_form_html(source: str, title_html: str, description: str) -> str:
-    """Render the same contact form on every product landing page."""
-    source = html.escape(source, quote=True)
-    description = html.escape(description)
-    return f'''      <!-- LEAD FORM -->
-      <section class="mt-section mt-section--lead mt-reveal" id="contact" data-screen-label="Бесплатный доступ" data-mt-reveal>
-        <div class="mt-lead">
-          <h2 class="mt-lead-title">{title_html}</h2>
-          <p class="mt-lead-sub">{description}</p>
-          <form class="mt-lead-form" data-lead-form data-lead-source="{source}">
-            <div class="mt-lead-fields">
-              <label class="mt-lead-field" for="lead-name">Имя<input id="lead-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
-              <label class="mt-lead-field" for="lead-email">Почта<input id="lead-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
-              <label class="mt-lead-field" for="lead-phone">Телефон<input id="lead-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+7 999 123-45-67" required></label>
-            </div>
-            <div class="mt-lead-honeypot" aria-hidden="true"><label for="lead-website">Сайт</label><input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-            <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-            <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить тестовый доступ</button>
-            <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>'''
+        return _render_showcase_footer(
+            footer_nav_html=footer_nav_html,
+            lead_source="dikidi",
+            title_html="Получите 3 месяца бесплатно <em>при переходе с DIKIDI</em>",
+            submit_label="Получить 3 месяца бесплатно",
+            process_intro="Бесплатно перенесём базу из DIKIDI и настроим Молнию под ваш бизнес за 15 минут.",
+            steps=[
+                ("01", "Выгрузка из DIKIDI", "Скачайте базу клиентов, историю и прайс в Excel в 1 клик."),
+                ("02", "Служба заботы переносит всё за вас", "Бережно импортируем базу без пауз в приёме клиентов и потери данных."),
+                ("03", "3 месяца бесплатно", "Работайте на максимальном тарифе без ограничений и экономьте на SMS с первого дня."),
+            ],
+            team_alt="Команда сервиса сверяет рабочее расписание на планшете",
+        )
+    return _render_showcase_footer(
+        footer_nav_html=footer_nav_html,
+        lead_source=lead_source,
+        title_html="Больше времени на бизнес. <em>Начните с тестового доступа.</em>",
+        submit_label="Получить тестовый доступ",
+        process_intro="Попробуйте Молнию 14 дней бесплатно. Покажем продукт на ваших задачах и поможем с настройкой.",
+        steps=[
+            ("01", "Покажем на ваших задачах", "Разберём, как вы принимаете клиентов, ведёте расписание и рассчитываетесь с командой. Покажем эти сценарии в Молнии."),
+            ("02", "Поможем запустить работу", "Настроим услуги, расписание и роли сотрудников. Поможем перенести данные из текущего сервиса."),
+            ("03", "Останемся на связи", "Пробуйте Молнию в реальной работе. Поможем команде освоиться, ответим на вопросы и учтём обратную связь."),
+        ],
+    )
 
 
 def build_auto_page() -> str:
     """Builds the complete auto landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="auto", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "auto",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для детейлинга, мойки и шиномонтажа',
-        "Оставьте контакты — поможем настроить журнал постов, акты осмотра кузова и дисков с фото, учёт сезонного хранения шин и сдельную зарплату мастеров.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="auto")
 
     title = "CRM для детейлинга, автомойки и шиномонтажа: онлайн-запись, посты"
     description = "Программа для детейлинг-центров, автомоек и шиномонтажей: онлайн-запись 24/7, осмотр кузова и дисков с фото, учет постов, сезонное хранение шин и сдельная зарплата мастеров."
@@ -768,7 +629,7 @@ def build_auto_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, шахматка боксов и постов, акты приёмки авто и дисков с фото, учёт хранения шин и расчёт сдельной зарплаты мастеров</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для детейлинга, мойки и шиномонтажа">
@@ -940,7 +801,7 @@ def build_auto_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -1096,8 +957,6 @@ def build_auto_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -1113,14 +972,14 @@ def build_auto_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -1130,12 +989,7 @@ def build_auto_page() -> str:
 def build_detailing_page() -> str:
     """Builds the complete detailing center micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="auto", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "detailing",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для детейлинг-центра',
-        "Оставьте контакты — покажем Молнию на примере вашего детейлинга, поможем настроить акты осмотра кузова со смартфона, учет пленок и расчет сдельной зарплаты.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="detailing")
 
     title = "CRM для детейлинга: программа для детейлинг-центра, студии автоухода и оклейки"
     description = (
@@ -1274,7 +1128,7 @@ def build_detailing_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, цифровой акт осмотра кузова с замером толщины ЛКП, контроль боксов на 2–4 дня, списание пленок и керамики, сдельная зарплата мастеров</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для детейлинг-центров">
@@ -1446,7 +1300,7 @@ def build_detailing_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -1577,8 +1431,6 @@ def build_detailing_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -1594,14 +1446,14 @@ def build_detailing_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -1611,12 +1463,7 @@ def build_detailing_page() -> str:
 def build_tire_service_page() -> str:
     """Builds the complete tire service and wheel storage micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="auto", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "tire-service",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для шиномонтажа',
-        "Оставьте контакты — покажем Молнию на примере вашего шиномонтажа, поможем настроить прайс по радиусу колёс R13–R22, запись по постам и учёт сезонного хранения шин.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="tire-service")
 
     title = "Программа для шиномонтажа: CRM, онлайн-запись и хранение шин"
     description = (
@@ -1777,7 +1624,7 @@ def build_tire_service_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 вместо живой очереди, прайс по радиусу колёс R13–R22 и RunFlat, учёт ячеек сезонного хранения шин, фотофиксация дисков и сдельная зарплата мастеров</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для шиномонтажей">
@@ -1949,7 +1796,7 @@ def build_tire_service_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -2077,8 +1924,6 @@ def build_tire_service_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -2094,14 +1939,14 @@ def build_tire_service_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -2111,12 +1956,7 @@ def build_tire_service_page() -> str:
 def build_beauty_page() -> str:
     """Builds the complete beauty salon landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="beauty", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "beauty",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для салона красоты',
-        "Оставьте контакты — поможем настроить запись, расписание мастеров и услуги.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="beauty")
 
     title = "CRM для салона красоты: онлайн-запись и учёт | Молния"
     description = "Молния — CRM для салона красоты: онлайн-запись клиентов, расписание мастеров, учёт материалов и расчёт зарплаты. Подходит барбершопам и студиям маникюра."
@@ -2283,7 +2123,7 @@ def build_beauty_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7, расписание мастеров, расчет зарплат и прозрачный учет материалов</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для салона красоты">
@@ -2473,7 +2313,7 @@ def build_beauty_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -2650,8 +2490,6 @@ def build_beauty_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -2667,14 +2505,14 @@ def build_beauty_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -2684,12 +2522,7 @@ def build_beauty_page() -> str:
 def build_barbershop_page() -> str:
     """Builds the complete barbershop micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="beauty", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "barbershop",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для барбершопа',
-        "Оставьте контакты — покажем Молнию на примере вашего барбершопа, поможем настроить расписание кресел, прайс-лист и онлайн-запись.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="barbershop")
 
     title = "CRM для барбершопа: программа и онлайн-запись в мужскую парикмахерскую"
     description = (
@@ -2851,7 +2684,7 @@ def build_barbershop_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, журнал загрузки кресел по грейдам мастеров, напоминания без переплат за SMS, учёт косметики и сдельная зарплата барберов</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для барбершопов">
@@ -3023,7 +2856,7 @@ def build_barbershop_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -3154,8 +2987,6 @@ def build_barbershop_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -3171,14 +3002,14 @@ def build_barbershop_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -3188,12 +3019,7 @@ def build_barbershop_page() -> str:
 def build_nails_page() -> str:
     """Builds the complete nails and manicure studio micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="beauty", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "nails",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для ногтевой студии',
-        "Оставьте контакты — покажем Молнию на примере вашей студии, поможем настроить расписание столов, реклайнеров и онлайн-запись.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="nails")
 
     title = "CRM для студии маникюра: программа и онлайн-запись на ногтевой сервис"
     description = (
@@ -3355,7 +3181,7 @@ def build_nails_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, расписание столов и реклайнеров, комплекс «в 4 руки», напоминания за 0 ₽, учет гель-лаков и зарплата мастеров без рутины</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий маникюра">
@@ -3527,7 +3353,7 @@ def build_nails_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -3658,8 +3484,6 @@ def build_nails_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -3675,14 +3499,14 @@ def build_nails_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -3692,12 +3516,7 @@ def build_nails_page() -> str:
 def build_massage_page() -> str:
     """Builds the complete massage and spa salon micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="health", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "massage",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для массажного салона',
-        "Оставьте контакты — покажем Молнию на примере вашей студии, поможем настроить расписание кабинетов, учет абонементов и онлайн-запись.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="massage")
 
     title = "CRM для массажного салона: программа и онлайн-запись на массаж и SPA"
     description = (
@@ -3859,7 +3678,7 @@ def build_massage_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, расписание кабинетов со свободными кушетками, учёт абонементов на курсы, автонапоминания за 0 ₽ и реактивация клиентов</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для массажных салонов">
@@ -4031,7 +3850,7 @@ def build_massage_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -4162,8 +3981,6 @@ def build_massage_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -4179,14 +3996,14 @@ def build_massage_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -4196,12 +4013,7 @@ def build_massage_page() -> str:
 def build_brows_page() -> str:
     """Builds the complete lash and brow studio micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="beauty", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "brows",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для студии ресниц и бровей',
-        "Оставьте контакты — покажем Молнию на примере вашей студии, поможем настроить расписание кушеток, броу-баров и онлайн-запись.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="brows")
 
     title = "CRM для студии ресниц и бровей: программа и онлайн-запись Lash & Brow"
     description = (
@@ -4363,7 +4175,7 @@ def build_brows_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, фиксация схем и изгибов в карточке гостя, напоминания за 0 ₽, памятки по уходу и сдельная зарплата мастеров</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий ресниц и бровей">
@@ -4535,7 +4347,7 @@ def build_brows_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -4666,8 +4478,6 @@ def build_brows_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -4683,14 +4493,14 @@ def build_brows_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -4700,12 +4510,7 @@ def build_brows_page() -> str:
 def build_epilation_page() -> str:
     """Builds the complete epilation and depilation studio micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="beauty", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "epilation",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для студии эпиляции',
-        "Оставьте контакты — покажем Молнию на примере вашей студии, поможем настроить расписание аппаратов, автоворонку курса и онлайн-запись.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="epilation")
 
     title = "CRM для студии эпиляции: программа и онлайн-запись на лазер и депиляцию"
     description = (
@@ -4867,7 +4672,7 @@ def build_epilation_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, автоворонка курсов из 6–10 сеансов, напоминания и памятки до/после за 0 ₽, учет зон и сдельная зарплата мастеров</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий эпиляции">
@@ -5039,7 +4844,7 @@ def build_epilation_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -5170,8 +4975,6 @@ def build_epilation_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -5187,14 +4990,14 @@ def build_epilation_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -5204,12 +5007,7 @@ def build_epilation_page() -> str:
 def build_tattoo_page() -> str:
     """Builds the complete tattoo studio micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="beauty", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "tattoo",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для тату-студии',
-        "Оставьте контакты — покажем Молнию на примере вашей тату-студии, поможем настроить бронь дневных сеансов, предоплату через СБП и учет расходников.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="tattoo")
 
     title = "CRM для тату-студии: программа для тату-мастеров и студий перманента"
     description = (
@@ -5348,7 +5146,7 @@ def build_tattoo_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 с прикреплением эскизов, бронирование дневных сеансов с предоплатой через СБП, памятки по заживлению за 0 ₽, учет пигментов и картриджей, сдельная зарплата тату-мастеров</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для тату-студий">
@@ -5520,7 +5318,7 @@ def build_tattoo_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -5651,8 +5449,6 @@ def build_tattoo_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -5668,14 +5464,14 @@ def build_tattoo_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -5685,12 +5481,7 @@ def build_tattoo_page() -> str:
 def build_health_page() -> str:
     """Builds the complete health landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="health", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "health",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для клиники',
-        "Оставьте контакты — расскажем о записи и расписании для вашей клиники или кабинета.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="health")
 
     title = "CRM для клиники, студии массажа и стоматологии — программа учета пациентов и онлайн-записи Молния"
     description = (
@@ -5823,7 +5614,7 @@ def build_health_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7, расписание кабинетов, электронная карта пациента и сдельный расчет зарплат</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для медицины и оздоровления">
@@ -6013,7 +5804,7 @@ def build_health_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -6204,8 +5995,6 @@ def build_health_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -6221,14 +6010,14 @@ def build_health_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -6238,12 +6027,7 @@ def build_health_page() -> str:
 def build_spaces_page() -> str:
     """Builds the complete spaces landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "spaces",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для своего пространства',
-        "Оставьте контакты — поможем настроить онлайн-бронирование, сетку залов и шахматку для вашей площадки.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="spaces")
 
     title = "CRM для аренды пространств, коворкингов и залов — онлайн-бронирование и расписание Молния"
     description = (
@@ -6404,7 +6188,7 @@ def build_spaces_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет предоплат и защита от двойных броней</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для аренды пространств">
@@ -6594,7 +6378,7 @@ def build_spaces_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -6806,8 +6590,6 @@ def build_spaces_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -6823,14 +6605,14 @@ def build_spaces_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -6840,12 +6622,7 @@ def build_spaces_page() -> str:
 def build_photostudios_page() -> str:
     """Builds the complete photostudios landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="photostudios", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "photostudios",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для своей фотостудии',
-        "Оставьте контакты — поможем настроить онлайн-бронирование залов, циклорам, гримерок и каталог света.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="photostudios")
 
     title = "CRM для фотостудий и видеопавильонов — онлайн-бронирование залов и расписание Молния"
     description = (
@@ -7006,7 +6783,7 @@ def build_photostudios_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет света и техники, напоминания арендаторам и защита от накладок</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для фотостудий">
@@ -7196,7 +6973,7 @@ def build_photostudios_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -7327,8 +7104,6 @@ def build_photostudios_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -7344,14 +7119,14 @@ def build_photostudios_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -7361,12 +7136,7 @@ def build_photostudios_page() -> str:
 def build_cleaning_page() -> str:
     """Builds the complete cleaning landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="cleaning", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "cleaning",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для клининговой компании',
-        "Оставьте контакты — поможем настроить калькулятор уборки, расписание выездных бригад и расчет зарплат.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="cleaning")
 
     title = "CRM для клининга и выездных бригад — программа учета уборок и онлайн-запись Молния"
     description = (
@@ -7527,7 +7297,7 @@ def build_cleaning_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, интерактивное расписание выездов, калькулятор уборки по метражу, сдельный расчет зарплат клинеров и контроль заказов</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для клининга">
@@ -7717,7 +7487,7 @@ def build_cleaning_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -7880,8 +7650,6 @@ def build_cleaning_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -7897,14 +7665,14 @@ def build_cleaning_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -7914,12 +7682,7 @@ def build_cleaning_page() -> str:
 def build_psychologist_page() -> str:
     """Builds the complete psychologist micro-landing page matching the exact presentation features."""
     nav_html = render_nav_html(active_item="health", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "psychologist",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для частной практики',
-        "Оставьте контакты — покажем Молнию на примере вашей практики и поможем настроить персональную страницу записи.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="psychologist")
 
     title = "Подключить онлайн-запись для психолога — CRM и расписание"
     description = (
@@ -8081,7 +7844,7 @@ def build_psychologist_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Персональная страница записи 24/7, свободные слоты по 50 минут с буфером на отдых, формы приёма и профиль клиента с личными заметками</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для психологов и терапевтов">
@@ -8271,7 +8034,7 @@ def build_psychologist_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -8402,8 +8165,6 @@ def build_psychologist_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -8419,14 +8180,14 @@ def build_psychologist_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -8436,12 +8197,7 @@ def build_psychologist_page() -> str:
 def build_psychotherapist_page() -> str:
     """Builds the complete psychotherapist micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="health", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "psychotherapist",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для практики психотерапевта',
-        "Оставьте контакты — покажем Молнию на примере вашей практики и поможем настроить страницу записи, сеттинг и протоколы сессий.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="psychotherapist")
 
     title = "Онлайн-запись и CRM для психотерапевта — программа для частной практики"
     description = (
@@ -8603,7 +8359,7 @@ def build_psychotherapist_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Персональная страница записи 24/7, жесткий сеттинг 50+10 минут с буфером на заметки и отдых, курсовое ведение клиентов и автоматические напоминания без ручной переписки в мессенджерах</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для врачей-психотерапевтов">
@@ -8916,8 +8672,6 @@ def build_psychotherapist_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -8933,14 +8687,14 @@ def build_psychotherapist_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -8950,12 +8704,7 @@ def build_psychotherapist_page() -> str:
 def build_stretching_page() -> str:
     """Builds the complete stretching and flexibility studio micro-landing page."""
     nav_html = render_nav_html(active_item="health", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "stretching",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для студии растяжки',
-        "Оставьте контакты — покажем Молнию на примере вашей студии и поможем настроить расписание залов и форму записи учеников.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="stretching")
 
     title = "Подключить онлайн-запись для студии растяжки и стретчинга — расписание и CRM"
     description = (
@@ -9117,7 +8866,7 @@ def build_stretching_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Персональная страница записи 24/7, наглядное расписание залов и тренеров, учёт абонементов и напоминания ученикам без рутины в чатах</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий растяжки и стретчинга">
@@ -9307,7 +9056,7 @@ def build_stretching_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -9438,8 +9187,6 @@ def build_stretching_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -9455,14 +9202,14 @@ def build_stretching_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -9474,12 +9221,7 @@ def build_stretching_page() -> str:
 def build_yoga_page() -> str:
     """Builds the complete yoga and pilates studio micro-landing page."""
     nav_html = render_nav_html(active_item="health", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "yoga",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для студии йоги и пилатеса',
-        "Оставьте контакты — покажем Молнию на примере вашей студии и поможем настроить расписание залов, реформеров и форму записи учеников.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="yoga")
 
     title = "Подключить онлайн-запись для студии йоги и пилатеса — расписание и CRM"
     description = (
@@ -9641,7 +9383,7 @@ def build_yoga_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Персональная страница записи 24/7, наглядное расписание залов и реформеров, учёт абонементов и напоминания ученикам без рутины в чатах</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий йоги и пилатеса">
@@ -9831,7 +9573,7 @@ def build_yoga_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -9962,8 +9704,6 @@ def build_yoga_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -9979,14 +9719,14 @@ def build_yoga_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -10071,14 +9811,14 @@ def build_thanks_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 """
@@ -10239,14 +9979,14 @@ def build_start_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261111-quickstart"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 """
@@ -10255,12 +9995,7 @@ def build_start_page() -> str:
 def build_calendar_page() -> str:
     """Builds the comprehensive production calendar and workday calculator page."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "calendar",
-        'Подключите автоматический расчёт зарплаты <span class="mt-hero-accent">и управление сменами в Молнии</span>',
-        "Оставьте контакты — поможем настроить расписание мастеров (5/2, 2/2, плавающие смены), привязать его к онлайн-записи и автоматизировать начисление зарплат без ручных таблиц.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="calendar")
 
     title = "Производственный календарь 2026 и 2027 — нормы рабочего времени и калькулятор рабочих дней | Молния"
     description = (
@@ -10822,8 +10557,6 @@ def build_calendar_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -10839,14 +10572,14 @@ def build_calendar_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -10856,12 +10589,7 @@ def build_calendar_page() -> str:
 def build_inn_page() -> str:
     """Builds the comprehensive counterparty verification tool page: /inn."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "inn",
-        'Наведите порядок в складе и закупках <span class="mt-hero-accent">с платформой Молния</span>',
-        "Оставьте контакты — поможем настроить складской учет расходных материалов, автоматическое списание по техкартам и контроль взаиморасчетов с надежными поставщиками.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="inn")
 
     title = "Проверка контрагента по ИНН бесплатно — сервис проверки компаний и ИП по ФНС | Молния"
     description = (
@@ -11420,8 +11148,6 @@ def build_inn_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -11435,14 +11161,14 @@ def build_inn_page() -> str:
     </div>
 
     <!-- sticky mobile telegram CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -11452,12 +11178,7 @@ def build_inn_page() -> str:
 def build_margin_page() -> str:
     """Builds the comprehensive margin and business profitability calculator page: /margin."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "margin",
-        'Увеличьте чистую прибыль сервисного бизнеса <span class="mt-hero-accent">с платформой Молния</span>',
-        "Оставьте контакты — поможем настроить онлайн-запись 24/7, сократить простои между визитами и автоматизировать учет расходников и зарплаты мастеров.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="margin")
 
     title = "Калькулятор доходности и маржинальности бизнеса в сфере услуг — расчет прибыли и загрузки | Молния"
     description = (
@@ -12105,8 +11826,6 @@ def build_margin_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -12120,14 +11839,14 @@ def build_margin_page() -> str:
     </div>
 
     <!-- sticky mobile telegram CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -12137,12 +11856,7 @@ def build_margin_page() -> str:
 def build_carwash_weather_page() -> str:
     """Builds the viral carwash weather and body cleanliness index tool page: /carwash-weather."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "carwash_weather",
-        'Управляйте автомойкой и детейлингом <span class="mt-hero-accent">с платформой Молния</span>',
-        "Оставьте контакты — покажем, как автоматизировать онлайн-запись в боксы 24/7, сгладить сезонные и погодные спады и удерживать автовладельцев в единой базе.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="carwash_weather")
 
     title = "Индекс мойки авто онлайн — прогноз погоды и чистоты кузова на 5 дней | Молния"
     description = (
@@ -12675,8 +12389,6 @@ def build_carwash_weather_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -12690,14 +12402,14 @@ def build_carwash_weather_page() -> str:
     </div>
 
     <!-- sticky mobile telegram CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -12708,12 +12420,7 @@ def build_carwash_weather_page() -> str:
 def build_qr_page() -> str:
     """Builds the viral brand QR code generator tool page: /qr."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "qr",
-        'Подключите онлайн-запись и прием оплат <span class="mt-hero-accent">к вашим QR-кодам</span>',
-        "Оставьте контакты — покажем, как автоматизировать журнал записи клиентов 24/7, подключить прием оплат по СБП с комиссией 0.4% и фискализировать чеки по 54-ФЗ без покупки кассового оборудования.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="qr")
 
     title = "Генератор QR-кодов для бизнеса с логотипом — онлайн бесплатно | Молния"
     description = (
@@ -13286,9 +12993,6 @@ def build_qr_page() -> str:
 {faq_html}
       </div>
     </section>
-
-    <!-- Final CTA Lead Form -->
-    {lead_html}
   </main>
 
   {footer_html}
@@ -13309,7 +13013,7 @@ def build_qr_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -13321,12 +13025,7 @@ def build_qr_page() -> str:
 def build_salary_page() -> str:
     """Builds the master salary and piece-rate motivation calculator page: /salary."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "salary",
-        'Автоматизируйте учет сдельщины и выплат мастерам <span class="mt-hero-accent">с платформой Молния</span>',
-        "Оставьте контакты — поможем настроить прозрачные технологические карты, расчет процентов в реальном времени и удобные отчеты для сотрудников.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="salary")
 
     title = "Калькулятор зарплаты мастеров и сдельного процента — расчет мотивации и ФОТ | Молния"
     description = (
@@ -13991,8 +13690,6 @@ def build_salary_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -14006,14 +13703,14 @@ def build_salary_page() -> str:
     </div>
 
     <!-- sticky mobile telegram CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -14024,12 +13721,7 @@ def build_salary_page() -> str:
 def build_education_page() -> str:
     """Builds the complete education landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="education", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "education",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для учебного центра',
-        "Оставьте контакты — поможем настроить расписание групп, учет абонементов и онлайн-запись на уроки.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="education")
 
     title = "CRM для учебных центров, школ танцев и курсов — онлайн-запись и расписание Молния"
     description = (
@@ -14190,7 +13882,7 @@ def build_education_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Учет абонементов и посещаемости, онлайн-запись на пробные уроки, расписание преподавателей и залов</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для образовательных центров">
@@ -14380,7 +14072,7 @@ def build_education_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -14536,8 +14228,6 @@ def build_education_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -14553,14 +14243,14 @@ def build_education_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -14570,12 +14260,7 @@ def build_education_page() -> str:
 def build_dance_page() -> str:
     """Builds the complete dance studio micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="education", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "dance",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для студии танцев',
-        "Оставьте контакты — покажем Молнию на примере вашей танцевальной студии, поможем настроить расписание залов, учет абонементов и онлайн-запись на пробные уроки.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="dance")
 
     title = "CRM для студии танцев: программа для танцевальной школы и онлайн-запись"
     description = (
@@ -14714,7 +14399,7 @@ def build_dance_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 на пробные уроки в Telegram и WhatsApp, расписание залов с лимитом учеников, учет абонементов на 8–12 занятий, заморозка по болезни, сдельная зарплата хореографов</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий танцев">
@@ -14886,7 +14571,7 @@ def build_dance_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -15017,8 +14702,6 @@ def build_dance_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -15034,14 +14717,14 @@ def build_dance_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -15051,12 +14734,7 @@ def build_dance_page() -> str:
 def build_kids_center_page() -> str:
     """Builds the complete kids center micro-landing page matching the canonical design system."""
     nav_html = render_nav_html(active_item="education", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "kids-center",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для детского центра',
-        "Оставьте контакты — покажем Молнию на примере вашего детского центра или клуба, поможем настроить группы по возрасту, учет справок и онлайн-запись.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="kids-center")
 
     title = "CRM для детского центра: программа для детского клуба, онлайн-запись и абонементы"
     description = (
@@ -15195,7 +14873,7 @@ def build_kids_center_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-запись 24/7 по возрастным группам в Telegram и WhatsApp, учет справок о болезни и перерасчет абонементов, расписание кабинетов, автоуведомления родителям за 0 ₽, сдельная зарплата педагогов</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для детских центров">
@@ -15367,7 +15045,7 @@ def build_kids_center_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -15498,8 +15176,6 @@ def build_kids_center_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -15515,14 +15191,14 @@ def build_kids_center_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -15532,12 +15208,7 @@ def build_kids_center_page() -> str:
 def build_pets_page() -> str:
     """Builds the complete pets landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="pets", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "pets",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для груминг-салона',
-        "Оставьте контакты — поможем настроить расписание столов, карточки питомцев с породами и онлайн-запись.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="pets")
 
     title = "CRM для груминг-салона: запись и расписание | Молния"
     description = (
@@ -15698,7 +15369,7 @@ def build_pets_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Учет питомцев по породам и весу, онлайн-запись 24/7, расписание столов и мастеров, расчет зарплат и напоминания о регулярном груминге</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для зообизнеса">
@@ -15888,7 +15559,7 @@ def build_pets_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -16021,8 +15692,6 @@ def build_pets_page() -> str:
       </section>
 
       <!-- LEAD FORM -->
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -16038,14 +15707,14 @@ def build_pets_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -16055,12 +15724,7 @@ def build_pets_page() -> str:
 def build_repair_page() -> str:
     """Builds the complete repair and service center landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="repair", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "repair",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для сервисного центра',
-        "Оставьте контакты — поможем настроить учет заказов, склад запчастей, рабочие места инженеров и онлайн-запись.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="repair")
 
     title = "CRM для сервисного центра: учет ремонтов и заказов | Молния"
     description = (
@@ -16221,7 +15885,7 @@ def build_repair_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Учет заказ-нарядов от приемки до выдачи, склад запчастей, рабочие места инженеров, уведомления клиентов в мессенджер и прозрачный расчет сдельной зарплаты мастеров.</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для сервисного центра">
@@ -16411,7 +16075,7 @@ def build_repair_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -16544,8 +16208,6 @@ def build_repair_page() -> str:
       </section>
 
       <!-- LEAD FORM -->
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -16561,14 +16223,14 @@ def build_repair_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -16783,7 +16445,7 @@ def build_pricing_page() -> str:
               <span class="mt-pricing-period">/ месяц</span>
             </div>
             <p style="font-size:13.5px;color:var(--mt-text-muted);margin:0 0 20px;line-height:1.4">14 дней полного доступа бесплатно<br>без привязки банковской карты</p>
-            <a class="mt-btn mt-pricing-btn" href="#contact">Подключить бесплатно</a>
+            <a class="mt-btn mt-pricing-btn" href="#beta">Подключить бесплатно</a>
             <div style="margin-top:14px;font-size:12.5px;color:var(--mt-text-body-2);line-height:1.4">Поможем с переездом из другой системы.</div>
           </div>
         </article>
@@ -16813,7 +16475,7 @@ def build_pricing_page() -> str:
               <li class="mt-module-feature">{check_icon}<span>Авторасчет премий, штрафов, чаевых и KPI</span></li>
               <li class="mt-module-feature">{check_icon}<span>Детализированные расчетные ведомости в 1 клик</span></li>
             </ul>
-            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#contact">Подключить</a>
+            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#beta">Подключить</a>
           </article>
 
           <!-- Module 2: Аналитика -->
@@ -16830,7 +16492,7 @@ def build_pricing_page() -> str:
               <li class="mt-module-feature">{check_icon}<span>Загрузка рабочих мест, кабинетов и выработка мастеров</span></li>
               <li class="mt-module-feature">{check_icon}<span>Когортный анализ и динамика возвращаемости клиентов</span></li>
             </ul>
-            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#contact">Подключить</a>
+            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#beta">Подключить</a>
           </article>
 
           <!-- Module 3: Склад -->
@@ -16847,7 +16509,7 @@ def build_pricing_page() -> str:
               <li class="mt-module-feature">{check_icon}<span>Контроль минимальных остатков и оповещения о закупках</span></li>
               <li class="mt-module-feature">{check_icon}<span>Учет себестоимости, партий и быстрая инвентаризация</span></li>
             </ul>
-            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#contact">Подключить</a>
+            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#beta">Подключить</a>
           </article>
 
           <!-- Module 4: ИИ -->
@@ -16864,7 +16526,7 @@ def build_pricing_page() -> str:
               <li class="mt-module-feature">{check_icon}<span>AI-подсказки по выводу мастеров и специальным предложениям</span></li>
               <li class="mt-module-feature">{check_icon}<span>Автогенерация ответов на отзывы и сервисных сообщений</span></li>
             </ul>
-            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#contact">Узнать о запуске</a>
+            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#beta">Узнать о запуске</a>
           </article>
 
           <!-- Module 5: CRM -->
@@ -16881,7 +16543,7 @@ def build_pricing_page() -> str:
               <li class="mt-module-feature">{check_icon}<span>Триггерные цепочки реактивации потерянных клиентов</span></li>
               <li class="mt-module-feature">{check_icon}<span>Сквозной учет источников записей и возврат инвестиций в рекламу</span></li>
             </ul>
-            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#contact">Подключить</a>
+            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#beta">Подключить</a>
           </article>
 
           <!-- Module 6: Касса и платежи -->
@@ -16898,7 +16560,7 @@ def build_pricing_page() -> str:
               <li class="mt-module-feature">{check_icon}<span>Предоплата и депозиты через СБП и карты в онлайн-записи</span></li>
               <li class="mt-module-feature">{check_icon}<span>Раздельный учет: безнал, наличные, подарочные сертификаты</span></li>
             </ul>
-            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#contact">Подключить</a>
+            <a class="mt-btn mt-btn-secondary mt-module-btn" href="#beta">Подключить</a>
           </article>
 
         </div>
@@ -17081,14 +16743,14 @@ def build_pricing_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -17264,7 +16926,7 @@ def build_dikidi_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Все привычные возможности DIKIDI Business — онлайн-запись, журнал, расчет зарплат и склад — в сверхбыстрой CRM. Бесплатный перенос базы за 15 минут, уведомления в мессенджер за 0 ₽ и надёжная защита от ухода клиентов к конкурентам.</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить 3 месяца бесплатно</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить 3 месяца бесплатно</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества перехода с DIKIDI">
@@ -17454,7 +17116,7 @@ def build_dikidi_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить 3 месяца бесплатно</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить 3 месяца бесплатно</a>
         </div>
       </section>
 
@@ -17596,7 +17258,7 @@ def build_dikidi_page() -> str:
                 </li>
               </ol>
 
-              <a class="mt-btn mt-migration-cta" href="#contact">
+              <a class="mt-btn mt-migration-cta" href="#beta">
                 <span>Оставить заявку на перенос</span>
                 <span class="mt-migration-switch"><span></span></span>
               </a>
@@ -17661,14 +17323,14 @@ def build_dikidi_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -17845,7 +17507,7 @@ def build_yclients_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Все привычные возможности YCLIENTS — онлайн-запись, журнал мастеров, склад и расчет зарплат — в лёгкой и современной CRM. Бесплатный перенос базы за 15 минут, уведомления в мессенджер за 0 ₽ и честный тариф без доплат за каждого нового сотрудника.</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить 3 месяца бесплатно</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить 3 месяца бесплатно</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества перехода с YCLIENTS">
@@ -18035,7 +17697,7 @@ def build_yclients_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить 3 месяца бесплатно</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить 3 месяца бесплатно</a>
         </div>
       </section>
 
@@ -18182,7 +17844,7 @@ def build_yclients_page() -> str:
                 </li>
               </ol>
 
-              <a class="mt-btn mt-migration-cta" href="#contact">
+              <a class="mt-btn mt-migration-cta" href="#beta">
                 <span>Оставить заявку на перенос</span>
                 <span class="mt-migration-switch"><span></span></span>
               </a>
@@ -18247,14 +17909,14 @@ def build_yclients_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -18268,12 +17930,7 @@ def build_yclients_page() -> str:
 def build_pricelist_page() -> str:
     """Builds the printable price list constructor and PDF export tool page: /pricelist."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "pricelist",
-        'Синхронизируйте прайс-лист на стойке и в онлайн-записи <span class="mt-hero-accent">с платформой Молния</span>',
-        "Оставьте контакты — покажем, как централизованно управлять прейскурантом в одном окне, автоматически обновлять цены в виджете записи и печатать аккуратные бланки без дизайнеров.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="pricelist")
 
     title = "Онлайн-конструктор прайс-листов услуг — печать A4, экспорт в PDF и готовые шаблоны | Молния"
     description = (
@@ -18817,8 +18474,6 @@ def build_pricelist_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -18829,7 +18484,7 @@ def build_pricelist_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=20261026-faq12col" defer></script>
+    <script src="/script.js?v=20261217-footer-form" defer></script>
   </div>
 </body>
 </html>'''
@@ -18842,12 +18497,7 @@ def build_pricelist_page() -> str:
 def build_acquiring_page() -> str:
     """Builds the acquiring commission and SBP savings calculator page: /acquiring."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "acquiring",
-        'Ведите учет оплат, предоплат и работы мастеров <span class="mt-hero-accent">в платформе Молния</span>',
-        "Оставьте контакты — покажем, как настроить учет оплат по СБП и картам, принимать онлайн-предоплаты в виджете записи и автоматически рассчитывать зарплату мастеров без путаницы в чеках.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="acquiring")
 
     title = "Калькулятор эквайринга и экономии на СБП — расчет комиссий и выгоды онлайн | Молния"
     description = (
@@ -19467,8 +19117,6 @@ def build_acquiring_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -19479,7 +19127,7 @@ def build_acquiring_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=20261026-faq12col" defer></script>
+    <script src="/script.js?v=20261217-footer-form" defer></script>
   </div>
 </body>
 </html>'''
@@ -19492,12 +19140,7 @@ def build_acquiring_page() -> str:
 def build_tools_page() -> str:
     """Builds the central Tools Hub catalog page: /tools."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "tools",
-        'Объедините все процессы сервисного бизнеса <span class="mt-hero-accent">в единой платформе Молния</span>',
-        "Оставьте контакты — поможем автоматизировать онлайн-запись клиентов, журнал визитов, расчет сдельной зарплаты и учет оплат в едином окне за 15 минут.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="tools")
 
     title = "Каталог бесплатных инструментов для предпринимателей — калькуляторы и сервисы | Молния"
     description = (
@@ -19825,14 +19468,12 @@ def build_tools_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>'''
 
@@ -19842,12 +19483,7 @@ def build_tools_page() -> str:
 def build_shifts_page() -> str:
     """Builds the shift schedule maker tool page: /shifts."""
     nav_html = render_nav_html(active_item="", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "shifts",
-        'Управляйте расписанием мастеров и онлайн-записью <span class="mt-hero-accent">в единой платформе Молния</span>',
-        "Оставьте контакты — покажем, как автоматизировать журнал записи, исключить накладки в расписании мастеров и подключить виджет онлайн-бронирования за 15 минут.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="shifts")
 
     title = "Генератор графиков смен 2/2 и 3/3 онлайн — расписание сотрудников с печатью А4 | Молния"
     description = (
@@ -20378,14 +20014,12 @@ def build_shifts_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>'''
 
@@ -20949,7 +20583,7 @@ def build_rss_feed() -> str:
 def build_about_page() -> str:
     """Builds the dedicated company about page: /about."""
     nav_html = render_nav_html(active_item="about", asset_prefix="", beta_cta=True)
-    footer_html = render_footer_html(asset_prefix="")
+    footer_html = render_footer_html(asset_prefix="", lead_source="about")
 
     title = "О компании Молния Тех — разработчик CRM платформы для сервисного бизнеса"
     description = "«Молния Тех» помогает бизнесу в сфере услуг принимать записи онлайн, управлять загрузкой и сокращать ручную работу. Расписание, клиенты и расчёты с командой в одной CRM."
@@ -21198,26 +20832,6 @@ def build_about_page() -> str:
           </div>
         </section>
 
-        <!-- LEAD CAPTURE FORM -->
-        <section class="mt-section mt-lead mt-reveal" id="beta" data-mt-reveal>
-          <div class="mt-lead-container">
-            <div class="mt-section-head mt-section-head--center">
-              <h2 class="mt-section-title">Попробуйте Молнию в деле</h2>
-              <p class="mt-section-sub">14 дней бесплатного доступа. Бесплатно перенесём вашу базу из любой системы за 15 минут.</p>
-            </div>
-            <form class="mt-lead-form" data-lead-form data-lead-source="about">
-              <div class="mt-lead-fields">
-                <label class="mt-lead-field" for="about-name">Имя<input id="about-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
-                <label class="mt-lead-field" for="about-phone">Телефон<input id="about-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="32" placeholder="+7 999 123-45-67" required></label>
-                <label class="mt-lead-field" for="about-email">Почта<input id="about-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
-              </div>
-              <div class="mt-lead-honeypot" aria-hidden="true"><label for="about-website">Сайт</label><input id="about-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-              <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
-              <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">Получить тестовый доступ</button>
-              <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
-            </form>
-          </div>
-        </section>
 
         <!-- LEGAL & REQUISITES -->
         <section class="mt-section mt-reveal" data-mt-reveal>
@@ -21258,14 +20872,14 @@ def build_about_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 """
@@ -21355,14 +20969,14 @@ def build_404_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 """
@@ -21615,14 +21229,14 @@ def build_requisites_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 """
@@ -21959,14 +21573,14 @@ def build_privacy_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 """
@@ -22240,14 +21854,14 @@ def build_terms_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 """
@@ -22258,12 +21872,7 @@ def build_terms_page() -> str:
 def build_trainers_page() -> str:
     """Builds the complete personal trainers and nutritionists micro-landing page."""
     nav_html = render_nav_html(active_item="health", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "trainers",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для персонального тренера',
-        "Оставьте контакты — покажем Молнию на примере вашей практики и поможем настроить страницу записи подопечных, баланс пакетов и расписание тренировок.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="trainers")
 
     title = "Онлайн-запись для персонального тренера: CRM и расписание тренировок"
     description = (
@@ -22425,7 +22034,7 @@ def build_trainers_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Персональная страница записи 24/7, учёт пакетов тренировок, замеры прогресса и напоминания подопечным без хаоса в мессенджерах</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для персональных тренеров">
@@ -22597,7 +22206,7 @@ def build_trainers_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -22728,8 +22337,6 @@ def build_trainers_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -22745,14 +22352,14 @@ def build_trainers_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -22763,12 +22370,7 @@ def build_trainers_page() -> str:
 def build_martial_arts_page() -> str:
     """Builds the complete martial arts and boxing clubs micro-landing page."""
     nav_html = render_nav_html(active_item="health", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "martial-arts",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для клуба единоборств',
-        "Оставьте контакты — покажем Молнию на примере вашего зала и поможем настроить сетку татами, рингов, учет детских и взрослых групп и абонементов.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="martial-arts")
 
     title = "Онлайн-запись в клуб единоборств и секцию бокса: CRM и расписание"
     description = (
@@ -22930,7 +22532,7 @@ def build_martial_arts_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Персональная страница записи 24/7, сетка рингов и татами, учёт детских и взрослых групп, контроль абонементов и напоминания бойцам без рутины в чатах</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для клубов единоборств">
@@ -23102,7 +22704,7 @@ def build_martial_arts_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -23233,8 +22835,6 @@ def build_martial_arts_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -23250,14 +22850,14 @@ def build_martial_arts_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -23268,12 +22868,7 @@ def build_martial_arts_page() -> str:
 def build_quests_page() -> str:
     """Builds the complete quest rooms and performances micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "quests",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для своего квест-рума',
-        "Оставьте контакты — поможем настроить расписание локаций, авто-буфер на сборку комнат, виджет онлайн-бронирования и доплату за игроков.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="quests")
 
     title = "Онлайн-бронирование квестов и перформансов — CRM и расписание сеансов"
     description = (
@@ -23578,7 +23173,7 @@ def build_quests_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -23709,8 +23304,6 @@ def build_quests_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -23726,14 +23319,14 @@ def build_quests_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -23744,12 +23337,7 @@ def build_quests_page() -> str:
 def build_vr_arena_page() -> str:
     """Builds the complete VR arena and virtual reality club micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "vr-arena",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для своей VR-арены',
-        "Оставьте контакты — поможем настроить расписание сеансов, учёт шлемов и контроллеров, виджет онлайн-записи и пакеты праздников.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="vr-arena")
 
     title = "Онлайн-запись на VR-арену и в клуб виртуальной реальности — CRM и расписание"
     description = (
@@ -24054,7 +23642,7 @@ def build_vr_arena_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -24185,8 +23773,6 @@ def build_vr_arena_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -24202,14 +23788,14 @@ def build_vr_arena_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -24220,12 +23806,7 @@ def build_vr_arena_page() -> str:
 def build_karting_page() -> str:
     """Builds the complete karting centers and indoor tracks micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "karting",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для своего картинг-центра',
-        "Оставьте контакты — поможем настроить расписание 10-минутных заездов, парк техники, буфер на пит-лейне и форму онлайн-бронирования.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="karting")
 
     title = "Онлайн-запись на картинг и в картинг-центр — CRM и расписание заездов"
     description = (
@@ -24530,7 +24111,7 @@ def build_karting_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -24661,8 +24242,6 @@ def build_karting_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -24678,14 +24257,14 @@ def build_karting_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -24696,12 +24275,7 @@ def build_karting_page() -> str:
 def build_anticafe_page() -> str:
     """Builds the complete anticafe and time-club micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "anticafe",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для своего антикафе',
-        "Оставьте контакты — поможем настроить бронирование комнат с PS5, поминутный таймер со стоп-чеком, учёт настольных игр и виджет онлайн-записи.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="anticafe")
 
     title = "Онлайн-бронирование комнат в антикафе — CRM и таймер гостей"
     description = (
@@ -25006,7 +24580,7 @@ def build_anticafe_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -25137,8 +24711,6 @@ def build_anticafe_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -25154,14 +24726,14 @@ def build_anticafe_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -25172,12 +24744,7 @@ def build_anticafe_page() -> str:
 def build_saunas_page() -> str:
     """Builds the complete bathhouses, saunas and spa complexes micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "saunas",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для своего банного комплекса',
-        "Оставьте контакты — поможем настроить бронирование парных от 2 часов, учёт веников и программ парения, санитарные часы и приём предоплаты.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="saunas")
 
     title = "Онлайн-бронирование бань и саун — CRM и расписание парных"
     description = (
@@ -25482,7 +25049,7 @@ def build_saunas_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -25613,8 +25180,6 @@ def build_saunas_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -25630,14 +25195,14 @@ def build_saunas_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -25648,12 +25213,7 @@ def build_saunas_page() -> str:
 def build_glamping_page() -> str:
     """Builds the complete glamping parks and grill gazebos micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "glamping",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для своего глэмпинга или базы отдыха',
-        "Оставьте контакты — поможем настроить шахматку домиков и беседок, учёт залогов за чистоту, допуслуги и приём онлайн-предоплаты.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="glamping")
 
     title = "Онлайн-бронирование глэмпингов и беседок — CRM и шахматка"
     description = (
@@ -25958,7 +25518,7 @@ def build_glamping_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -26089,8 +25649,6 @@ def build_glamping_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -26106,14 +25664,14 @@ def build_glamping_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -26124,12 +25682,7 @@ def build_glamping_page() -> str:
 def build_furniture_cleaning_page() -> str:
     """Builds the complete upholstery and carpet cleaning micro-landing page."""
     nav_html = render_nav_html(active_item="cleaning", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "furniture-cleaning",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для сервиса химчистки мебели',
-        "Оставьте контакты — поможем настроить калькулятор посадочных мест, график выезда мастеров, фотофиксацию пятен и расчет зарплат.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="furniture-cleaning")
 
     title = "Программа для химчистки мебели: CRM, калькулятор посадочных мест и выезд мастеров"
     description = (
@@ -26289,7 +25842,7 @@ def build_furniture_cleaning_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Онлайн-расчёт стоимости чистки диванов и матрасов 24/7, маршруты мастеров с экстракторами по районам, фотофиксация пятен «до/после» и сдельная зарплата без рутины в чатах</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для выездной химчистки">
@@ -26461,7 +26014,7 @@ def build_furniture_cleaning_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -26592,8 +26145,6 @@ def build_furniture_cleaning_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -26609,14 +26160,14 @@ def build_furniture_cleaning_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -26626,12 +26177,7 @@ def build_furniture_cleaning_page() -> str:
 def build_window_cleaning_page() -> str:
     """Builds the complete window, balcony and storefront cleaning micro-landing page."""
     nav_html = render_nav_html(active_item="cleaning", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "window-cleaning",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для сервиса мойки окон',
-        "Оставьте контакты — поможем настроить калькулятор створок и балконов, график выездных бригад, учёт высотных работ и расчет зарплат.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="window-cleaning")
 
     title = "Онлайн-заказ мойки окон, балконов и витрин — CRM и выезд мастеров"
     description = (
@@ -26936,7 +26482,7 @@ def build_window_cleaning_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -27067,8 +26613,6 @@ def build_window_cleaning_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -27084,14 +26628,14 @@ def build_window_cleaning_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -27102,12 +26646,7 @@ def build_window_cleaning_page() -> str:
 def build_pest_control_page() -> str:
     """Builds the complete pest control and disinfection service micro-landing page."""
     nav_html = render_nav_html(active_item="cleaning", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "pest-control",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для службы дезинсекции',
-        "Оставьте контакты — поможем настроить калькулятор обработки помещений, маршруты дезинфекторов, электронные гарантийные талоны и учёт препаратов.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="pest-control")
 
     title = "Онлайн-запись на дезинсекцию и дезинфекцию — CRM службы СЭС"
     description = (
@@ -27412,7 +26951,7 @@ def build_pest_control_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -27543,8 +27082,6 @@ def build_pest_control_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -27560,14 +27097,14 @@ def build_pest_control_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -27579,12 +27116,7 @@ def build_pest_control_page() -> str:
 def build_videopavilion_page() -> str:
     """Builds the complete video pavilion and chroma key studio micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "videopavilion",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для видеопавильона',
-        "Оставьте контакты — поможем настроить сменную сетку 4 и 8 часов, бронь света Aputure/Nanlite, буфер на перекраску циклорамы и договоры для кинокомпаний.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="videopavilion")
 
     title = "Онлайн-бронирование видеопавильонов — CRM и аренда видеостудий"
     description = (
@@ -27721,7 +27253,7 @@ def build_videopavilion_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Посменная сетка 4, 8 и 12 часов, бронь телесуфлера и света Aputure/Nanlite, звукоизоляция и авто-буфер на перекраску циклорамы</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для видеопавильонов и видеостудий">
@@ -27893,7 +27425,7 @@ def build_videopavilion_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -28024,8 +27556,6 @@ def build_videopavilion_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -28041,14 +27571,14 @@ def build_videopavilion_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -28060,12 +27590,7 @@ def build_videopavilion_page() -> str:
 def build_recording_studio_page() -> str:
     """Builds the complete recording studio and podcast studio micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "recording-studio",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для студии звукозаписи',
-        "Оставьте контакты — поможем настроить почасовое бронирование залов, выбор режиссера, видеоподкасты на 4 камеры и онлайн-предоплату.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="recording-studio")
 
     title = "Онлайн-запись в студию звукозаписи — CRM для подкастных и студий звука"
     description = (
@@ -28202,7 +27727,7 @@ def build_recording_studio_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Почасовая сетка тон-залов и вокальных комнат 24/7, выбор записи со звукорежиссером или сухой аренды, подкасты на 4 камеры и онлайн-предоплата</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий звукозаписи и подкастных">
@@ -28374,7 +27899,7 @@ def build_recording_studio_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -28505,8 +28030,6 @@ def build_recording_studio_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -28522,14 +28045,14 @@ def build_recording_studio_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -28541,12 +28064,7 @@ def build_recording_studio_page() -> str:
 def build_equipment_rental_page() -> str:
     """Builds the complete camera and gear rental service micro-landing page."""
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
-    footer_html = render_footer_html(asset_prefix="")
-    lead_html = render_lead_form_html(
-        "equipment-rental",
-        'Получите <span class="mt-hero-accent">бесплатный доступ навсегда</span> для кинорентала',
-        "Оставьте контакты — поможем настроить суточную шахматку техники, проверку арендаторов, электронные акты приема-передачи со сканером серийных номеров и договоры без залога для проверенных продакшнов.",
-    )
+    footer_html = render_footer_html(asset_prefix="", lead_source="equipment-rental")
 
     title = "Учет и онлайн-бронирование рентала съемочной техники — CRM для кинорентала"
     description = (
@@ -28683,7 +28201,7 @@ def build_equipment_rental_page() -> str:
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
               <p class="mt-hero-sub">Суточная шахматка камер Sony FX3/RED, кинооптики и света, скоринг арендаторов, электронные акты приёма-передачи по штрихкодам и тариф Weekend</p>
-              <a class="mt-btn mt-btn-hero" href="#contact">Получить бесплатный доступ</a>
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
             </div>
 
             <ul class="mt-facets mt-facets--full" aria-label="Преимущества для кинорентала и проката съемочной техники">
@@ -28855,7 +28373,7 @@ def build_equipment_rental_page() -> str:
         </div>
 
         <div class="mt-overview-action">
-          <a class="mt-btn mt-btn-cta" href="#contact">Получить бесплатный доступ</a>
+          <a class="mt-btn mt-btn-cta" href="#beta">Получить бесплатный доступ</a>
         </div>
       </section>
 
@@ -28986,8 +28504,6 @@ def build_equipment_rental_page() -> str:
         </div>
       </section>
 
-{lead_html}
-
 {footer_html}
 
     </div>
@@ -29003,14 +28519,14 @@ def build_equipment_rental_page() -> str:
     </div>
 
     <!-- sticky floating CTA -->
-    <a class="mt-btn mt-btn-sticky" href="/#beta">
+    <a class="mt-btn mt-btn-sticky" href="#beta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-3 8H4l7 12 3-8h6L13 2Z"/></svg>
       Получить тестовый доступ
     </a>
 
   </div>
 
-  <script src="/script.js?v=20261026-faq12col"></script>
+  <script src="/script.js?v=20261217-footer-form"></script>
 </body>
 </html>
 '''
@@ -29065,7 +28581,7 @@ def sync_navigation_to_blog():
         after = content.split(end_marker, 1)[1]
         content = before + nav_html + after
 
-    footer_html = render_footer_html(asset_prefix="../")
+    footer_html = render_footer_html(asset_prefix="../", lead_source="blog")
     f_start = "<!-- FOOTER -->"
     f_end = "</footer>"
     if f_start in content and f_end in content:
