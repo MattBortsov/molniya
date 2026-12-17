@@ -9836,3 +9836,56 @@ a.mt-origin-model-row:focus-visible {
     border-radius: 14px;
   }
 }
+
+/* ============================================================
+   HERO WITH RIGHT-SIDE ABSTRACT ILLUSTRATION (e.g. /tire-service)
+   ============================================================ */
+.mt-hero-split {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+.mt-hero--with-art .mt-hero-title {
+  max-width: none;
+  font-size: clamp(38px, 4.9vw, 76px);
+}
+.mt-hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  width: 100%;
+  max-width: 440px;
+}
+.mt-hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@media (max-width: 980px) {
+  .mt-hero-split {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .mt-hero--with-art .mt-hero-title {
+    font-size: clamp(36px, 8.5vw, 58px);
+  }
+  .mt-hero-art {
+    max-width: 340px;
+    justify-self: center;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 560px) {
+  .mt-hero--with-art .mt-hero-title {
+    font-size: clamp(32px, 9.5vw, 46px);
+  }
+  .mt-hero-art {
+    max-width: 280px;
+  }
+}

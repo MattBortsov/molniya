@@ -1593,7 +1593,7 @@ def build_tire_service_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=20261123-start-100vh">
+  <link rel="stylesheet" href="/styles.css?v=20261217-tire-hero-art">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -1614,12 +1614,17 @@ def build_tire_service_page() -> str:
 {nav_html}
 
       <!-- HERO -->
-      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+      <section class="mt-hero mt-hero--with-art" data-screen-label="Герой" data-mt-hero-scene>
 
         <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для шиномонтажа:<br><span class="mt-hero-accent">онлайн-запись, посты и хранение шин</span>
-          </h1>
+          <div class="mt-hero-split">
+            <h1 class="mt-hero-title">
+              Программа для шиномонтажа:<br><span class="mt-hero-accent">онлайн-запись, посты и хранение шин</span>
+            </h1>
+            <div class="mt-hero-art">
+              <img src="/assets/img/tire-service-crm.webp" alt="Абстрактная 3D-иллюстрация CRM для шиномонтажа: колесо и слоты расписания" width="957" height="640" fetchpriority="high" decoding="async">
+            </div>
+          </div>
 
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
