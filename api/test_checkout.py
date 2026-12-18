@@ -63,6 +63,19 @@ class CheckoutTests(unittest.TestCase):
             self.assertEqual(db.execute("SELECT pdf FROM invoices").fetchone()[0],pdf)
             self.assertEqual(db.execute("SELECT count(*) FROM fulfillment").fetchone()[0],1)
 
+    def test_demo_uses_securepay_only_with_demo_terminal(self):
+        with patch("requests.post") as post:
+            post.return_value.json.return_value = {"Success": True}
+            acquiring.call("Init", {"Amount": 1400000}, "TESTDEMO", "fake", "sandbox")
+            self.assertEqual(post.call_args.args[0], "https://securepay.tinkoff.ru/v2/Init")
+            self.assertTrue(Path(post.call_args.kwargs["verify"]).is_file())
+            self.assertTrue(acquiring.valid_url("https://pay.tbank-online.com/test"))
+            self.assertFalse(acquiring.valid_url("https://pay.tbank-online.com.example.org/test"))
+            for key, mode in (("TESTDEMO", "production"), ("LIVE", "sandbox")):
+                with self.assertRaises(ValueError):
+                    acquiring.call("Init", {}, key, "fake", mode)
+            self.assertEqual(post.call_count, 1)
+
     def test_card_verified_flow_and_ambiguity(self):
         ref=self.create(self.data("card"))["ref"]
         with patch.object(acquiring,"call",side_effect=lambda method,fields,*args:{"Success":True,"OrderId":fields["OrderId"],"Amount":fields["Amount"],"PaymentId":"123","PaymentURL":"https://securepayments.tinkoff.ru/test"}) as bank:

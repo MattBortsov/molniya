@@ -1,6 +1,11 @@
 """T-Bank acquiring request signing and notification authentication."""
 import hashlib
 import hmac
+from pathlib import Path
+
+# https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt
+# Scope this trust anchor to securepay requests only.
+BANK_CA = str(Path(__file__).with_name("russian-trusted-root.pem"))
 
 
 def signature(payload, password):
@@ -29,10 +34,13 @@ def authentic(payload, terminal, password):
 
 def call(method, fields, terminal, password, mode):
     import requests
-    base = "https://rest-api-test.tinkoff.ru" if mode == "sandbox" else "https://securepay.tinkoff.ru"
+    # T-Bank routes DEMO terminals through securepay, including the card test cases.
+    if mode not in ("sandbox", "production") or (mode == "sandbox") != terminal.endswith("DEMO"):
+        raise ValueError("Terminal and payment mode do not match")
+    base = "https://securepay.tinkoff.ru"
     payload = dict(fields, TerminalKey=terminal)
     payload["Token"] = signature(payload, password)
-    res = requests.post(f"{base}/v2/{method}", json=payload, timeout=(4,12), allow_redirects=False)
+    res = requests.post(f"{base}/v2/{method}", json=payload, verify=BANK_CA, timeout=(4,12), allow_redirects=False)
     res.raise_for_status()
     result = res.json()
     if not isinstance(result, dict):
@@ -47,6 +55,6 @@ def valid_url(value):
         return (url.scheme == "https" and not url.username and not url.password and url.port in (None,443)
                 and url.hostname in {"securepayments.tinkoff.ru","securepay.tinkoff.ru","securepayment.tinkoff.ru",
                                      "securepayments.tbank.ru","securepay.tbank.ru","payment.tbank.ru",
-                                     "rest-api-test.tinkoff.ru"})
+                                     "pay.tbank-online.com"})
     except (TypeError, ValueError):
         return False
