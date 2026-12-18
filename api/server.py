@@ -22,9 +22,11 @@ import requests
 
 if __package__:
     from . import blog as blog_store, leads as lead_store
+    from .payments import handlers as payment_handlers, config as payment_config, store as payment_store, reconcile as payment_worker
 else:
     import blog as blog_store
     import leads as lead_store
+    from payments import handlers as payment_handlers, config as payment_config, store as payment_store, reconcile as payment_worker
 
 
 OPENROUTER_URL = "https://openrouter.ai/api/alpha/decisions"
@@ -704,6 +706,9 @@ class MolniyaApiHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         path = urlsplit(self.path).path
+        if path.startswith("/api/payments/"):
+            payment_handlers.dispatch(self, validate_lead)
+            return
         if path == "/health":
             self._send_json(HTTPStatus.OK, {"status": "ok"})
             return
@@ -758,6 +763,9 @@ class MolniyaApiHandler(BaseHTTPRequestHandler):
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "Не найдено"})
 
     def do_POST(self) -> None:  # noqa: N802
+        if urlsplit(self.path).path.startswith("/api/payments/"):
+            payment_handlers.dispatch(self, validate_lead)
+            return
         if urlsplit(self.path).path == "/api/seosmith":
             self._handle_seosmith()
             return
@@ -1018,7 +1026,10 @@ class MolniyaApiHandler(BaseHTTPRequestHandler):
 def run() -> None:
     blog_store.rebuild_public()
     lead_store.init_db()
+    payment_store.initialize(payment_config.path())
+    threading.Thread(target=payment_worker.run, daemon=True, name="payment-worker").start()
     threading.Thread(target=_retry_pending_leads, daemon=True, name="telegram-lead-retry").start()
+    threading.Thread(target=lead_store.run_email_worker, daemon=True, name="lead-email-retry").start()
     host = os.getenv("API_HOST", "0.0.0.0")
     port = int(os.getenv("API_PORT", "8080"))
     server = ThreadingHTTPServer((host, port), MolniyaApiHandler)

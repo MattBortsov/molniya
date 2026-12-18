@@ -1,0 +1,55 @@
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M5 3q0-1 1-1h8l5 5v14q0 1-1 1H6q-1 0-1-1zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="gift" viewBox="0 0 24 24"><path d="M12 7C1 7 8-4 12 7c4-11 11 0 0 0v14M3 7h18v5H3zM5 12v9h14v-9"/></symbol>
+</defs></svg>
+<main class="mt-payment" data-payment-checkout><div class="layout" id="layout">
+<div id="pricing">
+<h1 tabindex="-1">Тарифы <span class="mt-hero-accent">Молнии</span></h1>
+<p class="intro">Выберите срок доступа и укажите, кто будет платить.</p>
+<fieldset><legend>На какой срок подключиться?</legend>
+<div class="opts">
+<label class="tile"><input name="term" type="radio" value="12"><i class="dot"></i><span><span class="head">1 год</span><span class="muted">@MONTHS12@ месяцев доступа</span></span><span class="cost">@PRICE12@</span></label>
+<label class="tile"><input name="term" type="radio" value="24" checked><i class="dot"></i><span><span class="head">2 года <span class="bonus"><svg><use href="#gift"/></svg>+3 месяца в подарок</span></span><span class="muted">@MONTHS24@ месяцев доступа</span></span><span class="cost">@PRICE24@</span></label>
+</div></fieldset>
+<fieldset class="paygroup" aria-label="Тип плательщика"><div class="payer-switch">
+<label><input type="radio" name="payer" value="person" checked><span>Как физическое лицо</span><small>включая самозанятых</small></label>
+<label><input type="radio" name="payer" value="business"><span>Как юридическое лицо</span><small>включая ИП</small></label>
+</div></fieldset>
+
+</div>
+<div id="details" hidden>
+<button id="back" class="quiet"><svg style="transform:rotate(180deg)"><use href="#right"/></svg>Назад к тарифам</button>
+<h1 tabindex="-1">Данные <span class="mt-hero-accent">для оплаты</span></h1>
+<div class="fields">
+<label class="mt-lead-field wide"><span id="who">Имя</span><input id="name" required maxlength="80" placeholder="Как к вам обращаться" autocomplete="off"></label>
+<label class="mt-lead-field">Телефон<input id="phone" required maxlength="32" type="tel" placeholder="+7 999 000-00-00" autocomplete="off"></label>
+<label class="mt-lead-field">Электронная почта<input id="email" required maxlength="254" type="email" placeholder="mail@example.ru" autocomplete="off"></label>
+<div id="business" class="wide" hidden>
+<label class="mt-lead-field" for="inn">ИНН организации или ИП
+<input id="inn" inputmode="numeric" autocomplete="off" placeholder="10 или 12 цифр" maxlength="12" aria-describedby="lookup"></label>
+<div id="lookup" role="status" aria-live="polite" hidden><strong id="found"></strong><span id="reg"></span></div>
+<button id="retryInn" type="button" class="quiet" hidden>Повторить проверку</button>
+</div>
+</div>
+<fieldset class="paymethods"><legend>Способ оплаты</legend><div class="opts methods">
+<label class="tile"><input name="method" type="radio" value="card" checked><i class="dot"></i><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 15h3"/></svg><span><span class="payname">Банковской картой</span></span></label>
+<label class="tile"><input name="method" type="radio" value="invoice"><i class="dot"></i><svg><use href="#doc"/></svg><span><span class="payname">По счёту</span></span></label>
+</div></fieldset>
+<p class="intro" id="reason"></p>
+<label class="confirm"><input id="terms" type="checkbox" required><span>Принимаю <a href="/payment-terms.html" target="_blank" rel="noopener">условия покупки</a></span></label>
+<label class="confirm"><input id="privacy" type="checkbox" required><span>Даю <a href="/payment-privacy.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
+</div>
+<aside>
+<div class="paper">
+<div class="top"><img alt="" src="/assets/img/logo/molniya-mark-mono-white.svg"><small>Доступ к CRM «Молния»</small><div class="duration" id="duration"></div><div id="ticks" class="ticks" aria-hidden="true"></div></div>
+<dl class="inset" aria-live="polite"><div class="row"><dt>Оплаченный срок</dt><dd id="period"></dd></div><div class="row gift" id="extra"><dt>В подарок</dt><dd>3 месяца</dd></div><div class="row"><dt id="rowLabel">Плательщик</dt><dd id="how"></dd></div></dl>
+<div class="rip"></div>
+<div class="inset"><div class="total" id="total">К оплате <strong id="price"></strong></div><p id="payError" role="status" class="demo" hidden></p><button type="button" class="mt-btn mt-btn-cta" id="go" disabled><span id="action"></span><svg><use href="#right"/></svg></button>
+<div class="fine"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><span id="hint">Без автоматических списаний</span></div></div>
+</div>
+<div class="support"><img src="/assets/img/logo/molniya-mark.svg" alt=""><p><b>Что будет после оплаты?</b>Менеджер свяжется с вами и подключит вас к «Молнии».</p></div>
+</aside>
+</div>
+</main>

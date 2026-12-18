@@ -186,6 +186,7 @@ def init_db() -> None:
             CREATE INDEX IF NOT EXISTS leads_pending_telegram
             ON leads(telegram_sent_at_utc, telegram_last_attempt_at_utc);
         """)
+        connection.execute("""CREATE TABLE IF NOT EXISTS lead_email_outbox (lead_id TEXT PRIMARY KEY REFERENCES leads(id), sent_at TEXT, attempts INTEGER DEFAULT 0, next_try INTEGER DEFAULT 0)""")
         columns = {row["name"] for row in connection.execute("PRAGMA table_info(leads)")}
         if "source_slug" not in columns:
             connection.execute("ALTER TABLE leads ADD COLUMN source_slug TEXT NOT NULL DEFAULT 'home'")
@@ -230,6 +231,7 @@ def save_lead(lead: dict[str, Any]) -> dict[str, Any]:
                 json.dumps(utm, ensure_ascii=False),
             ),
         )
+        connection.execute("INSERT OR IGNORE INTO lead_email_outbox(lead_id) VALUES(?)", (record["id"],))
     return record
 
 
@@ -268,3 +270,42 @@ def pending_telegram_leads(limit: int = 20) -> list[dict[str, Any]]:
         item["utm"] = parsed_utm if isinstance(parsed_utm, dict) else {}
         result.append(item)
     return result
+
+
+def retry_lead_email() -> None:
+    import time
+    if __package__:
+        from .payments import mail
+    else:
+        from payments import mail
+    if not mail.configured():
+        return
+    now = int(time.time())
+    with closing(_connect()) as connection, connection:
+        connection.execute("BEGIN IMMEDIATE")
+        row = connection.execute("""SELECT l.id,l.name,l.email,q.attempts FROM lead_email_outbox q
+            JOIN leads l ON l.id=q.lead_id WHERE q.sent_at IS NULL AND q.next_try<=?
+            ORDER BY q.next_try LIMIT 1""", (now,)).fetchone()
+        if not row:
+            return
+        connection.execute("UPDATE lead_email_outbox SET attempts=attempts+1,next_try=? WHERE lead_id=?",
+                           (now+120,row["id"]))
+    try:
+        mail.lead_confirmation(dict(row))
+    except Exception:
+        with closing(_connect()) as connection, connection:
+            connection.execute("UPDATE lead_email_outbox SET next_try=? WHERE lead_id=?",
+                               (now+min(3600,60*2**min(6,row["attempts"])),row["id"]))
+    else:
+        with closing(_connect()) as connection, connection:
+            connection.execute("UPDATE lead_email_outbox SET sent_at=? WHERE lead_id=?", (_now(),row["id"]))
+
+
+def run_email_worker() -> None:
+    import time
+    while True:
+        try:
+            retry_lead_email()
+        except (OSError, sqlite3.Error):
+            pass
+        time.sleep(5)

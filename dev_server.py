@@ -30,8 +30,10 @@ def load_local_env(path: Path) -> None:
 
 load_local_env(PROJECT_ROOT / ".env")
 
-from api import blog as blog_store  # noqa: E402
-from api.server import MolniyaApiHandler  # noqa: E402
+from api import blog as blog_store, leads as lead_store  # noqa: E402
+from api.server import MolniyaApiHandler
+from api.payments import config as payment_config, store as payment_store, reconcile as payment_worker
+import threading  # noqa: E402
 
 
 class DevHandler(MolniyaApiHandler, SimpleHTTPRequestHandler):
@@ -41,10 +43,10 @@ class DevHandler(MolniyaApiHandler, SimpleHTTPRequestHandler):
         request_path = urlsplit(self.path).path
         parts = PurePosixPath(request_path).parts
 
-        if request_path == "/health" or request_path in {"/blog", "/blog/", "/sitemap.xml"} or request_path.startswith("/blog/"):
+        if request_path.startswith("/api/payments/") or request_path == "/health" or request_path in {"/blog", "/blog/", "/sitemap.xml"} or request_path.startswith("/blog/"):
             MolniyaApiHandler.do_GET(self)
             return
-        if request_path.startswith("/api/") or any(part.startswith(".") for part in parts):
+        if request_path.startswith(("/api/", "/scripts/", "/nginx/", "/docs/")) or request_path.endswith(".py") or any(part.startswith(".") for part in parts):
             self._send_json(HTTPStatus.NOT_FOUND, {"error": "Не найдено"})
             return
         SimpleHTTPRequestHandler.do_GET(self)
@@ -65,6 +67,12 @@ def run() -> None:
 
     os.chdir(PROJECT_ROOT)
     blog_store.rebuild_public()
+    os.environ.setdefault("MOLNIYA_PAY_DB_PATH", str(PROJECT_ROOT / ".payments-data/payments.sqlite3"))
+    os.environ.setdefault("MOLNIYA_PAY_PUBLIC_ORIGIN", f"http://{args.host}:{args.port}")
+    lead_store.init_db()
+    threading.Thread(target=lead_store.run_email_worker, daemon=True).start()
+    payment_store.initialize(payment_config.path())
+    threading.Thread(target=payment_worker.run, daemon=True).start()
     server = ThreadingHTTPServer((args.host, args.port), DevHandler)
     print(f"Molniya is available at http://{args.host}:{args.port}")
     try:

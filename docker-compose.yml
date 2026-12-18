@@ -16,12 +16,18 @@ services:
     volumes:
       - leads-data:/data
 
+  payments-data-init:
+    image: busybox:1.37
+    command: ["sh", "-c", "chown 65534:65534 /data && chmod 700 /data"]
+    volumes:
+      - payments-data:/data
+
   nginx:
     image: nginx:alpine
     container_name: molniya-nginx
     restart: unless-stopped
     ports:
-      - "8090:80"
+      - "127.0.0.1:8090:80"
     networks:
       - default
       - edge
@@ -50,9 +56,39 @@ services:
         condition: service_completed_successfully
       leads-data-init:
         condition: service_completed_successfully
+      payments-data-init:
+        condition: service_completed_successfully
     security_opt:
       - no-new-privileges:true
     environment:
+      MOLNIYA_PAY_DB_PATH: /payments-data/payments.sqlite3
+      MOLNIYA_PAY_POLICY_DIR: /policy
+      MOLNIYA_PAY_ENV: ${MOLNIYA_PAY_ENV:-production}
+      MOLNIYA_PAY_PUBLIC_ORIGIN: ${MOLNIYA_PAY_PUBLIC_ORIGIN:-https://molniya-tech.ru}
+      MOLNIYA_PAY_CARD_ENABLED: ${MOLNIYA_PAY_CARD_ENABLED:-}
+      MOLNIYA_PAY_INVOICE_ENABLED: ${MOLNIYA_PAY_INVOICE_ENABLED:-}
+      MOLNIYA_PAY_SELLER_CONFIG: ${MOLNIYA_PAY_SELLER_CONFIG:-}
+
+      MOLNIYA_PAY_RECEIPT_MODE: ${MOLNIYA_PAY_RECEIPT_MODE:-}
+      MOLNIYA_PAY_TAXATION: ${MOLNIYA_PAY_TAXATION:-}
+      MOLNIYA_PAY_TAX: ${MOLNIYA_PAY_TAX:-}
+      MOLNIYA_PAY_PAYMENT_METHOD: ${MOLNIYA_PAY_PAYMENT_METHOD:-}
+      MOLNIYA_PAY_PAYMENT_OBJECT: ${MOLNIYA_PAY_PAYMENT_OBJECT:-}
+      MOLNIYA_PAY_MANAGER_CHAT_ID: ${MOLNIYA_PAY_MANAGER_CHAT_ID:-}
+      MOLNIYA_PAY_INVOICE_DUE_DAYS: ${MOLNIYA_PAY_INVOICE_DUE_DAYS:-10}
+      TBANK_TERMINAL_KEY: ${TBANK_TERMINAL_KEY:-}
+      TBANK_TERMINAL_PASSWORD: ${TBANK_TERMINAL_PASSWORD:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      EMAIL_INFO: ${EMAIL_INFO:-}
+      EMAIL_INFO_PASSWORD: ${EMAIL_INFO_PASSWORD:-}
+      EMAIL: ${EMAIL:-}
+      EMAIL_USER: ${EMAIL_USER:-}
+      EMAIL_PASSWORD: ${EMAIL_PASSWORD:-}
+      EMAIL_APP_PASSWORD: ${EMAIL_APP_PASSWORD:-}
       PYTHONDONTWRITEBYTECODE: "1"
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL: ${OPENROUTER_MODEL:-typesafe/jev-1.13}
@@ -75,6 +111,10 @@ services:
       - ./blog:/blog-template:ro
       - blog-data:/data
       - leads-data:/leads-data
+      - payments-data:/payments-data
+      - ./assets/img/logo/molniya-mark-180.png:/policy/molniya-mark.png:ro
+      - ./payment-terms.html:/policy/payment-terms.html:ro
+      - ./payment-privacy.html:/policy/payment-privacy.html:ro
       - ./privacy.html:/policy/privacy.html:ro
     tmpfs:
       - /tmp:size=8m
@@ -92,3 +132,4 @@ networks:
 volumes:
   blog-data:
   leads-data:
+  payments-data:
