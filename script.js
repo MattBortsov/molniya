@@ -525,6 +525,67 @@ function initIndustryFitForm() {
   });
 }
 
+/* ---- UTM attribution: capture on landing, keep across navigation, attach to leads ---- */
+const MT_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'yclid'];
+const MT_UTM_STORAGE_KEY = 'mt_utm_params_v1';
+
+function readUrlUtms() {
+  const result = {};
+  try {
+    const params = new URLSearchParams(window.location.search || '');
+    for (const key of MT_UTM_KEYS) {
+      const val = params.get(key);
+      if (val && val.trim()) {
+        result[key] = val.trim().slice(0, 180);
+      }
+    }
+  } catch (_err) {
+    // Ignore malformed query strings
+  }
+  return result;
+}
+
+function readStoredUtms() {
+  for (const storeName of ['sessionStorage', 'localStorage']) {
+    try {
+      const raw = window[storeName]?.getItem(MT_UTM_STORAGE_KEY);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        const clean = {};
+        for (const key of MT_UTM_KEYS) {
+          if (typeof parsed[key] === 'string' && parsed[key].trim()) {
+            clean[key] = parsed[key].trim().slice(0, 180);
+          }
+        }
+        if (Object.keys(clean).length) return clean;
+      }
+    } catch (_err) {
+      // Storage may be disabled in private mode / WebView
+    }
+  }
+  return {};
+}
+
+function initUtmTracking() {
+  const fromUrl = readUrlUtms();
+  if (!Object.keys(fromUrl).length) return;
+  const serialized = JSON.stringify(fromUrl);
+  for (const storeName of ['sessionStorage', 'localStorage']) {
+    try {
+      window[storeName]?.setItem(MT_UTM_STORAGE_KEY, serialized);
+    } catch (_err) {
+      // Ignore quota / privacy errors
+    }
+  }
+}
+
+function collectLeadUtms() {
+  const stored = readStoredUtms();
+  const fromUrl = readUrlUtms();
+  return Object.keys(fromUrl).length ? { ...stored, ...fromUrl } : stored;
+}
+
 /* ---- Contact requests are sent through the same-origin API ---- */
 function initLeadForm() {
   const forms = Array.from(document.querySelectorAll('[data-lead-form]'));
@@ -558,7 +619,8 @@ function initLeadForm() {
             phone: form.elements.phone.value.trim(),
             source: form.dataset.leadSource,
             consent: form.elements.consent.checked,
-            website: form.elements.website.value
+            website: form.elements.website.value,
+            utm: collectLeadUtms()
           }),
           signal: controller.signal
         });
@@ -4292,6 +4354,7 @@ function initApp() {
   initStickyCta();
   initCookieBanner();
   initIndustryFitForm();
+  initUtmTracking();
   initLeadForm();
   initVisibilityGallery();
   initRequisitesCopy();

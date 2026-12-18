@@ -979,7 +979,7 @@ def build_auto_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -1453,7 +1453,7 @@ def build_detailing_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -1951,7 +1951,7 @@ def build_tire_service_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -2517,7 +2517,7 @@ def build_beauty_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -3014,7 +3014,7 @@ def build_barbershop_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -3511,7 +3511,7 @@ def build_nails_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -4008,7 +4008,7 @@ def build_massage_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -4505,7 +4505,7 @@ def build_brows_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -5002,7 +5002,7 @@ def build_epilation_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -5476,7 +5476,7 @@ def build_tattoo_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -6022,7 +6022,7 @@ def build_health_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -6617,7 +6617,7 @@ def build_spaces_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -7131,7 +7131,7 @@ def build_photostudios_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -7677,7 +7677,7 @@ def build_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -8192,7 +8192,7 @@ def build_psychologist_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -8699,7 +8699,7 @@ def build_psychotherapist_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -9214,7 +9214,7 @@ def build_stretching_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -9731,7 +9731,7 @@ def build_yoga_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -9823,7 +9823,7 @@ def build_thanks_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 """
@@ -9991,7 +9991,7 @@ def build_start_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 """
@@ -10584,7 +10584,7 @@ def build_calendar_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -11173,7 +11173,7 @@ def build_inn_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -11851,7 +11851,7 @@ def build_margin_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -12414,7 +12414,7 @@ def build_carwash_weather_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -13018,7 +13018,7 @@ def build_qr_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -13715,7 +13715,7 @@ def build_salary_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -14255,7 +14255,7 @@ def build_education_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -14729,7 +14729,7 @@ def build_dance_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -15203,7 +15203,7 @@ def build_kids_center_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -15719,7 +15719,7 @@ def build_pets_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -16235,7 +16235,7 @@ def build_repair_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -16755,7 +16755,7 @@ def build_pricing_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -17335,7 +17335,7 @@ def build_dikidi_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -17921,7 +17921,7 @@ def build_yclients_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -18489,7 +18489,7 @@ def build_pricelist_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=20261217-footer-form" defer></script>
+    <script src="/script.js?v=20261218-utm" defer></script>
   </div>
 </body>
 </html>'''
@@ -19132,7 +19132,7 @@ def build_acquiring_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=20261217-footer-form" defer></script>
+    <script src="/script.js?v=20261218-utm" defer></script>
   </div>
 </body>
 </html>'''
@@ -19478,7 +19478,7 @@ def build_tools_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>'''
 
@@ -20024,7 +20024,7 @@ def build_shifts_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>'''
 
@@ -20884,7 +20884,7 @@ def build_about_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 """
@@ -20981,7 +20981,7 @@ def build_404_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 """
@@ -21241,7 +21241,7 @@ def build_requisites_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 """
@@ -21585,7 +21585,7 @@ def build_privacy_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 """
@@ -21866,7 +21866,7 @@ def build_terms_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 """
@@ -22364,7 +22364,7 @@ def build_trainers_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -22862,7 +22862,7 @@ def build_martial_arts_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -23331,7 +23331,7 @@ def build_quests_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -23800,7 +23800,7 @@ def build_vr_arena_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -24269,7 +24269,7 @@ def build_karting_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -24738,7 +24738,7 @@ def build_anticafe_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -25207,7 +25207,7 @@ def build_saunas_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -25676,7 +25676,7 @@ def build_glamping_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -26172,7 +26172,7 @@ def build_furniture_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -26640,7 +26640,7 @@ def build_window_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -27109,7 +27109,7 @@ def build_pest_control_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -27583,7 +27583,7 @@ def build_videopavilion_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -28057,7 +28057,7 @@ def build_recording_studio_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''
@@ -28531,7 +28531,7 @@ def build_equipment_rental_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=20261217-footer-form"></script>
+  <script src="/script.js?v=20261218-utm"></script>
 </body>
 </html>
 '''

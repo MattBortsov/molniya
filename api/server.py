@@ -32,7 +32,9 @@ OPENROUTER_MODEL = os.getenv("OPENROUTER_MODEL", "typesafe/jev-1.13")
 MAX_BODY_BYTES = 4_096
 MAX_WEBHOOK_BYTES = 2_000_000
 MAX_BUSINESS_LENGTH = 240
-MAX_LEAD_BODY_BYTES = 2_048
+MAX_LEAD_BODY_BYTES = 4_096
+UTM_KEYS = ("utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "yclid")
+MAX_UTM_VALUE_LENGTH = 180
 TELEGRAM_LEADS_CHAT_ID = "-1003993624474"
 RATE_WINDOW_SECONDS = 60
 RATE_REQUESTS = 8
@@ -579,12 +581,26 @@ def rate_limit_allows(ip_address: str, now: float | None = None) -> bool:
         return True
 
 
-def validate_lead(payload: Any) -> dict[str, str]:
-    """Accept only the three contact fields needed to reply to an applicant."""
+def _clean_utm(payload: dict[str, Any]) -> dict[str, str]:
+    raw_utm = payload.get("utm") if isinstance(payload.get("utm"), dict) else {}
+    cleaned: dict[str, str] = {}
+    for key in UTM_KEYS:
+        value = raw_utm.get(key) if key in raw_utm else payload.get(key)
+        if not isinstance(value, str):
+            continue
+        normalized = "".join(ch for ch in value if ord(ch) >= 32).strip()
+        normalized = " ".join(normalized.split())
+        if normalized:
+            cleaned[key] = normalized[:MAX_UTM_VALUE_LENGTH]
+    return cleaned
+
+
+def validate_lead(payload: Any) -> dict[str, Any]:
+    """Accept contact fields, source, and sanitized UTM parameters."""
     if not isinstance(payload, dict) or payload.get("consent") is not True:
         raise ValueError("Подтвердите согласие на обработку данных")
 
-    fields: dict[str, str] = {}
+    fields: dict[str, Any] = {}
     for key in ("name", "email", "phone"):
         value = payload.get(key)
         if not isinstance(value, str):
@@ -603,10 +619,11 @@ def validate_lead(payload: Any) -> dict[str, str]:
         raise ValueError("Неизвестная форма заявки")
     fields["source_slug"] = source
     fields["form_name"] = lead_store.FORM_NAMES[source]
+    fields["utm"] = _clean_utm(payload)
     return fields
 
 
-def send_lead_to_telegram(lead: dict[str, str]) -> None:
+def send_lead_to_telegram(lead: dict[str, Any]) -> None:
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         raise RuntimeError("Telegram bot is not configured")
@@ -617,6 +634,14 @@ def send_lead_to_telegram(lead: dict[str, str]) -> None:
     proxies = {"https": proxy_url} if proxy_url else None
 
     page_url = f"https://molniya-tech.ru{lead_store.SOURCE_PATHS[lead['source_slug']]}"
+    raw_utm = lead.get("utm")
+    utm = raw_utm if isinstance(raw_utm, dict) else {}
+    utm_lines = [
+        f"{escape(key, quote=False)}: {escape(utm[key], quote=False)}"
+        for key in UTM_KEYS
+        if isinstance(utm.get(key), str) and utm[key]
+    ]
+    utm_block = ("\n\n<b>UTM-метки:</b>\n" + "\n".join(utm_lines)) if utm_lines else ""
     text = (
         f"<b>Заявка №{escape(lead['id'][:8].upper())}</b>\n\n"
         "<b>Информация о клиенте:</b>\n"
@@ -627,6 +652,7 @@ def send_lead_to_telegram(lead: dict[str, str]) -> None:
         f"Код заявки: <code>{escape(lead['id'])}</code>\n"
         f"Форма: {escape(lead['form_name'], quote=False)}\n"
         f'<a href="{escape(page_url, quote=True)}">{escape(page_url, quote=False)}</a>'
+        f"{utm_block}"
     )
     with requests.Session() as session:
         session.trust_env = False

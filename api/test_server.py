@@ -556,6 +556,63 @@ class LeadFormTests(unittest.TestCase):
         self.assertIn("Имя: Анна &lt;VIP&gt;", message)
         self.assertNotIn("Анна <VIP>", message)
 
+    def test_utm_tags_are_saved_and_included_in_telegram_message(self) -> None:
+        payload = {
+            "name": "Иван",
+            "email": "ivan@example.com",
+            "phone": "+79991234567",
+            "consent": True,
+            "source": "tire-service",
+            "utm": {
+                "utm_source": "yandex",
+                "utm_medium": "cpc",
+                "utm_campaign": "shinomontazh_<test>",
+                "utm_content": "banner_1",
+                "utm_term": "crm для шиномонтажа",
+                "yclid": "1234567890",
+                "ignored_key": "should_not_appear",
+            },
+        }
+        with patch("server.rate_limit_allows", return_value=True), patch("server.send_lead_to_telegram") as send:
+            status, result = self.post_lead(payload)
+        self.assertEqual((status, result), (200, {"ok": True}))
+        stored = self.stored_leads()[0]
+        saved_utm = json.loads(stored["utm_json"])
+        self.assertEqual(saved_utm["utm_source"], "yandex")
+        self.assertNotIn("ignored_key", saved_utm)
+        lead_record = send.call_args.args[0]
+        with patch.dict(os.environ, {"TELEGRAM_BOT_TOKEN": "test-token", "TELEGRAM_PROXY_URL": "", "OPENROUTER_PROXY_URL": ""}), patch("server.requests.Session") as session_factory:
+            session = session_factory.return_value.__enter__.return_value
+            session.post.return_value.json.return_value = {"ok": True}
+            send_lead_to_telegram(lead_record)
+        message = session.post.call_args.kwargs["json"]["text"]
+        self.assertIn("<b>UTM-метки:</b>", message)
+        self.assertIn("utm_source: yandex", message)
+        self.assertIn("utm_medium: cpc", message)
+        self.assertIn("utm_campaign: shinomontazh_&lt;test&gt;", message)
+        self.assertIn("utm_term: crm для шиномонтажа", message)
+        self.assertIn("yclid: 1234567890", message)
+        self.assertNotIn("ignored_key", message)
+
+    def test_retry_preserves_utm_tags(self) -> None:
+        record = lead_store.save_lead(
+            validate_lead({
+                "name": "Ольга",
+                "email": "olga@example.com",
+                "phone": "+79991234567",
+                "consent": True,
+                "source": "auto",
+                "utm": {"utm_source": "vk", "utm_campaign": "spring"},
+            })
+        )
+        lead_store.mark_telegram_attempt(record["id"], False)
+        with sqlite3.connect(self.db_path) as connection:
+            connection.execute("UPDATE leads SET telegram_last_attempt_at_utc = '2000-01-01T00:00:00+00:00' WHERE id = ?", (record["id"],))
+        with patch("server.send_lead_to_telegram") as send:
+            retry_pending_leads_once()
+        send.assert_called_once_with(record)
+        self.assertEqual(send.call_args.args[0]["utm"], {"utm_source": "vk", "utm_campaign": "spring"})
+
     def test_telegram_uses_existing_socks_proxy_when_needed(self) -> None:
         lead = lead_store.save_lead({"name": "Анна", "email": "anna@example.com", "phone": "+79991234567"})
         env = {"TELEGRAM_BOT_TOKEN": "test-token", "TELEGRAM_PROXY_URL": "", "OPENROUTER_PROXY_URL": "socks5://user:pass@proxy.example:1080"}

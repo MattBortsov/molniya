@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sqlite3
 import uuid
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Any
 
 
 SITE_ROOT = Path(__file__).resolve().parent.parent
@@ -178,7 +180,8 @@ def init_db() -> None:
                 consent_document_sha256 TEXT NOT NULL REFERENCES consent_documents(sha256),
                 telegram_sent_at_utc TEXT,
                 telegram_attempts INTEGER NOT NULL DEFAULT 0,
-                telegram_last_attempt_at_utc TEXT
+                telegram_last_attempt_at_utc TEXT,
+                utm_json TEXT NOT NULL DEFAULT '{}'
             );
             CREATE INDEX IF NOT EXISTS leads_pending_telegram
             ON leads(telegram_sent_at_utc, telegram_last_attempt_at_utc);
@@ -188,13 +191,16 @@ def init_db() -> None:
             connection.execute("ALTER TABLE leads ADD COLUMN source_slug TEXT NOT NULL DEFAULT 'home'")
         if "form_name" not in columns:
             connection.execute("ALTER TABLE leads ADD COLUMN form_name TEXT NOT NULL DEFAULT 'Главная — бесплатный доступ'")
+        if "utm_json" not in columns:
+            connection.execute("ALTER TABLE leads ADD COLUMN utm_json TEXT NOT NULL DEFAULT '{}'")
 
 
-def save_lead(lead: dict[str, str]) -> dict[str, str]:
+def save_lead(lead: dict[str, Any]) -> dict[str, Any]:
     """Save the accepted application and the exact policy shown at submission."""
     policy_bytes = _policy_path().read_bytes()
     policy_sha256 = hashlib.sha256(policy_bytes).hexdigest()
     policy_html = policy_bytes.decode("utf-8")
+    utm = lead.get("utm") if isinstance(lead.get("utm"), dict) else {}
     record = {
         "id": uuid.uuid4().hex,
         "received_at_utc": _now(),
@@ -205,6 +211,7 @@ def save_lead(lead: dict[str, str]) -> dict[str, str]:
         "form_name": lead.get("form_name", FORM_NAMES["home"]),
         "consent_text": CONSENT_TEXT,
         "consent_document_sha256": policy_sha256,
+        "utm": utm,
     }
     with closing(_connect()) as connection, connection:
         connection.execute(
@@ -214,12 +221,13 @@ def save_lead(lead: dict[str, str]) -> dict[str, str]:
         connection.execute(
             """INSERT INTO leads
                (id, received_at_utc, name, email, phone, source_slug, form_name,
-                consent_checked, consent_text, consent_document_sha256)
-               VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?)""",
+                consent_checked, consent_text, consent_document_sha256, utm_json)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)""",
             (
                 record["id"], record["received_at_utc"], record["name"], record["email"],
                 record["phone"], record["source_slug"], record["form_name"],
                 record["consent_text"], record["consent_document_sha256"],
+                json.dumps(utm, ensure_ascii=False),
             ),
         )
     return record
@@ -237,16 +245,26 @@ def mark_telegram_attempt(lead_id: str, sent: bool) -> None:
         )
 
 
-def pending_telegram_leads(limit: int = 20) -> list[dict[str, str]]:
+def pending_telegram_leads(limit: int = 20) -> list[dict[str, Any]]:
     cutoff = (datetime.now(timezone.utc) - timedelta(seconds=60)).isoformat(timespec="seconds")
     with closing(_connect()) as connection:
         rows = connection.execute(
             """SELECT id, received_at_utc, name, email, phone, source_slug, form_name,
-                      consent_text, consent_document_sha256
+                      consent_text, consent_document_sha256, utm_json
                FROM leads
                WHERE telegram_sent_at_utc IS NULL
                  AND (telegram_last_attempt_at_utc IS NULL OR telegram_last_attempt_at_utc <= ?)
                ORDER BY received_at_utc LIMIT ?""",
             (cutoff, limit),
         ).fetchall()
-    return [dict(row) for row in rows]
+    result: list[dict[str, Any]] = []
+    for row in rows:
+        item = dict(row)
+        raw_utm = item.pop("utm_json", "{}")
+        try:
+            parsed_utm = json.loads(raw_utm) if isinstance(raw_utm, str) else {}
+        except json.JSONDecodeError:
+            parsed_utm = {}
+        item["utm"] = parsed_utm if isinstance(parsed_utm, dict) else {}
+        result.append(item)
+    return result
