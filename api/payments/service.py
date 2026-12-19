@@ -198,7 +198,7 @@ def start_payment(path, session, ref):
             raise Error(503,"Оплата картой временно недоступна")
         merchant=store.token()[:32]
         terminal,password=config.terminal()
-        description=f"Предоставление доступа к программе для ЭВМ «Молния» на {order['paid_months']} месяцев"
+        description=f"Предоставление доступа к программе для ЭВМ «Молния» на {order['paid_months']} мес."
         if order["bonus_months"]:
             description+=f" + {order['bonus_months']} месяца в подарок"
         receipt = card_receipt(order,description) if config.env("MOLNIYA_PAY_RECEIPT_MODE")=="bank" else None
