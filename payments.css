@@ -52,3 +52,12 @@ aside{position:sticky;top:24px;min-width:0}.paper{background:var(--mt-surface-2)
 .mt-payment .payment-faq { padding: 12px 0; border-bottom:1px solid var(--mt-border); }
 .mt-payment .payment-faq summary { cursor:pointer; font-weight:600; padding:8px 0; }
 .mt-payment .payment-faq p { color:var(--mt-text-body); padding: 8px 0; }
+
+.mt-payment .payment-includes{margin:32px 0 0;padding:24px;border:1px solid #e7e1da;border-radius:18px;background:#fffaf7}
+.mt-payment .payment-includes h2{font-size:21px;line-height:1.2}
+.mt-payment .payment-includes p{margin-top:8px;color:var(--mt-text-body);font-size:14px}
+.mt-payment .payment-includes ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;padding:0;margin:18px 0 0;list-style:none}
+.mt-payment .payment-includes li{display:flex;align-items:flex-start;gap:10px;font-weight:600;color:var(--mt-text-strong);line-height:1.4}
+.mt-payment .payment-includes li svg{width:20px;height:20px;stroke:var(--mt-accent);stroke-width:2.4}
+.mt-payment .payment-includes p.payment-includes-note{margin-top:18px;font-size:13px}
+@media(max-width:560px){.mt-payment .payment-includes{padding:20px}.mt-payment .payment-includes ul{grid-template-columns:1fr;gap:10px}}
