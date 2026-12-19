@@ -61,3 +61,17 @@ aside{position:sticky;top:24px;min-width:0}.paper{background:var(--mt-surface-2)
 .mt-payment .payment-includes li svg{width:20px;height:20px;stroke:var(--mt-accent);stroke-width:2.4}
 .mt-payment .payment-includes p.payment-includes-note{margin-top:18px;font-size:13px}
 @media(max-width:560px){.mt-payment .payment-includes{padding:20px}.mt-payment .payment-includes ul{grid-template-columns:1fr;gap:10px}}
+
+/* FAQ */
+.mt-payment[aria-label="Вопросы и ответы"]{max-width:1140px;margin:42px auto 84px}
+.mt-payment[aria-label="Вопросы и ответы"]>h2{font-size:clamp(30px,3vw,42px);margin-bottom:22px}
+.mt-payment .payment-faq{border:1px solid #e7e1da;border-radius:16px;background:#fff;padding:0;margin:0 0 10px;transition:border-color .18s,background .18s}
+.mt-payment .payment-faq[open]{border-color:#e1b3a2;background:#fffaf7}
+.mt-payment .payment-faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;font:700 17px/1.35 Onest,Manrope,sans-serif;color:var(--mt-text-heading)}
+.mt-payment .payment-faq summary::-webkit-details-marker{display:none}
+.mt-payment .payment-faq summary::after{content:"+";display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#f9ede7;color:var(--mt-accent-strong);font:500 23px/1 Manrope,sans-serif;transition:transform .18s}
+.mt-payment .payment-faq[open] summary::after{transform:rotate(45deg)}
+.mt-payment .payment-faq summary:focus-visible{outline:3px solid #de927c;outline-offset:3px;border-radius:16px}
+.mt-payment .payment-faq p{padding:0 70px 22px 22px;line-height:1.65}
+.mt-payment[aria-label="Вопросы и ответы"]>p a{display:inline-block;font-weight:700;text-underline-offset:4px}
+@media(max-width:560px){.mt-payment[aria-label="Вопросы и ответы"]{margin:36px auto 56px}.mt-payment .payment-faq summary{padding:17px 18px;font-size:16px}.mt-payment .payment-faq p{padding:0 18px 18px}}

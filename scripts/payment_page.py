@@ -25,7 +25,7 @@ def render(nav_html, footer_html):
 <title>{title}</title><meta name="description" content="{description}"><link rel="canonical" href="https://molniya-tech.ru/pricing">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:type" content="website"><meta property="og:url" content="https://molniya-tech.ru/pricing"><meta property="og:image" content="https://molniya-tech.ru/assets/img/schedule.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{description}">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/payments.css?v=2">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/payments.css?v=3">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body><div class="mt-page"><div class="mt-content">{nav_html}
 {checkout}
 <section class="mt-payment" aria-label="Вопросы и ответы"><h2>Частые вопросы</h2>{faq_html}<p style="margin-top:16px"><a href="/start">Получить тестовый доступ</a></p></section>
