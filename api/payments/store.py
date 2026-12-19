@@ -97,7 +97,7 @@ def initialize(path):
             "orders": {"contact": "TEXT NOT NULL DEFAULT '{}'", "payer": "TEXT NOT NULL DEFAULT '{}'",
                        "terms_version": "TEXT", "privacy_version": "TEXT", "terms_hash": "TEXT", "privacy_hash": "TEXT"},
             "attempts": {"payment_url": "TEXT", "next_check": "INTEGER NOT NULL DEFAULT 0",
-                         "terminal": "TEXT", "environment": "TEXT"},
+                         "terminal": "TEXT", "environment": "TEXT", "receipt_json": "TEXT"},
             "fulfillment": {"assigned_to": "TEXT", "activated_on": "TEXT", "end_exclusive": "TEXT",
                             "completed_at": "INTEGER", "completed_by": "TEXT"},
             "outbox": {"tries": "INTEGER NOT NULL DEFAULT 0", "next_try": "INTEGER NOT NULL DEFAULT 0",
@@ -109,7 +109,7 @@ def initialize(path):
                 for name, typ in columns.items():
                     if name not in existing:
                         db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {typ}")
-            db.execute("PRAGMA user_version=2")
+            db.execute("PRAGMA user_version=3")
 
 def create_order(path, session_hash, plan_id, method, contact=None, payer=None, key=None,
                  body_hash=None, terms=None, privacy=None):

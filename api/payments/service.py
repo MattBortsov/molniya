@@ -74,14 +74,18 @@ def snapshot(path, ref, session=None):
         invoice=db.execute("SELECT number,due_at,pdf IS NOT NULL AS ready FROM invoices WHERE order_id=?",(ref,)).fetchone()
         task=db.execute("SELECT status,activated_on,end_exclusive FROM fulfillment WHERE order_id=?",(ref,)).fetchone()
         email=db.execute("SELECT sent_at FROM outbox WHERE order_id=? AND event='invoice_email'",(ref,)).fetchone()
-        attempt=db.execute("SELECT state,payment_url FROM attempts WHERE order_id=? ORDER BY created_at DESC LIMIT 1",(ref,)).fetchone()
+        attempt=db.execute("SELECT state,payment_url,terminal,environment,receipt_json IS NOT NULL AS has_receipt FROM attempts WHERE order_id=? ORDER BY created_at DESC LIMIT 1",(ref,)).fetchone()
+        stale_link = bool(attempt and attempt["state"]=="awaiting_card" and (
+            attempt["environment"]!=config.mode() or attempt["terminal"]!=config.terminal()[0] or
+            (config.env("MOLNIYA_PAY_RECEIPT_MODE")=="bank" and not attempt["has_receipt"])))
         return {"ref":ref,"number":ref[:10].upper(),"state":order["state"],"plan":order["plan_id"],
                 "method":order["method"],"amount_kopecks":order["amount"],"paid_months":order["paid_months"],
                 "bonus_months":order["bonus_months"],"total_months":order["paid_months"]+order["bonus_months"],
                 "invoice_number":f"M-{invoice['number']:06d}" if invoice else None,
                 "due_at":invoice["due_at"] if invoice else None,"invoice_ready":bool(invoice and invoice["ready"]),
                 "email_sent":bool(email and email["sent_at"]),"fulfillment":dict(task) if task else None,
-                "can_resume":bool(attempt and attempt["state"]=="awaiting_card" and acquiring.valid_url(attempt["payment_url"]))}
+                "stale_link":stale_link,
+                "can_resume":bool(not stale_link and attempt and attempt["state"]=="awaiting_card" and acquiring.valid_url(attempt["payment_url"]))}
 
 def create(path, session, data, key, validate_contact, documents):
     check_keys(data,("plan_id","catalog_version","method","contact","payer","terms_version","terms_accepted","privacy_version","privacy_accepted"))
@@ -97,6 +101,8 @@ def create(path, session, data, key, validate_contact, documents):
         contact={k:contact[k] for k in ("name","email","phone")}
     except (ValueError, TypeError):
         raise Error(400,"Проверьте имя, телефон и почту")
+    if data["method"]=="card" and config.env("MOLNIYA_PAY_RECEIPT_MODE")=="bank" and len(contact["email"])>64:
+        raise Error(400,"Для чека укажите email длиной до 64 символов")
     if not isinstance(data["payer"],dict):
         raise Error(400,"Укажите плательщика")
     body_hash=store.digest(json.dumps(data,sort_keys=True,ensure_ascii=False))
@@ -128,6 +134,36 @@ def create(path, session, data, key, validate_contact, documents):
         raise Error(409,"Параметры заказа изменились")
     return snapshot(path,ref,session)
 
+def card_receipt(order, description):
+    """Build the same Init.Receipt from the verified order in DEMO and production."""
+    contact = json.loads(order["contact"])
+    payer = json.loads(order["payer"])
+    amount = order["amount"]
+    if not contact.get("email") or len(contact["email"]) > 64:
+        raise Error(400, "Для чека укажите email длиной до 64 символов")
+    item = {
+        "Name": description, "Price": amount, "Quantity": 1, "Amount": amount,
+        "MeasurementUnit": "шт", "Tax": config.env("MOLNIYA_PAY_TAX"),
+        "PaymentMethod": config.env("MOLNIYA_PAY_PAYMENT_METHOD"),
+        "PaymentObject": config.env("MOLNIYA_PAY_PAYMENT_OBJECT"),
+    }
+    receipt = {
+        "Email": contact["email"], "Taxation": config.env("MOLNIYA_PAY_TAXATION"),
+        "Items": [item], "Payments": {"Electronic": amount},
+    }
+    phone = contact.get("phone", "").strip()
+    digits = re.sub("[^0-9]", "", phone)
+    if not phone.startswith("+"):
+        if len(digits)==10:
+            digits = "7" + digits
+        elif len(digits)==11 and digits.startswith("8"):
+            digits = "7" + digits[1:]
+    if re.fullmatch("[1-9][0-9]{9,14}", digits):
+        receipt["Phone"] = "+" + digits
+    if payer.get("kind") in ("company", "ip"):
+        receipt.update(Customer=payer["name"], CustomerInn=payer["inn"])
+    return receipt
+
 def start_payment(path, session, ref):
     with store.transaction(path) as db:
         order=order_for(db,ref,session)
@@ -135,6 +171,9 @@ def start_payment(path, session, ref):
             return {"action":"status"}
         attempt=db.execute("SELECT * FROM attempts WHERE order_id=? ORDER BY created_at DESC LIMIT 1",(ref,)).fetchone()
         if attempt and attempt["state"]=="awaiting_card" and acquiring.valid_url(attempt["payment_url"]):
+            if (attempt["environment"] != config.mode() or attempt["terminal"] != config.terminal()[0]
+                    or (config.env("MOLNIYA_PAY_RECEIPT_MODE")=="bank" and not attempt["receipt_json"])):
+                raise Error(409, "Старая ссылка недоступна. Вернитесь к тарифам и создайте новый заказ.")
             return {"action":"redirect","payment_url":attempt["payment_url"]}
         if order["method"]=="invoice":
             invoice=db.execute("SELECT * FROM invoices WHERE order_id=?",(ref,)).fetchone()
@@ -159,22 +198,21 @@ def start_payment(path, session, ref):
             raise Error(503,"Оплата картой временно недоступна")
         merchant=store.token()[:32]
         terminal,password=config.terminal()
-        db.execute("INSERT INTO attempts(id,order_id,merchant_order_id,state,created_at,next_check,terminal,environment) VALUES(?,?,?,'creating',?,?,?,?)",
-                   (merchant,ref,merchant,store.now(),store.now()+30,terminal,config.mode()))
+        description=f"Предоставление доступа к программе для ЭВМ «Молния» на {order['paid_months']} месяцев"
+        if order["bonus_months"]:
+            description+=f" + {order['bonus_months']} месяца в подарок"
+        receipt = card_receipt(order,description) if config.env("MOLNIYA_PAY_RECEIPT_MODE")=="bank" else None
+        db.execute("""INSERT INTO attempts(id,order_id,merchant_order_id,state,created_at,next_check,terminal,environment,receipt_json)
+                      VALUES(?,?,?,'creating',?,?,?,?,?)""",
+                   (merchant,ref,merchant,store.now(),store.now()+30,terminal,config.mode(),
+                    json.dumps(receipt,ensure_ascii=False) if receipt else None))
         db.execute("UPDATE orders SET state='pending' WHERE id=?",(ref,))
-    description=f"CRM Молния, {order['paid_months']} мес."
-    if order["bonus_months"]:
-        description+=" + 3 мес. в подарок"
     status_url=config.origin()+"/payment/status"
     fields={"Amount":order["amount"],"OrderId":merchant,"Description":description,"PayType":"O","Language":"ru",
             "NotificationURL":config.origin()+"/api/payments/tbank/notify","SuccessURL":status_url,"FailURL":status_url,
             "DATA":{"OperationInitiatorType":"0"}}
-    if config.env("MOLNIYA_PAY_RECEIPT_MODE")=="bank":
-        contact=json.loads(order["contact"])
-        fields["Receipt"]={"Email":contact["email"],"Taxation":config.env("MOLNIYA_PAY_TAXATION"),
-            "Items":[{"Name":description,"Price":order["amount"],"Quantity":1,"Amount":order["amount"],
-                      "Tax":config.env("MOLNIYA_PAY_TAX"),"PaymentMethod":config.env("MOLNIYA_PAY_PAYMENT_METHOD"),
-                      "PaymentObject":config.env("MOLNIYA_PAY_PAYMENT_OBJECT")}]}
+    if receipt:
+        fields["Receipt"] = receipt
     try:
         result=acquiring.call("Init",fields,terminal,password,config.mode())
     except (requests.RequestException,ValueError):

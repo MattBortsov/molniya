@@ -36,7 +36,8 @@ def methods():
     key, password = terminal()
     card = (enabled("MOLNIYA_PAY_CARD_ENABLED") and bool(key and password) and
             ((mode() == "sandbox" and key.endswith("DEMO")) or
-             (mode() == "production" and not key.endswith("DEMO"))) and
+             (mode() == "production" and not key.endswith("DEMO")
+              and not enabled("MOLNIYA_PAY_RECEIPT_DEMO_ONLY"))) and
             env("MOLNIYA_PAY_RECEIPT_MODE") in {"bank", "external"} and configured() and
             (env("MOLNIYA_PAY_RECEIPT_MODE") != "bank" or all(env(k) for k in (
                 "MOLNIYA_PAY_TAXATION","MOLNIYA_PAY_TAX","MOLNIYA_PAY_PAYMENT_METHOD","MOLNIYA_PAY_PAYMENT_OBJECT"))))
