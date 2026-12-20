@@ -19,6 +19,18 @@
   const keyKey = "molniya-payment-idempotency";
   const random = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2,"0")).join("");
   let locked = false;
+  function goal(name, params = {}) {
+    if (typeof window.ym === "function") {
+      try { window.ym(110503215, "reachGoal", name, params); } catch (_) {}
+    }
+  }
+  function goalOnce(name, ref, params) {
+    const key = "molniya-goal-" + name + "-" + ref;
+    if (sessionStorage.getItem(key)) return;
+    if (typeof window.ym !== "function") return;
+    goal(name, params);
+    sessionStorage.setItem(key, "1");
+  }
 
   if (document.querySelector("[data-payment-checkout]")) {
     let catalog, second = false, payerRef = null, payerInn = "", timer, sequence = 0;
@@ -47,8 +59,14 @@
       $("who").textContent = isBusiness() ? "Контактное лицо" : (method === "invoice" ? "ФИО плательщика" : "Имя");
       $("reason").textContent = method === "invoice" ? "Счёт можно скачать. Также отправим его на почту." : "После подтверждения оплаты менеджер свяжется с вами.";
       document.querySelectorAll('input[name="method"]').forEach(el => { el.disabled = !allowed[el.value]; });
+      $("hint").textContent = second ? "Без автоматических списаний" : "Картой или по счёту · Без автоматических списаний";
+      $("dock-price").textContent = rubles(plan.amount_kopecks);
+      $("dock-term").textContent = total + " месяцев";
+      $("pricing-recap").textContent = total + " месяцев за " + rubles(plan.amount_kopecks);
       $("go").disabled = locked || (!second ? !Object.values(allowed).some(Boolean) :
         !allowed[method] || (isBusiness() && !payerRef));
+      $("dock-go").disabled = $("end-go").disabled = $("go").disabled;
+      updateDock();
     }
     function clearPayer() {
       sequence++; clearTimeout(timer); payerRef = null; payerInn = "";
@@ -74,20 +92,59 @@
     }
     function step(details, push = true) {
       second = details; $("pricing").hidden = details; $("details").hidden = !details;
+      for (const id of ["pricing-content", "pricing-faq", "pricing-end"]) $(id).hidden = details;
+      document.querySelector("[data-payment-checkout]").classList.toggle("is-details", details);
       if (push) history.pushState(null,"",details ? "#details" : location.pathname);
       error(); render();
-      document.querySelector(details ? "#details h1" : "#pricing h1")?.focus({preventScroll:true});
+      document.querySelector(details ? "#details h2" : "#pricing h1")?.focus({preventScroll:true});
       window.scrollTo({top:0,behavior:"instant"});
     }
+    function updateDock() {
+      const show = !second && window.matchMedia("(max-width: 920px)").matches &&
+        $("go").getBoundingClientRect().bottom < 0 &&
+        $("pricing-end").getBoundingClientRect().top > window.innerHeight;
+      $("pricing-dock").hidden = !show;
+      document.body.classList.toggle("pricing-dock-visible", show);
+    }
+    let ticking = false;
+    function scheduleDock() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; updateDock(); });
+    }
+    window.addEventListener("scroll", scheduleDock, {passive: true});
+    window.addEventListener("resize", scheduleDock);
+    for (const id of ["dock-go", "end-go"]) $(id).onclick = () => $("go").click();
+    document.querySelectorAll("[data-preview]").forEach(button => {
+      button.onclick = () => {
+        document.querySelectorAll("[data-preview]").forEach(tab => {
+          const active = tab === button;
+          tab.setAttribute("aria-pressed", String(active));
+          $("preview-" + tab.dataset.preview).hidden = !active;
+        });
+      };
+    });
+    document.querySelectorAll('a[href="#pricing"]').forEach(link => {
+      link.addEventListener("click", event => {
+        if (second) {
+          event.preventDefault();
+          step(false);
+        }
+      });
+    });
     window.addEventListener("popstate", () => step(location.hash === "#details", false));
     $("back").onclick = () => step(false);
     $("inn").oninput = () => { clearPayer(); render(); timer = setTimeout(lookup,400); };
     $("retryInn").onclick = lookup;
     document.querySelectorAll('input[name="term"],input[name="payer"],input[name="method"]').forEach(el => {
-      el.onchange = () => { error(); if (!isBusiness()) { $("inn").value=""; clearPayer(); } render(); };
+      el.onchange = () => {
+        if (el.checked && (el.name === "term" || el.name === "method")) {
+          goal(el.name === "term" ? "pricing_term_selected" : "pricing_method_selected", {value:el.value});
+        }
+        error(); if (!isBusiness()) { $("inn").value=""; clearPayer(); } render(); };
     });
     $("go").onclick = async () => {
-      if (!second) { step(true); return; }
+      if (!second) { goal("pricing_checkout", {term:selected("term"), payer:selected("payer")}); step(true); return; }
       if (locked) return;
       for (const id of ["name","phone","email","terms","privacy"]) {
         if (!$(id).reportValidity()) { $(id).focus(); return; }
@@ -103,6 +160,7 @@
         if (!key) { key = random(); sessionStorage.setItem(keyKey,key); }
         const order = await request("/orders",data,key);
         sessionStorage.setItem(refKey,order.ref);
+        goalOnce("pricing_order_created", order.ref, {term:selected("term"), method:selected("method")});
         await proceed(order.ref);
       } catch (err) {
         if (sessionStorage.getItem(refKey)) location.assign("/payment/status");
@@ -123,7 +181,7 @@
           if (current && ["created","pending","paid"].includes(current.state)) { location.assign("/payment/status"); return; }
         }
         if (sessionStorage.getItem(refKey)) { location.assign("/payment/status"); return; }
-        history.replaceState(null,"",location.pathname); render();
+        history.replaceState(null,"",location.pathname); render(); goal("pricing_view");
         if (!Object.values(catalog.methods.person).some(Boolean) && !Object.values(catalog.methods.business).some(Boolean)) error("Онлайн-оплата пока недоступна. Оставьте заявку на подключение.");
       } catch (err) { error(err.message); }
     })();
@@ -145,11 +203,15 @@
         $("resume").hidden=!(order.can_resume || ["created","failed"].includes(order.state));
         if (order.state==="paid") {
           if (location.pathname!=="/payment/success") { location.replace("/payment/success"); return; }
+          goalOnce("pricing_paid", ref, {order_price: order.amount_kopecks / 100, currency:"RUB", method:order.method});
           show("Оплата прошла успешно","Менеджер свяжется с вами и подключит вас к «Молнии».");
         } else if (order.state==="failed") show("Оплата не прошла","Можно попробовать ещё раз.");
         else if (order.state==="refunded" || order.state==="partially_refunded") show("Возврат оплаты","Свяжитесь с менеджером, если у вас есть вопросы.");
         else if(order.stale_link) show("Платёжная ссылка устарела","Если вы ещё не платили, нажмите «Вернуться к тарифам» и оформите новый заказ. Если уже оплатили, проверьте статус.");
-        else if(order.invoice_ready) show("Счёт успешно сформирован", (order.email_sent?"Мы отправили счёт на вашу электронную почту. ":"Скачайте счёт для оплаты. ")+"После поступления денег менеджер свяжется с вами.");
+        else if(order.invoice_ready) {
+          goalOnce("pricing_invoice_issued", ref, {method:order.method});
+          show("Счёт успешно сформирован", (order.email_sent?"Мы отправили счёт на вашу электронную почту. ":"Скачайте счёт для оплаты. ")+"После поступления денег менеджер свяжется с вами.");
+        }
         else show("Ожидаем подтверждение","Если вы уже оплатили, дождитесь подтверждения банка. Повторно платить не нужно.");
         if (order.method==="card" && order.state==="pending" && polls++<6) setTimeout(check,10000);
       } catch (err) { show("Не удалось проверить заказ",err.message); }

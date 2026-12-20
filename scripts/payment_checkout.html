@@ -6,7 +6,7 @@
 </defs></svg>
 <main class="mt-payment" data-payment-checkout><div class="layout" id="layout">
 <div id="pricing">
-<h1 tabindex="-1">Тарифы <span class="mt-hero-accent">Молнии</span></h1>
+<h1 tabindex="-1">Тарифы CRM «Молния»</h1>
 <p class="intro">Выберите срок доступа и укажите, кто будет платить.</p>
 <fieldset class="paygroup" aria-label="Тип плательщика"><div class="payer-switch">
 <label><input type="radio" name="payer" value="person" checked><span>Как физическое лицо</span><small>включая самозанятых</small></label>
@@ -14,20 +14,15 @@
 </div></fieldset>
 <fieldset><legend>На какой срок подключиться?</legend>
 <div class="opts">
-<label class="tile"><input name="term" type="radio" value="12"><i class="dot"></i><span><span class="head">1 год</span><span class="muted">@MONTHS12@ месяцев доступа</span></span><span class="cost">@PRICE12@</span></label>
-<label class="tile"><input name="term" type="radio" value="24" checked><i class="dot"></i><span><span class="head">2 года <span class="bonus"><svg><use href="#gift"/></svg>+3 месяца в подарок</span></span><span class="muted">@MONTHS24@ месяцев доступа</span></span><span class="cost">@PRICE24@</span></label>
+<label class="tile"><input name="term" type="radio" value="12"><i class="dot"></i><span><span class="head">1 год</span><span class="muted">@MONTHS12@ месяцев доступа</span></span><span class="plan-cost"><span class="cost">@PRICE12@</span><small class="muted">≈ @MONTHLY12@ в месяц</small></span></label>
+<label class="tile"><input name="term" type="radio" value="24" checked><i class="dot"></i><span><span class="head">2 года <span class="bonus"><svg><use href="#gift"/></svg>+3 месяца в подарок</span></span><span class="muted">@MONTHS24@ месяцев доступа</span></span><span class="plan-cost"><span class="cost">@PRICE24@</span><small class="muted">≈ @MONTHLY24@ в месяц</small></span></label>
 </div></fieldset>
-<section class="payment-includes" aria-labelledby="includes-heading">
-<h2 id="includes-heading">Что входит в подписку</h2>
-<p>Все возможности доступны при выборе любого срока.</p>
-<ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Онлайн-запись 24/7</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Страница и виджет записи</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Журнал визитов и календарь</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>База клиентов и история визитов</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Подтверждения и напоминания</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Графики сотрудников</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Учёт рабочего времени и табель</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Учёт зарплат</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Права доступа сотрудников</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Отчёты и аналитика</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Импорт и экспорт данных</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Программа лояльности</span></li></ul>
-<p class="payment-includes-note">Состав дополнительных блоков уточнит менеджер.</p>
-</section>
+<p class="plan-note">Набор функций одинаковый. Оплата сразу за весь срок. При выборе двух лет стоимость месяца примерно на @SAVINGS@% ниже.</p>
 
 </div>
 <div id="details" hidden>
 <button id="back" class="quiet"><svg style="transform:rotate(180deg)"><use href="#right"/></svg>Назад к тарифам</button>
-<h1 tabindex="-1">Данные <span class="mt-hero-accent">для оплаты</span></h1>
+<h2 tabindex="-1">Данные <span class="mt-hero-accent">для оплаты</span></h2>
 <div class="fields">
 <label class="mt-lead-field wide"><span id="who">Имя</span><input id="name" required maxlength="80" placeholder="Как к вам обращаться" autocomplete="off"></label>
 <label class="mt-lead-field">Телефон<input id="phone" required maxlength="32" type="tel" placeholder="+7 999 000-00-00" autocomplete="off"></label>
@@ -53,9 +48,28 @@
 <dl class="inset" aria-live="polite"><div class="row"><dt>Оплаченный срок</dt><dd id="period"></dd></div><div class="row gift" id="extra"><dt>В подарок</dt><dd>3 месяца</dd></div><div class="row"><dt id="rowLabel">Плательщик</dt><dd id="how"></dd></div></dl>
 <div class="rip"></div>
 <div class="inset"><div class="total" id="total">К оплате <strong id="price"></strong></div><p id="payError" role="status" class="demo" hidden></p><button type="button" class="mt-btn mt-btn-cta" id="go" disabled><span id="action"></span><svg><use href="#right"/></svg></button>
-<div class="fine"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><span id="hint">Без автоматических списаний</span></div></div>
+<div class="fine"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><span id="hint">Картой или по счёту · Без автоматических списаний</span></div></div>
 </div>
-<div class="support"><img src="/assets/img/logo/molniya-mark.svg" alt=""><p><b>Что будет после оплаты?</b>Менеджер свяжется с вами и подключит вас к «Молнии».</p></div>
+<div class="support"><img src="/assets/img/logo/molniya-mark.svg" alt=""><p><b>Что будет после оплаты?</b>После оплаты менеджер свяжется с вами. Срок доступа начнётся в день подключения.</p></div>
 </aside>
 </div>
+<div id="pricing-content">
+<section class="payment-includes" id="features" aria-labelledby="includes-heading">
+<h2 id="includes-heading">Что входит в подписку</h2>
+<div class="feature-columns"><div><h3>Запись клиентов</h3><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Онлайн-запись 24/7</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Страница и виджет записи</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Журнал визитов и календарь</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Подтверждения и напоминания</span></li></ul></div><div><h3>Команда и зарплата</h3><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Графики сотрудников</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Учёт рабочего времени и табель</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Учёт зарплат</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Права доступа сотрудников</span></li></ul></div><div><h3>Клиенты и аналитика</h3><ul><li><svg aria-hidden="true"><use href="#tick"/></svg><span>База клиентов и история визитов</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Программа лояльности</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Отчёты и аналитика</span></li><li><svg aria-hidden="true"><use href="#tick"/></svg><span>Импорт и экспорт данных</span></li></ul></div></div>
+<p class="payment-includes-note">Состав дополнительных блоков уточнит менеджер.</p>
+</section>
+<section class="pricing-demo" id="product-demo">
+<h2>Записи, зарплаты и выручка в одной CRM</h2>
+<div class="pricing-tabs" aria-label="Разделы CRM">
+<button type="button" aria-pressed="true" data-preview="schedule">Расписание</button>
+<button type="button" aria-pressed="false" data-preview="finance">Зарплата</button>
+<button type="button" aria-pressed="false" data-preview="analytics">Аналитика</button>
+</div>
+<img id="preview-schedule" src="/assets/img/schedule.jpg" alt="Журнал записи клиентов в CRM Молния" loading="lazy" width="1710" height="983">
+<img id="preview-finance" src="/assets/img/finance.jpg" alt="Начисления и выплаты сотрудникам в CRM Молния" loading="lazy" width="1710" height="983" hidden>
+<img id="preview-analytics" src="/assets/img/analytics.jpg" alt="Показатели бизнеса в CRM Молния" loading="lazy" width="1710" height="983" hidden>
+</section>
+</div>
+<div class="pricing-dock" id="pricing-dock" hidden><div><strong id="dock-price"></strong><small id="dock-term"></small></div><button id="dock-go" class="mt-btn mt-btn-cta" type="button" disabled>К оформлению →</button></div>
 </main>

@@ -955,6 +955,7 @@ def build_auto_page() -> str:
 {faq_html}
 
         </div>
+        <p class="mt-section-sub"><a href="/pricing">Посмотреть тарифы CRM «Молния» для автобизнеса</a> и выбрать срок доступа.</p>
       </section>
 
 {footer_html}
@@ -2493,6 +2494,7 @@ def build_beauty_page() -> str:
 {faq_html}
 
         </div>
+        <p class="mt-section-sub"><a href="/pricing">Посмотреть тарифы CRM «Молния» для салона красоты</a> и выбрать срок доступа.</p>
       </section>
 
 {footer_html}
@@ -2990,6 +2992,7 @@ def build_barbershop_page() -> str:
 {faq_html}
 
         </div>
+        <p class="mt-section-sub"><a href="/pricing">Посмотреть тарифы CRM «Молния» для барбершопа</a> и выбрать срок доступа.</p>
       </section>
 
 {footer_html}

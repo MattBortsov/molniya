@@ -6,7 +6,8 @@
     k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
 })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110503215', 'ym');
 
-ym(110503215, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+const paymentAnalytics = Boolean(document.querySelector("script[data-payment-analytics]"));
+ym(110503215, 'init', {ssr:true, webvisor:!paymentAnalytics, clickmap:!paymentAnalytics, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 
 document.addEventListener('click', function (event) {
     const target = event.target;
