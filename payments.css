@@ -96,10 +96,14 @@ aside{position:sticky;top:24px;min-width:0}.paper{background:var(--mt-surface-2)
 .pricing-tabs button {padding:8px 16px;border-radius:12px;font-weight:700;color:var(--mt-text-body)}
 .pricing-tabs button[aria-pressed=true],.pricing-tabs button:hover {background:white;color:var(--mt-accent-strong)}
 .pricing-demo img {display:block;width:100%;height:auto;border-radius:16px 16px 0 0}
-.mt-payment.pricing-faq {display:grid;grid-template-columns:1fr 2fr;gap:32px;margin-bottom:48px}
+.mt-payment.pricing-faq {margin-bottom:64px}
+.mt-payment.pricing-faq > h2 {margin-bottom:32px}
+.mt-payment.pricing-faq > div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.mt-payment.pricing-faq .payment-faq {margin:0}
+.mt-payment.pricing-faq .payment-faq:last-child:nth-child(odd) {grid-column:1/-1}
 .mt-payment.pricing-faq[hidden],.mt-payment.pricing-end[hidden] {display:none}
-.pricing-end {text-align:center;margin:48px auto 64px}
-.pricing-end .mt-btn {max-width:340px;display:flex;margin:24px auto 16px}
+.pricing-end {text-align:center;margin:80px auto 96px}
+.pricing-end .mt-btn {max-width:340px;display:flex;margin:32px auto 24px}
 .pricing-end h2 {font-size:clamp(28px,3vw,36px)}
 .pricing-dock {display:none}
 #pricing {scroll-margin-top:100px}
@@ -109,7 +113,10 @@ aside{position:sticky;top:24px;min-width:0}.paper{background:var(--mt-surface-2)
   [data-payment-checkout]:not(.is-details) .rip {display:none}
   [data-payment-checkout]:not(.is-details) .layout {gap:16px}
   [data-payment-checkout]:not(.is-details) .support {padding:12px 0 0}
-  .feature-columns,.mt-payment.pricing-faq {grid-template-columns:1fr;gap:24px}
+  .feature-columns {grid-template-columns:1fr;gap:24px}
+  .mt-payment.pricing-faq > div {grid-template-columns:1fr;gap:12px}
+  .mt-payment.pricing-faq > h2 {margin-bottom:24px}
+  .pricing-end {margin:56px auto 72px}
   .pricing-demo {padding:24px 12px 0}
   .pricing-tabs button {padding:8px;font-size:13px}
   .pricing-dock:not([hidden]) {display:flex;align-items:center;gap:16px;position:fixed;inset:auto 0 0;z-index:1000;background:white;padding:8px 16px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px #46290a12}
