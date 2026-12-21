@@ -11,6 +11,10 @@ SELLER={"name":"ООО Тест","inn":"7806637461","kpp":"780601001","address":
 
 class CheckoutTests(unittest.TestCase):
     def setUp(self):
+        from payments.catalog import PLANS
+        catalog = patch("payments.service.current_catalog", return_value=("v1", PLANS))
+        catalog.start()
+        self.addCleanup(catalog.stop)
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.db=Path(self.tmp.name)/"db.sqlite"
@@ -25,10 +29,26 @@ class CheckoutTests(unittest.TestCase):
         self.env.start()
         self.addCleanup(self.env.stop)
 
+    def test_december_gift(self):
+        from payments import catalog
+        from datetime import datetime, timezone
+        with patch("datetime.datetime", wraps=datetime) as clock, patch("payments.service.current_catalog", catalog.current_catalog):
+            clock.now.return_value = datetime(2026,12,31,23,59)
+            for method in ("card", "invoice"):
+                data = self.data(method, "molniya_12")
+                data["catalog_version"] = "dec-2026"
+                order = self.create(data, "promo-" + method)
+                self.assertEqual((order["total_months"], order["amount_kopecks"]), (15, 1400000))
+            clock.now.return_value = datetime(2027,1,1)
+            with self.assertRaises(service.Error):
+                self.create(data, "expired")
+            self.assertEqual(self.create(self.data("card","molniya_12"))["total_months"], 12)
+            self.assertEqual(service.snapshot(self.db, order["ref"], "s")["total_months"], 15)
+
     def data(self, method, plan="molniya_24", payer=None):
         return {"plan_id":plan,"catalog_version":"v1","method":method,
                 "contact":{"name":"Тестовый клиент","email":"buyer@example.com","phone":"+79990000000"},
-                "payer":payer or {"group":"person"},"terms_version":"pay-1","privacy_version":"pay-1",
+                "payer":payer or {"group":"person"},"terms_version":"pay-2","privacy_version":"pay-1",
                 "terms_accepted":True,"privacy_accepted":True}
 
     def create(self,data,key="testkey"):

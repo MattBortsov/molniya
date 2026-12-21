@@ -112,10 +112,12 @@ def initialize(path):
             db.execute("PRAGMA user_version=3")
 
 def create_order(path, session_hash, plan_id, method, contact=None, payer=None, key=None,
-                 body_hash=None, terms=None, privacy=None):
+                 body_hash=None, terms=None, privacy=None, *, plan=None):
     if not session_hash or plan_id not in PLANS or method not in ("card", "invoice"):
         raise ValueError("Invalid order")
-    plan = PLANS[plan_id]
+    plan = plan or PLANS[plan_id]
+    if plan.id != plan_id:
+        raise ValueError("Plan mismatch")
     order_id = token()
     with transaction(path) as db:
         if key:

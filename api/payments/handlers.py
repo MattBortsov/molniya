@@ -10,7 +10,7 @@ from http.cookies import SimpleCookie
 from pathlib import Path
 from urllib.parse import urlsplit
 from . import config, service, store
-from .catalog import PLANS, CATALOG_VERSION
+from .catalog import current_catalog
 
 COOKIE="__Host-molniya-pay"
 limit_lock=threading.Lock()
@@ -82,9 +82,10 @@ def body(handler):
         raise service.Error(400,"Некорректный запрос")
 
 def public_plans():
-    return {"catalog_version":CATALOG_VERSION,"terms_version":config.TERMS_VERSION,"privacy_version":config.PRIVACY_VERSION,
+    version, plans = current_catalog()
+    return {"catalog_version":version,"terms_version":config.TERMS_VERSION,"privacy_version":config.PRIVACY_VERSION,
             "methods":{group:config.methods() for group in ("person","business")},
-            "plans":[{"id":p.id,"amount_kopecks":p.amount,"paid_months":p.paid_months,"bonus_months":p.bonus_months} for p in PLANS.values()]}
+            "plans":[{"id":p.id,"amount_kopecks":p.amount,"paid_months":p.paid_months,"bonus_months":p.bonus_months} for p in plans.values()]}
 
 def dispatch(handler, validate_contact):
     path=urlsplit(handler.path).path

@@ -7,7 +7,7 @@ from contextlib import closing
 from datetime import date, datetime, timezone
 import requests
 from . import acquiring, config, invoices, store
-from .catalog import PLANS, CATALOG_VERSION
+from .catalog import current_catalog
 
 class Error(Exception):
     def __init__(self, status, message, code="invalid_request"):
@@ -89,7 +89,8 @@ def snapshot(path, ref, session=None):
 
 def create(path, session, data, key, validate_contact, documents):
     check_keys(data,("plan_id","catalog_version","method","contact","payer","terms_version","terms_accepted","privacy_version","privacy_accepted"))
-    if not isinstance(data["plan_id"],str) or data["plan_id"] not in PLANS or data["catalog_version"]!=CATALOG_VERSION:
+    version, plans = current_catalog()
+    if not isinstance(data["plan_id"],str) or data["plan_id"] not in plans or data["catalog_version"]!=version:
         raise Error(409,"Тариф изменился. Выберите срок заново")
     if data["method"] not in ("invoice","card"):
         raise Error(400,"Выберите способ оплаты")
@@ -129,7 +130,8 @@ def create(path, session, data, key, validate_contact, documents):
             details=json.loads(row["details"])
     try:
         ref=store.create_order(path,session,data["plan_id"],data["method"],contact,details,key,body_hash,
-                               (config.TERMS_VERSION, documents[0]),(config.PRIVACY_VERSION,documents[1]))
+                               (config.TERMS_VERSION, documents[0]),(config.PRIVACY_VERSION,documents[1]),
+                               plan=plans[data["plan_id"]])
     except ValueError:
         raise Error(409,"Параметры заказа изменились")
     return snapshot(path,ref,session)

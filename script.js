@@ -292,41 +292,136 @@ function initReveal() {
   setTimeout(() => hidden.forEach(reveal), 8000);
 }
 
-/* ---- Sticky CTA: hidden over the hero and the final CTA/footer (which have their own CTA),
-   shown only for the stretch of the page in between ---- */
-function initStickyCta() {
-  const sticky = document.querySelector('.mt-btn-sticky');
-  const hero = document.querySelector('.mt-hero');
-  const finalCta = document.querySelector('.mt-section--final-cta');
-  const footer = document.querySelector('.mt-footer');
-  if (!sticky || !hero) return;
-
-  if ('IntersectionObserver' in window) {
-    const guarded = new Set();
-    const sync = () => {
-      sticky.toggleAttribute('data-visible', guarded.size === 0);
+function initContacts() {
+  document.querySelectorAll('.mt-btn-sticky, .mt-nav-phone, .mt-mobile-phone').forEach(el => el.remove());
+  const phone = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.55 3.6.55a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.18 2.5.54 3.6a1 1 0 0 1-.24 1z"/><path d="M14 3a8 8 0 0 1 7 7m-7-3a4 4 0 0 1 3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+  document.body.insertAdjacentHTML('beforeend', `
+    <button class="mt-call" type="button" aria-haspopup="dialog" aria-label="Связаться с Молнией">${phone}</button>
+    <dialog class="mt-connect" aria-labelledby="connect-title">
+      <button type="button" class="mt-dismiss" aria-label="Закрыть" autofocus>×</button>
+      <h2 id="connect-title">Связаться с нами</h2>
+      <div class="mt-channels">
+        <a href="tel:+78127242124" aria-label="Позвонить 8 (812) 724-21-24" class="expanded">${phone}<span>8 (812) 724-21-24</span></a>
+        <a href="mailto:info@molniya-tech.ru" aria-label="Написать на info@molniya-tech.ru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span>info@molniya-tech.ru</span></a>
+      </div>
+      <form class="mt-lead-form" data-lead-form data-lead-source="beta">
+        <div class="mt-lead-fields">
+          <label class="mt-lead-field">Имя<input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Как к вам обращаться" required></label>
+          <label class="mt-lead-field">Телефон<input name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 999 123-45-67" required></label>
+          <label class="mt-lead-field">Email<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
+        </div>
+        <input class="mt-lead-honeypot" name="website" type="text" tabindex="-1" aria-hidden="true" autocomplete="off">
+        <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Соглашаюсь на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
+        <button type="submit" class="mt-btn mt-btn-cta mt-lead-submit">Оставить заявку</button>
+        <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
+      </form>
+      <div class="mt-messengers">
+        <a href="https://vk.ru/molniya_tech" target="_blank" rel="nofollow noopener noreferrer"><img src="/assets/img/channels/vk.svg" width="36" height="36" alt="ВКонтакте"></a>
+        <a href="https://t.me/molniya_tex" target="_blank" rel="nofollow noopener noreferrer"><img src="/assets/img/qr/telegram-logo.svg" width="36" height="36" alt="Telegram"></a>
+      </div>
+    </dialog>`);
+  const panel = document.querySelector('.mt-connect');
+  const channels = panel.querySelectorAll('.mt-channels a');
+  const expand = current => channels.forEach(a => a.classList.toggle('expanded', a === current));
+  channels.forEach(a => {
+    a.onpointerenter = e => { if (e.pointerType === 'mouse') expand(a); };
+    a.onclick = e => {
+      if (!a.classList.contains('expanded')) {
+        e.preventDefault();
+        expand(a);
+      }
     };
-    const observe = (el, margin) => {
-      if (!el) return;
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) guarded.add(el);
-            else guarded.delete(el);
-          });
-          sync();
-        },
-        { rootMargin: margin }
-      );
-      io.observe(el);
-    };
-    observe(hero, '-64px 0px 0px 0px');
-    observe(finalCta, '0px 0px -64px 0px');
-    observe(footer, '0px 0px -64px 0px');
-  } else {
-    sticky.setAttribute('data-visible', 'true');
+  });
+  document.querySelector('.mt-call').onclick = () => { expand(channels[0]); panel.showModal(); };
+  panel.querySelector('.mt-dismiss').onclick = () => panel.close();
+  panel.onclick = e => {
+    const box = panel.getBoundingClientRect();
+    if (e.target === panel && (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)) panel.close();
+  };
+  const cookie = document.querySelector('.mt-cookie-banner');
+  if (cookie) {
+    const adjust = () => document.querySelector('.mt-call').style.setProperty('--cookie-space',
+      cookie.hasAttribute('data-visible') ? cookie.offsetHeight + 16 + 'px' : '0px');
+    new MutationObserver(adjust).observe(cookie, {attributes:true, attributeFilter:['data-visible']});
+    new ResizeObserver(adjust).observe(cookie);
+    adjust();
   }
 }
+
+function initYearOffer() {
+  const nav = document.querySelector('.mt-nav');
+  const anchor = document.querySelector('.mt-before-start, section#faq, .pricing-faq, .mt-footer');
+  const deadline = Date.parse('2027-01-01T00:00:00+03:00');
+  if (!nav || !anchor || Date.now() < Date.parse('2026-12-01T00:00:00+03:00') || Date.now() >= deadline) return;
+  const lead = document.querySelector('#beta form') ? '#beta' : '/#beta';
+  const strip = document.createElement('a');
+  strip.href = '#year-offer';
+  strip.className = 'mt-strip';
+  strip.innerHTML = `
+    <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#ffdca1" stroke-width="2" stroke-linejoin="round">
+      <path d="M18 13C0 12 12-4 18 13c6-17 18-1 0 0Z"/>
+      <rect x="6" y="16" width="24" height="16" rx="2" fill="#bd4c36"/>
+      <rect x="4" y="12" width="28" height="6" rx="1" fill="#e66f4c"/>
+      <path d="M18 12v20" stroke-width="4"/>
+    </svg>
+    <span>Новый год с «Молнией»</span><b>+3 месяца в подарок →</b>`;
+  nav.querySelector('.mt-brand').after(strip);
+  nav.classList.add('mt-season');
+  anchor.insertAdjacentHTML('beforebegin', `
+    <section id="year-offer" aria-labelledby="year-title">
+      <svg class="mt-baubles" aria-hidden="true" viewBox="0 0 240 118" fill="none">
+        <defs>
+          <radialGradient id="mt-red" cx=".3" cy=".25" r=".8"><stop stop-color="#ffad83"/><stop offset=".65" stop-color="#e75e3a"/><stop offset="1" stop-color="#8b271d"/></radialGradient>
+          <radialGradient id="mt-gold" cx=".3" cy=".2" r=".8"><stop stop-color="#fff9d8"/><stop offset=".7" stop-color="#ffc275"/><stop offset="1" stop-color="#b57437"/></radialGradient>
+          <path id="mt-star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#ffe4ae"/>
+        </defs>
+        <path d="M53 0v31m63-31v61m68-61v19" stroke="#ffdea3"/>
+        <path d="M49 33v-6h8v6m54 30v-7h10v7m60-44v-5h6v5" fill="#ffdf99"/>
+        <circle cx="53" cy="48" r="17" fill="url(#mt-gold)"/>
+        <circle cx="116" cy="86" r="26" fill="url(#mt-red)"/>
+        <circle cx="184" cy="31" r="13" fill="url(#mt-red)"/>
+        <path d="M92 77q24 14 48 0M92 94q24 14 48 0" stroke="#ffe2aa" stroke-width="2"/>
+        <use href="#mt-star" x="21" y="75"/><use href="#mt-star" x="88" y="25"/><use href="#mt-star" x="166" y="69"/><use href="#mt-star" x="220" y="52"/>
+      </svg>
+      <div class="mt-gift-copy">
+        <span class="mt-days"></span>
+        <h2 id="year-title">Подключите «Молнию» на год <em>и получите ещё 3 месяца в подарок</em></h2>
+        <p>Оформите годовой тариф до 31 декабря 2026 года включительно. Один платёж — 14 000 ₽ за все 15 месяцев.</p>
+        <div class="mt-gift-links"><a class="mt-btn mt-btn-cta" href="/pricing?plan=12">Подключить →</a><a href="${lead}">Консультация</a></div>
+      </div>
+      <div class="mt-coffee">
+        <svg viewBox="0 0 208 82" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <defs><g id="mt-cup"><path d="M10 22h40l-5 48H15z" fill="#fff3e5"/><path d="M6 22v-7h48v7zM10 15l3-7h34l3 7z" fill="#ff956d"/><path d="M11 34h38l-2 24H13z" fill="#ff956d"/><path d="m32 38-8 9h6l-2 7 9-10h-7z" fill="currentColor" stroke-width="1"/></g></defs>
+          <use href="#mt-cup" transform="translate(10 8) rotate(-12 30 40)"/><use href="#mt-cup" x="74"/><use href="#mt-cup" transform="translate(138 8) rotate(12 30 40)"/>
+        </svg>
+        <strong>≈ 933 ₽</strong><span>в месяц</span><p>Как три чашки кофе</p>
+      </div>
+    </section>`);
+  const offer = document.getElementById('year-offer');
+  const scroll = () => nav.classList.toggle('mt-pinned', window.scrollY >= 700 || !!nav.querySelector('.mt-nav-burger[aria-expanded="true"]'));
+  window.addEventListener('scroll', scroll, {passive:true});
+  const burger = nav.querySelector('.mt-nav-burger');
+  const menuObserver = new MutationObserver(scroll);
+  if (burger) menuObserver.observe(burger, {attributes:true, attributeFilter:['aria-expanded']});
+  scroll();
+  function tick() {
+    const left = deadline - Date.now();
+    if (left <= 0) {
+      window.removeEventListener('scroll', scroll);
+      menuObserver.disconnect();
+      nav.classList.remove('mt-season','mt-pinned');
+      strip.remove();
+      offer.remove();
+      return;
+    }
+    const n = Math.ceil(left / 86400000);
+    const word = n === 1 || n === 21 || n === 31 ? 'день' : [2,3,4,22,23,24].includes(n) ? 'дня' : 'дней';
+    offer.querySelector('.mt-days').textContent = n === 1 ? 'Последний день акции' : 'До Нового года · ' + n + ' ' + word;
+    setTimeout(tick, Math.min(60000, left));
+  }
+  tick();
+}
+
 
 /* ---- Desktop "Для кого" dropdown ---- */
 function initNavDropdown() {
@@ -631,6 +726,10 @@ function initLeadForm() {
 
         form.reset();
         status.dataset.state = 'success';
+        if (form.closest('.mt-connect')) {
+          status.textContent = 'Спасибо! Заявка отправлена. Мы свяжемся с вами.';
+          return;
+        }
         status.textContent = 'Заявка отправлена! Открываем страницу с презентацией…';
         window.setTimeout(() => {
           window.location.href = '/thanks';
@@ -4351,7 +4450,8 @@ function initApp() {
   initReveal();
   initNavDropdown();
   initMobileMenu();
-  initStickyCta();
+  initContacts();
+  initYearOffer();
   initCookieBanner();
   initIndustryFitForm();
   initUtmTracking();

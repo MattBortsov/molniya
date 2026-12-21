@@ -43,5 +43,5 @@ def methods():
                 "MOLNIYA_PAY_TAXATION","MOLNIYA_PAY_TAX","MOLNIYA_PAY_PAYMENT_METHOD","MOLNIYA_PAY_PAYMENT_OBJECT"))))
     return {"card": bool(card), "invoice": bool(invoice)}
 
-TERMS_VERSION = "pay-1"
+TERMS_VERSION = "pay-2"
 PRIVACY_VERSION = "pay-1"

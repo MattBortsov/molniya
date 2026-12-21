@@ -12,6 +12,10 @@ from payments import config, store, acquiring
 
 class CheckoutHttpTests(unittest.TestCase):
     def setUp(self):
+        from payments.catalog import PLANS
+        catalog = patch("payments.service.current_catalog", return_value=("v1", PLANS))
+        catalog.start()
+        self.addCleanup(catalog.stop)
         self.tmp=tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.db=Path(self.tmp.name)/"payment.sqlite"
@@ -36,7 +40,7 @@ class CheckoutHttpTests(unittest.TestCase):
     def test_session_payment_callback_without_staff(self):
         customer=requests.Session()
         csrf=self.post(customer,"session",{}).json()["csrf"]
-        data={"plan_id":"molniya_24","catalog_version":"v1","method":"card","contact":{"name":"Анна","phone":"+79990000000","email":"test@example.com"},"payer":{"group":"person"},"terms_version":"pay-1","privacy_version":"pay-1","terms_accepted":True,"privacy_accepted":True}
+        data={"plan_id":"molniya_24","catalog_version":"v1","method":"card","contact":{"name":"Анна","phone":"+79990000000","email":"test@example.com"},"payer":{"group":"person"},"terms_version":"pay-2","privacy_version":"pay-1","terms_accepted":True,"privacy_accepted":True}
         headers={"X-CSRF-Token":csrf,"Idempotency-Key":"fake-key-123456789"}
         r=self.post(customer,"orders",data,**headers)
         self.assertEqual(r.status_code,201,r.text)

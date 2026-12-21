@@ -175,6 +175,20 @@
     (async () => {
       try {
         catalog=await fetch(api+"/plans",{cache:"no-store"}).then(r => {if(!r.ok) throw new Error("Тарифы временно недоступны"); return r.json();});
+        const annual = catalog.plans.find(p => p.id === "molniya_12");
+        if (annual.bonus_months) {
+          const input = document.querySelector('input[name="term"][value="12"]');
+          const tile = input.closest(".tile");
+          const months = annual.paid_months + annual.bonus_months;
+          tile.querySelector(".head").append(document.querySelector('.tile .bonus').cloneNode(true));
+          tile.querySelector(".muted").textContent = months + " месяцев доступа";
+          tile.querySelector("small").textContent = "≈ " + rubles(annual.amount_kopecks / months) + " в месяц";
+          document.querySelector(".plan-note").textContent = "До 31 декабря 2026 года включительно к году доступа дарим 3 месяца. Оплата сразу за весь срок.";
+          input.checked = true;
+        } else if (new URLSearchParams(location.search).get("plan") === "12") {
+          document.querySelector('input[name="term"][value="12"]').checked = true;
+          error("Акция завершилась. Проверьте срок доступа перед оплатой.");
+        }
         await session();
         if (sessionStorage.getItem(refKey)) {
           const current=await request("/status",{ref:sessionStorage.getItem(refKey)}).catch(()=>null);
@@ -195,7 +209,7 @@
       if (!ref) { show("Заказ не найден","Откройте страницу тарифов или свяжитесь с нами."); return; }
       try {
         const order=await request("/status",{ref});
-        $("summary").textContent=order.total_months+" месяцев"+(order.bonus_months?" (24 + 3 в подарок)":"");
+        $("summary").textContent=order.total_months+" месяцев"+(order.bonus_months?" ("+order.paid_months+" + "+order.bonus_months+" в подарок)":"");
         $("sum").textContent=rubles(order.amount_kopecks);
         $("number").textContent=order.invoice_number || order.number;
         $("receipt").hidden=false;

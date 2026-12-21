@@ -10059,3 +10059,130 @@ a.mt-origin-model-row:focus-visible {
     max-width: 280px;
   }
 }
+
+/* Year-end offer and permanent contact controls */
+.mt-season:not(.mt-pinned) :is(.mt-nav-links,.mt-nav-burger, .mt-mobile-menu) {display:none}
+.mt-season:not(.mt-pinned) .mt-btn-nav {display:inline-flex}
+.mt-strip {
+  display:flex; align-items:center; justify-content:center; gap:12px; text-align:center;
+  background:linear-gradient(110deg,#123f34,#0c2a25); color:white; border-radius:14px; padding:9px 22px;
+  font-size:15px; line-height:1.25; text-decoration:none;
+}
+.mt-strip b {color:#ffdb9c}
+.mt-strip svg {width:28px;flex:none;transform:rotate(-10deg)}
+.mt-strip::after {content:"✦";color:#ffda9e;font-size:17px}
+.mt-pinned .mt-strip svg {width:24px}
+.mt-strip:hover b {text-decoration:underline; text-underline-offset:3px}
+.mt-season.mt-pinned {transform:translateY(42px)}
+.mt-pinned .mt-strip {
+  position:absolute; top:-42px; height:43px; left:0; right:0; border-radius:0;
+  transform:scaleX(var(--mt-nav-scale-x)); font-size:14px;
+}
+.mt-pinned::before {border-top-left-radius:0; border-top-right-radius:0}
+html:has(.mt-season) {scroll-padding-top:126px}
+#year-offer {
+  display:grid; grid-template-columns:1.7fr 1fr; align-items:center; gap:32px;
+  width:min(1180px,92%); margin:clamp(48px,7vw,108px) auto;
+  position:relative; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse at 90% 10%,#20644e,transparent 60%),linear-gradient(125deg,#0b2822,#113e34);
+  color:#fff; border-radius:30px; padding:clamp(28px,5vw,70px); text-align:left;
+}
+#year-offer::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,#fff9 1px,transparent 1.6px) 0 0/87px 71px,
+             radial-gradient(circle,#ffe7b994 1.5px,transparent 2px) 0 0/135px 109px;
+  mask-image:linear-gradient(155deg,#000,transparent 24%,transparent 55%,#000);
+}
+.mt-baubles {position:absolute;right:2%;top:0;width:19%;max-width:220px;z-index:-1}
+.mt-days {color:#ffdfa4; font-weight:650; font-size:16px}
+#year-title {font-size:clamp(32px,3.5vw,52px); font-weight:740; line-height:1.07; letter-spacing:-.045em; margin:18px 0}
+#year-title em {color:#ffcd86; font-style:normal}
+#year-offer p {color:#ede5df; max-width:490px; font-size:17px; line-height:1.5; margin:0}
+.mt-gift-links,.mt-messengers {display:flex; gap:26px; align-items:center; margin-top:32px}
+.mt-gift-links .mt-btn,.mt-connect .mt-btn {margin:0; width:auto; padding:16px 28px}
+.mt-gift-links a:last-child,.mt-messengers a {color:inherit;text-decoration:underline; text-underline-offset:5px}
+.mt-gift-links a:last-child:hover {color:#ffab88}
+.mt-coffee {text-align:center;margin-top:44px; border-left:1px solid #ffffff38; padding:16px 0 16px 28px}
+.mt-coffee svg {display:block; width:65%; max-width:208px; margin:0 auto 24px; color:#281d19}
+.mt-coffee strong {display:block; font-size:clamp(46px,5.7vw,86px); line-height:1.08; letter-spacing:-.06em; white-space:nowrap}
+.mt-coffee span {font-size:22px}
+#year-offer .mt-coffee p {margin:12px auto 0; color:#ffdfa4}
+.mt-call,.mt-dismiss {display:grid;place-items:center;cursor:pointer;border:0;border-radius:50%;padding:0}
+.mt-call {
+  position:fixed; bottom:calc(22px + env(safe-area-inset-bottom)); right:22px; z-index:55;
+  width:60px;height:60px;color:white;background:#18201e;box-shadow:0 6px 28px #14191742;
+}
+.mt-call:hover {background:var(--mt-accent)}
+.mt-call svg {width:30px}
+.mt-connect {
+  position:fixed; inset:0; margin:auto; border:none; background:white; color:#211c18;
+  width:min(440px,calc(100vw - 24px)); padding:clamp(14px,5vw,30px); border-radius:24px;
+}
+.mt-connect::backdrop {background:#10191680; backdrop-filter:blur(4px)}
+.mt-dismiss {position:absolute; top:14px;right:14px;width:36px;height:36px;background:#f7f3ef;font-size:24px;color:inherit}
+.mt-connect h2 {margin:6px 0 24px; font-size:clamp(19px,5vw,24px); letter-spacing:-.035em}
+.mt-channels {display:flex; gap:8px; margin-bottom:16px}
+.mt-channels a {
+  display:flex; align-items:center; justify-content:center; flex:0 0 46px; height:56px;
+  border-radius:14px; background:#f8eee9; color:var(--mt-accent); overflow:hidden;
+  transition:flex-grow .24s; white-space:nowrap; min-width:0; text-decoration:none;
+}
+.mt-channels svg {width:24px;flex-shrink:0}
+.mt-channels a.expanded {flex-grow:1; background:#f7f5f2;color:#211c18}
+.mt-channels a:not(.expanded) span,.mt-channels .expanded svg {display:none}
+.mt-channels span {font-size:clamp(21px,6.6vw,32px);font-weight:750;letter-spacing:-.035em}
+.mt-channels a:last-child span {font-size:clamp(16px,5.1vw,26px)}
+.mt-connect .mt-btn {width:100%}
+.mt-connect .mt-lead-form {margin:0}
+.mt-connect .mt-lead-fields {grid-template-columns:1fr;gap:12px}
+.mt-connect .mt-lead-field {gap:4px;font-size:13px}
+.mt-connect .mt-lead-field input {min-height:46px;font-size:16px;padding:0 14px;border-radius:12px}
+.mt-connect .mt-lead-consent {margin:14px 0;align-items:flex-start;font-size:12px;text-align:left}
+.mt-connect .mt-lead-consent :is(span,a) {white-space:normal}
+.mt-connect .mt-lead-submit {min-height:48px;padding:12px;justify-content:center;text-align:center}
+.mt-connect .mt-lead-status:empty {display:none}
+.mt-connect .mt-lead-status {margin:10px 0 0}
+.mt-messengers {justify-content:center;gap:12px;margin:16px 0 0}
+.mt-messengers a {display:grid;place-items:center;width:44px;height:44px}
+.mt-messengers a:hover {transform:translateY(-2px)}
+body:has(.mt-connect[open]) {overflow:hidden}
+@media(max-height:710px){
+  .mt-connect {padding:16px;max-height:94dvh}
+  .mt-connect h2 {margin-bottom:14px}
+  .mt-connect .mt-lead-fields {gap:7px}
+  .mt-messengers {margin-top:8px}
+}
+@media(max-width:960px){
+  .mt-strip span {display:none}
+  .mt-strip {font-size:14px;padding:12px}
+  .mt-call {width:52px;height:52px;right:14px;bottom:calc(16px + max(var(--cookie-space,0px),var(--dock-space,0px)) + env(safe-area-inset-bottom))}
+  .pricing-dock-visible .mt-call {--dock-space:76px}
+}
+@media(max-width:760px){
+  .mt-season:not(.mt-pinned) .mt-nav-inner {padding:10px 14px;gap:8px}
+  .mt-season:not(.mt-pinned) .mt-brand-logo {width:104px}
+  .mt-season:not(.mt-pinned) .mt-btn-nav {font-size:13px;padding:10px;min-height:40px}
+  .mt-season .mt-btn-nav svg {display:none}
+  #year-offer {grid-template-columns:1fr;gap:20px;padding:28px 22px;border-radius:22px}
+  .mt-gift-copy {display:contents}
+  #year-title {margin:0}
+  #year-offer p {font-size:15px}
+  .mt-baubles {width:24%;right:2%;max-width:112px}
+  .mt-coffee {margin-top:0;border:0;border-block:1px solid #ffffff38;text-align:left;padding:20px 0}
+  .mt-coffee svg {float:right;width:32%;margin:8px 0}
+  .mt-coffee strong {font-size:clamp(32px,8vw,46px);display:inline}
+  .mt-coffee span {font-size:14px;margin-left:5px}
+  #year-offer .mt-coffee p {margin:4px 0 0}
+  .mt-gift-links {order:1;gap:16px;margin:0;flex-wrap:wrap;font-size:14px}
+  .mt-gift-links .mt-btn {padding:14px;font-size:14px}
+}
+@media(max-width:490px){
+  .mt-season:not(.mt-pinned) .mt-brand-logo {width:38px;height:35px;object-fit:cover;object-position:left}
+  .mt-strip {font-size:12px;padding:7px 4px;max-width:155px;border-radius:10px;gap:2px}
+  .mt-strip::after {display:none}
+  .mt-strip svg {width:19px}
+  .mt-pinned .mt-strip {max-width:none}
+  .mt-season:not(.mt-pinned) .mt-btn-nav {font-size:12px;white-space:nowrap;padding:9px 7px}
+}
+@media(prefers-reduced-motion:reduce){.mt-channels a{transition:none}}
+@media print {.mt-call,.mt-strip,#year-offer{display:none}}
