@@ -872,6 +872,7 @@ a { color: inherit; }
 
 /* Booking channels: concise explanations, with one real action below them. */
 .mt-channels .mt-section-head { margin-bottom: clamp(40px, 5vw, 64px); }
+.mt-channels .mt-section-title { text-wrap: balance; }
 .mt-channels-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -957,7 +958,7 @@ a { color: inherit; }
   .mt-hero--home .mt-hero-intro .mt-btn-hero { max-width: 100%; white-space: normal; }
   .mt-channel-card p { font-size: 16px; }
   .mt-channels-result { gap: 28px; margin-top: 36px; }
-  .mt-channels-result .mt-btn { width: 100%; text-align: center; }
+  .mt-channels-result .mt-btn { width: 100%; text-align: center; white-space: normal; height: auto; line-height: 1.3; padding: 16px 14px; }
 }
 
 .mt-hero-bottom {
@@ -10143,17 +10144,17 @@ html:has(.mt-season) {scroll-padding-top:126px}
 .mt-connect::backdrop {background:#10191680; backdrop-filter:blur(4px)}
 .mt-dismiss {position:absolute; top:14px;right:14px;width:36px;height:36px;background:#f7f3ef;font-size:24px;color:inherit}
 .mt-connect h2 {margin:6px 0 24px; font-size:clamp(19px,5vw,24px); letter-spacing:-.035em}
-.mt-channels {display:flex; gap:8px; margin-bottom:16px}
-.mt-channels a {
+.mt-connect .mt-channels {display:flex; gap:8px; margin-bottom:16px}
+.mt-connect .mt-channels a {
   display:flex; align-items:center; justify-content:center; flex:0 0 46px; height:56px;
   border-radius:14px; background:#f8eee9; color:var(--mt-accent); overflow:hidden;
   transition:flex-grow .24s; white-space:nowrap; min-width:0; text-decoration:none;
 }
-.mt-channels svg {width:24px;flex-shrink:0}
-.mt-channels a.expanded {flex-grow:1; background:#f7f5f2;color:#211c18}
-.mt-channels a:not(.expanded) span,.mt-channels .expanded svg {display:none}
-.mt-channels span {font-size:clamp(21px,6.6vw,32px);font-weight:750;letter-spacing:-.035em}
-.mt-channels a:last-child span {font-size:clamp(16px,5.1vw,26px)}
+.mt-connect .mt-channels svg {width:24px;flex-shrink:0}
+.mt-connect .mt-channels a.expanded {flex-grow:1; background:#f7f5f2;color:#211c18}
+.mt-connect .mt-channels a:not(.expanded) span,.mt-connect .mt-channels .expanded svg {display:none}
+.mt-connect .mt-channels span {font-size:clamp(21px,6.6vw,32px);font-weight:750;letter-spacing:-.035em}
+.mt-connect .mt-channels a:last-child span {font-size:clamp(16px,5.1vw,26px)}
 .mt-connect .mt-btn {width:100%}
 .mt-connect .mt-lead-form {margin:0}
 .mt-connect .mt-lead-fields {grid-template-columns:1fr;gap:12px}
@@ -10206,7 +10207,7 @@ body:has(.mt-connect[open]) {overflow:hidden}
   .mt-pinned .mt-strip {max-width:none}
   .mt-season:not(.mt-pinned) .mt-btn-nav {font-size:12px;white-space:nowrap;padding:9px 7px}
 }
-@media(prefers-reduced-motion:reduce){.mt-channels a{transition:none}}
+@media(prefers-reduced-motion:reduce){.mt-connect .mt-channels a{transition:none}}
 @media(max-width:960px){
   .mt-pinned .mt-remaining {display:inline;white-space:nowrap;font-size:12px}
 }
