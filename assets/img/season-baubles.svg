@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 118" fill="none">
+        <defs>
+          <radialGradient id="mt-red" cx=".3" cy=".25" r=".8"><stop stop-color="#ffad83"/><stop offset=".65" stop-color="#e75e3a"/><stop offset="1" stop-color="#8b271d"/></radialGradient>
+          <radialGradient id="mt-gold" cx=".3" cy=".2" r=".8"><stop stop-color="#fff9d8"/><stop offset=".7" stop-color="#ffc275"/><stop offset="1" stop-color="#b57437"/></radialGradient>
+          <path id="mt-star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#ffe4ae"/>
+        </defs>
+        <path d="M53 0v31m63-31v61m68-61v19" stroke="#ffdea3"/>
+        <path d="M49 33v-6h8v6m54 30v-7h10v7m60-44v-5h6v5" fill="#ffdf99"/>
+        <circle cx="53" cy="48" r="17" fill="url(#mt-gold)"/>
+        <circle cx="116" cy="86" r="26" fill="url(#mt-red)"/>
+        <circle cx="184" cy="31" r="13" fill="url(#mt-red)"/>
+        <path d="M92 77q24 14 48 0M92 94q24 14 48 0" stroke="#ffe2aa" stroke-width="2"/>
+        <use href="#mt-star" x="21" y="75"/><use href="#mt-star" x="88" y="25"/><use href="#mt-star" x="166" y="69"/><use href="#mt-star" x="220" y="52"/>
+      </svg>

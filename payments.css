@@ -143,3 +143,42 @@ aside{position:sticky;top:24px;min-width:0}.paper{background:var(--mt-surface-2)
   [data-payment-checkout] .payer-switch label {padding:8px 4px;min-height:64px}
   [data-payment-checkout] #pricing .plan-note {line-height:1.35}
 }
+
+/* The annual bonus badge is added only when the catalog grants extra months. */
+body:has(#year-offer) [data-payment-checkout]:has(input[name="term"][value="12"]:checked ~ span .bonus) {
+  --pine: radial-gradient(ellipse at 90% 10%,#20644e,transparent 65%),linear-gradient(125deg,#0b2822,#113e34);
+  --snow: radial-gradient(circle,#ffffff52 1px,transparent 1.5px) 0 0/83px 67px,
+          radial-gradient(circle,#ffdfa438 1px,transparent 1.5px) 8px 8px/117px 79px;
+
+  #pricing .tile:has(input[name="term"]:checked), .paper {
+    background:var(--snow),var(--pine);
+    border-color:#174d40;
+    box-shadow:0 10px 28px #10392e18;
+    color:white;
+  }
+  #pricing .tile:has(input[name="term"]:checked) {
+    .dot {border-color:#ffcf8c;background:#10392e}
+    .head,.cost {color:white}
+    .muted {color:#def0e9}
+    .plan-cost small {color:#ffdfa4}
+    .bonus {background:#ffda9e;color:#15392e}
+  }
+  .paper {
+    .top {background:url('/assets/img/season-baubles.svg') no-repeat right 6px top / min(35%,155px) auto}
+    .top img {display:none}
+    .top small,.gift dd,.total strong {color:#ffda9e}
+    .ticks i {background:#e1f3eb}
+    .ticks .extra {background:#ffca7a}
+    .row,.fine {color:#d5e8e0}
+    dd {color:white}
+    .rip {background:repeating-linear-gradient(to right,#ffffff52 0 5px,transparent 5px 10px)}
+    #payError {background:#fff3eb;color:#8d2f1e;border-radius:10px;padding:10px}
+  }
+  @media(max-width:920px) {
+    .pricing-dock:not([hidden]) {background:var(--pine);color:white}
+    .pricing-dock small {color:#ffda9e}
+  }
+  @media(max-width:400px) {
+    .paper .top {background-size:78px auto}
+  }
+}
