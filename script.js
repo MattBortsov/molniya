@@ -364,7 +364,7 @@ function initYearOffer() {
       <rect x="4" y="12" width="28" height="6" rx="1" fill="#e66f4c"/>
       <path d="M18 12v20" stroke-width="4"/>
     </svg>
-    <span>Новый год с «Молнией»</span><b>+3 месяца в подарок →</b>`;
+    <span class="mt-remaining" aria-hidden="true"></span><b>+3 месяца в подарок →</b>`;
   nav.querySelector('.mt-brand').after(strip);
   nav.classList.add('mt-season');
   anchor.insertAdjacentHTML('beforebegin', `
@@ -384,7 +384,27 @@ function initYearOffer() {
         <use href="#mt-star" x="21" y="75"/><use href="#mt-star" x="88" y="25"/><use href="#mt-star" x="166" y="69"/><use href="#mt-star" x="220" y="52"/>
       </svg>
       <div class="mt-gift-copy">
-        <span class="mt-days"></span>
+        <div class="mt-countdown">
+          <button type="button" class="mt-chimes" title="Послушать бой курантов" aria-label="Послушать бой курантов" aria-pressed="false">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="38" fill="#092f29" stroke="currentColor" stroke-width="2"/>
+              <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-dasharray="1 2.56" opacity=".6"/>
+              <g stroke="currentColor" stroke-linecap="round">
+                ${Array.from({length:12}, (_,i)=>`<path transform="rotate(${30*i} 40 40)" stroke-width="2" d="M40 8v4"/>`).join('')}
+                <path id="mt-hour" d="M40 40V24" stroke-width="4"/>
+                <path id="mt-minute" d="M40 40V16" stroke-width="2.5"/>
+                <path id="mt-second" d="M40 46V13" stroke="#ff9772" stroke-width="1.5"/>
+              </g>
+              <circle cx="40" cy="40" r="3" fill="currentColor"/>
+            </svg>
+            <svg class="mt-bell" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0 7 7 0 0 1 5 7v3l2 3v1H3v-1l2-3v-3a7 7 0 0 1 5-7M9 20h6a3 3 0 0 1-6 0"/></svg>
+          </button>
+          <div><div class="mt-until">До Нового года</div>
+            <div class="mt-digits" role="timer" aria-label="До Нового года по Москве">
+              <span><b></b>дн.</span><span><b></b>час.</span><span><b></b>мин.</span><span><b></b>сек.</span>
+            </div>
+          </div>
+        </div>
         <h2 id="year-title">Подключите «Молнию» на год <em>и получите ещё 3 месяца в подарок</em></h2>
         <p>Оформите годовой тариф до 31 декабря 2026 года включительно. Один платёж — 14 000 ₽ за все 15 месяцев.</p>
         <div class="mt-gift-links"><a class="mt-btn mt-btn-cta" href="/pricing?plan=12">Подключить →</a><a href="${lead}">Консультация</a></div>
@@ -404,21 +424,72 @@ function initYearOffer() {
   const menuObserver = new MutationObserver(scroll);
   if (burger) menuObserver.observe(burger, {attributes:true, attributeFilter:['aria-expanded']});
   scroll();
+  const compact = strip.querySelector('.mt-remaining');
+  const digits = offer.querySelectorAll('.mt-digits b');
+  const hands = offer.querySelectorAll('#mt-hour, #mt-minute, #mt-second');
+  const chimes = offer.querySelector('.mt-chimes');
+  let audio, timeout;
+  function stopChimes() {
+    if (!audio) return;
+    audio.close();
+    audio = null;
+    chimes.setAttribute('aria-pressed', 'false');
+    chimes.title = 'Послушать бой курантов';
+    chimes.setAttribute('aria-label', chimes.title);
+  }
+  chimes.onclick = async () => {
+    if (audio) return stopChimes();
+    const ctx = audio = new AudioContext();
+    chimes.setAttribute('aria-pressed', 'true');
+    chimes.title = 'Остановить бой курантов';
+    chimes.setAttribute('aria-label', chimes.title);
+    await ctx.resume();
+    if (audio !== ctx) return;
+    // A low bell with inharmonic overtones and progressively shorter decays.
+    const start = ctx.currentTime + .03;
+    for (let i = 0; i < 12; i++) {
+      const at = start + i * 1.5;
+      for (const [hz, volume, decay] of [[146.8,.08,4],[293.7,.13,3.6],[351,.05,2.6],[587,.045,2],[793,.026,1.2],[1220,.014,.5]]) {
+        const tone = ctx.createOscillator();
+        const gain = ctx.createGain();
+        tone.frequency.value = hz;
+        gain.gain.setValueAtTime(0, at);
+        gain.gain.linearRampToValueAtTime(volume, at + .008);
+        gain.gain.exponentialRampToValueAtTime(.0001, at + decay);
+        tone.connect(gain).connect(ctx.destination);
+        tone.start(at);
+        tone.stop(at + decay);
+        if (i === 11 && hz === 146.8) tone.onended = () => { if (audio === ctx) stopChimes(); };
+      }
+    }
+  };
   function tick() {
-    const left = deadline - Date.now();
+    clearTimeout(timeout);
+    const now = Date.now();
+    const left = deadline - now;
     if (left <= 0) {
       window.removeEventListener('scroll', scroll);
+      document.removeEventListener('visibilitychange', tick);
+      stopChimes();
       menuObserver.disconnect();
       nav.classList.remove('mt-season','mt-pinned');
       strip.remove();
       offer.remove();
       return;
     }
-    const n = Math.ceil(left / 86400000);
-    const word = n === 1 || n === 21 || n === 31 ? 'день' : [2,3,4,22,23,24].includes(n) ? 'дня' : 'дней';
-    offer.querySelector('.mt-days').textContent = n === 1 ? 'Последний день акции' : 'До Нового года · ' + n + ' ' + word;
-    setTimeout(tick, Math.min(60000, left));
+    if (document.hidden) { stopChimes(); return; }
+    const seconds = Math.ceil(left / 1000);
+    const parts = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60, seconds % 60].map(n => String(n).padStart(2,'0'));
+    digits.forEach((el, i) => { if (el.textContent !== parts[i]) el.textContent = parts[i]; });
+    compact.textContent = parts[0] + ' дн. ' + parts.slice(1).join(':');
+    const moscow = Math.floor(now / 1000) + 3 * 3600;
+    [43200, 3600, 60].forEach((period, i) => {
+      hands[i].setAttribute('transform', `rotate(${360 * (moscow % period) / period} 40 40)`);
+    });
+    timeout = setTimeout(tick, left % 1000 || 1000);
   }
+  document.addEventListener('visibilitychange', tick);
   tick();
 }
 
