@@ -831,6 +831,31 @@ a { color: inherit; }
   border-top: 1px solid #eee6df;
 }
 .booking-sum b { color: var(--mt-accent-strong); font-size: 1.4em; }
+
+/* Gentle, independently phased motion keeps the booking example readable. */
+@media (prefers-reduced-motion: no-preference) {
+  .booking-source {
+    animation: booking-source-float var(--float-duration, 8s) ease-in-out var(--float-delay, 0s) infinite;
+  }
+  .source-yandex { --float-x: -1em; --float-y: -1.4em; --float-duration: 8s; --float-delay: -1s; }
+  .source-gis { --float-x: 1em; --float-y: -1.2em; --float-duration: 9s; --float-delay: -4s; }
+  .source-vk { --float-x: -.6em; --float-y: 1.2em; --float-duration: 7.6s; --float-delay: -2s; }
+  .source-telegram { --float-x: .65em; --float-y: -1.1em; --float-duration: 8.6s; --float-delay: -5s; }
+  .source-google { --float-x: .8em; --float-y: 1em; --float-duration: 9.4s; --float-delay: -3s; }
+  .booking-example {
+    animation: booking-card-float 10s ease-in-out infinite;
+  }
+
+  @keyframes booking-source-float {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50% { translate: var(--float-x) var(--float-y); rotate: 2deg; }
+  }
+  @keyframes booking-card-float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -.65em; }
+  }
+}
+
 @media (max-width: 980px) {
   .mt-hero--home .mt-hero-lead { display: flex; }
   .mt-hero--home .mt-hero-title { font-size: min(7.55vw, 58px); }
