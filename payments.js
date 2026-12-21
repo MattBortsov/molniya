@@ -3,10 +3,10 @@
   const $ = id => document.getElementById(id);
   const api = "/api/payments";
   let csrf;
-  async function request(route, data, key) {
+  async function request(route, data, key, signal) {
     const headers = {"Content-Type":"application/json", "X-CSRF-Token":csrf || ""};
     if (key) headers["Idempotency-Key"] = key;
-    const response = await fetch(api + route, {method:"POST", headers, body:JSON.stringify(data), cache:"no-store"});
+    const response = await fetch(api + route, {method:"POST", headers, body:JSON.stringify(data), cache:"no-store", signal});
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
       const failure = new Error(error.message || "Сервис временно недоступен. Попробуйте позже."); failure.status=response.status; throw failure;
@@ -68,7 +68,10 @@
       $("dock-go").disabled = $("end-go").disabled = $("go").disabled;
       updateDock();
     }
+    let payerRequest;
+    const connectionHint = "Проверьте подключение к интернету. Если используете VPN, попробуйте временно отключить его.";
     function clearPayer() {
+      payerRequest?.abort();
       sequence++; clearTimeout(timer); payerRef = null; payerInn = "";
       $("found").textContent = ""; $("reg").textContent = ""; $("lookup").hidden = true; $("retryInn").hidden = true;
     }
@@ -78,15 +81,29 @@
       if (!isBusiness() || !/^\d{10}(?:\d{2})?$/.test(inn)) { render(); return; }
       const serial = sequence;
       $("lookup").hidden = false; $("reg").textContent = "Проверяем ИНН…"; render();
+      const controller = new AbortController();
+      payerRequest = controller;
+      const slow = setTimeout(() => {
+        if (serial !== sequence) return;
+        $("reg").textContent = "Проверка ИНН ещё идёт. " + connectionHint;
+        $("retryInn").hidden = false;
+      }, 5000);
+      const timeout = setTimeout(() => controller.abort(), 15000);
       try {
-        const result = await request("/payer",{inn});
+        const result = await request("/payer", {inn}, undefined, controller.signal);
         if (serial !== sequence || $("inn").value.trim() !== inn || !isBusiness()) return;
+        $("retryInn").hidden = true;
         payerRef = result.payer_ref; payerInn = inn;
         $("found").textContent = result.name;
         $("reg").textContent = result.kpp ? "КПП " + result.kpp : "Индивидуальный предприниматель";
       } catch (err) {
         if (serial !== sequence) return;
-        $("reg").textContent = err.message; $("retryInn").hidden = false;
+        $("reg").textContent = err.status ? err.message : "Не удалось проверить ИНН. " + connectionHint;
+        $("retryInn").hidden = false;
+      } finally {
+        clearTimeout(slow);
+        clearTimeout(timeout);
+        if (payerRequest === controller) payerRequest = null;
       }
       render();
     }
