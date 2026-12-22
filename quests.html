@@ -19,11 +19,12 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://molniya-tech.ru/"}, {"@type": "ListItem", "position": 2, "name": "Аренда пространств", "item": "https://molniya-tech.ru/spaces"}, {"@type": "ListItem", "position": 3, "name": "Онлайн-бронирование квестов", "item": "https://molniya-tech.ru/quests"}]}, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Молния Тех — онлайн-бронирование и CRM для квест-румов", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, iOS, Android, macOS, Windows", "url": "https://molniya-tech.ru/quests", "description": "Программа для квест-румов и перформансов: онлайн-бронирование сеансов 24/7, автобуфер на сборку комнат, доплата за участников, бронь лаунж-зоны и напоминания.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "RUB", "description": "Бесплатный демо-доступ и настройка расписания сеансов квестов"}, "publisher": {"@type": "Organization", "name": "ООО «МОЛНИЯ ТЕХ»", "url": "https://molniya-tech.ru"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как команды бронируют сеансы квестов через Молнию?", "acceptedAnswer": {"@type": "Answer", "text": "Вы получаете персональную страницу бронирования с вашим логотипом, описанием квестов, фото локаций, возрастным цензом (12+, 16+, 18+) и выбором уровня контакта или страха (лайт, медиум, хард). Короткая ссылка размещается в соцсетях, на сайте или в агрегаторах. Команда видит только открытые свободные слоты и бронирует сеанс за 1 минуту без ожидания ответа оператора."}}, {"@type": "Question", "name": "Как работает буфер между сеансами на перезапуск локации и реквизита?", "acceptedAnswer": {"@type": "Answer", "text": "Система автоматически закладывает обязательный технический перерыв (например, 15 или 20 минут) после каждой игры. Это время автоматически блокируется в сетке: оператор успевает вернуть реквизит на исходные места, сбросить электромагнитные замки, проверить рации и подготовить спецэффекты до прихода следующей команды."}}, {"@type": "Question", "name": "Как настраивается доплата за дополнительных игроков сверх базового тарифа?", "acceptedAnswer": {"@type": "Answer", "text": "В тарифе квеста вы задаёте базовую стоимость (например, до 4 участников включительно) и цену за каждого следующего игрока (например, +800 ₽ за 5-го, 6-го и 7-го участника). При бронировании команда указывает точное число участников, и виджет автоматически рассчитывает итоговую сумму, исключая споры на входе."}}, {"@type": "Question", "name": "Можно ли бронировать лаунж-зону для праздника или дня рождения вместе с игрой?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Гости могут добавить бронь комнаты отдыха для чаепития и торта (например, на 1 или 2 часа) сразу после прохождения квеста. Система резервирует лаунж-зону единым заказом, гарантируя, что площадка свободна и готова к приему праздника без накладок между компаниями."}}, {"@type": "Question", "name": "Как система напоминает игрокам и защищает от опозданий и срывов сеансов?", "acceptedAnswer": {"@type": "Answer", "text": "Сразу после бронирования капитан команды получает подтверждение с деталями заказа, а за 24 и 2 часа до игры — напоминание в Telegram или по SMS. В сообщении приходят точный адрес, код домофона, видео-схема входа и рекомендация приехать за 10 минут до начала для инструктажа."}}, {"@type": "Question", "name": "Как Молния учитывает смены операторов и гонорары актеров перформанса?", "acceptedAnswer": {"@type": "Answer", "text": "В карточке каждого сеанса фиксируются работавший оператор и актеры смены. Программа автоматически рассчитывает выплаты по вашим правилам: фиксированная ставка за игру, процент от чека или надбавки за ночные сеансы и хард-контакт. Прозрачный табель готов в конце недели в один клик."}}, {"@type": "Question", "name": "Как быстро перенести расписание и базу игроков из другой программы или Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Служба заботы Молнии бесплатно помогает перенести список квестов, сетку сеансов, прайс-лист, тарифы выходного дня и базу постоянных гостей. Перенос занимает 15 минут и проходит без прерывания приема броней на сайте."}}]}]
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -230,34 +231,32 @@
     <div class="mt-page-content">
 
       <!-- QUESTS HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для квест-румов: <span class="mt-hero-accent">онлайн-бронирование сеансов и расписание</span></h1>
-          <p class="mt-hero-desc">Интерактивная сетка сеансов 24/7, автоматический буфер 15–20 минут на сборку локации, доплата за участников, бронь лаунж-зоны и напоминания командам без звонков и путаницы.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_quests" target="_blank" rel="noopener">Подключить квест-рум</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для квест-румов: <span class="mt-hero-accent">онлайн-бронирование сеансов и расписание</span></h1>
+            <p class="mt-hero-sub">Интерактивная сетка сеансов 24/7, автоматический буфер 15–20 минут на сборку локации, доплата за участников, бронь лаунж-зоны и напоминания командам без звонков и путаницы.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_quests" target="_blank" rel="noopener">Подключить квест-рум</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для квест-румов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сеансы 60–90 мин</span>
-                <span class="mt-facet-note">сетка игр без ручных накладок</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Буфер на сборку</span>
-                <span class="mt-facet-note">автопауза 15 мин на сброс локации</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Доплата за игроков</span>
-                <span class="mt-facet-note">автопересчёт за 5-го и 6-го участника</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Лаунж-зона</span>
-                <span class="mt-facet-note">бронь комнат под торт и праздники</span>
-              </li>
-            </ul>
-          </div>
+          <figure class="booking-orbit" aria-label="Пример записи в Молнии по ссылке с карт или из соцсетей">
+              <div class="booking-orbit-art">
+                <img class="booking-source source-yandex" src="/assets/img/channels/yandex-maps.svg" alt="Яндекс Карты">
+                <img class="booking-source source-vk" src="/assets/img/channels/vk.svg" alt="ВКонтакте">
+                <img class="booking-source source-telegram" src="/assets/img/qr/telegram-logo.svg" alt="Telegram">
+                <img class="booking-source source-gis" src="/assets/img/channels/2gis.svg" alt="2ГИС">
+                <img class="booking-source source-google" src="/assets/img/channels/google-maps.png" alt="Google Карты">
+                <div class="booking-example">
+                  <div class="booking-brand"><img src="/assets/img/logo/molniya-mark.svg" alt="" width="32" height="32">Молния</div>
+                  <strong>Новая запись</strong>
+                  <span>Сегодня в 15:30 · Квест</span>
+                  <div class="booking-sum">Стоимость визита <b>2 500 ₽</b></div>
+                </div>
+              </div>
+            </figure>
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -277,7 +276,76 @@
             <p class="mt-hero-media-caption">Электронное расписание сеансов квестов, бронь комнат и статус локаций в реальном времени</p>
           </div>
         </div>
+      </section>
 
+      <div class="mt-section--tight-top">
+      <section class="savings" id="savings" aria-labelledby="saving-title">
+        <div class="saving-input">
+          <p class="saving-eyebrow">Калькулятор экономии</p>
+          <h2 id="saving-title">Сколько можно <em>сэкономить на CRM?</em></h2>
+          <label for="crm-fee">Сколько вы платите за CRM в месяц?</label>
+          <div class="saving-field">
+            <input id="crm-fee" class="ym-disable-keys" inputmode="numeric" type="text" value="3 000" maxlength="12" autocomplete="off" aria-describedby="fee-note">
+            <span>₽ / мес.</span>
+          </div>
+          <div class="saving-presets" aria-label="Примеры стоимости">
+            <button type="button" data-fee="1500">1 500 ₽</button>
+            <button type="button" data-fee="3000">3 000 ₽</button>
+            <button type="button" data-fee="5000">5 000 ₽</button>
+            <button type="button" data-fee="10000">10 000 ₽</button>
+          </div>
+          <p id="fee-note">Если платите за год, разделите сумму на 12. Сравниваем только стоимость подписки.</p>
+        </div>
+        <div class="saving-result">
+          <div aria-live="polite" aria-atomic="true">
+            <p id="saving-label">Сравнение расходов</p>
+            <div class="saving-amount"><strong id="saving-rub">—</strong><span id="saving-percent" hidden></span></div>
+          </div>
+          <div id="saving-bars" hidden>
+            <p>Ваша CRM <b id="saving-current"></b></p>
+            <div class="saving-track"><i id="bar-current"></i></div>
+            <p>Молния <b id="saving-price"></b></p>
+            <div class="saving-track"><i id="bar-price"></i></div>
+          </div>
+          <p id="saving-note">Сравните стоимость подписки с годовым тарифом «Молнии».</p>
+          <div class="saving-actions">
+            <a class="mt-btn mt-btn-cta" href="/pricing?plan=12">Перейти на Молнию →</a>
+            <a href="#beta">Помогите с переездом</a>
+          </div>
+        </div>
+      </section>
+        <p class="saving-more"><a href="/economy">Как перейти с другой CRM и сократить расходы →</a></p>
+      </div>
+
+      <!-- BOOKING CHANNELS -->
+      <section id="channels" class="mt-section mt-channels mt-reveal" data-screen-label="Каналы записи" data-mt-reveal aria-labelledby="channels-title">
+        <div class="mt-section-head mt-section-head--center">
+          <h2 id="channels-title" class="mt-section-title">Откуда клиенты <span class="mt-hero-accent">запишутся к вам</span></h2>
+          <p class="mt-section-sub">Покажите свободные окна там, где клиенты уже ищут ваши услуги. Все записи попадут в один журнал.</p>
+        </div>
+        <div class="mt-channels-grid">
+          <article class="mt-channel-card">
+            <span class="mt-channel-label">На вашем сайте</span>
+            <h3>Из прайса сразу в расписание</h3>
+            <p>Поставьте виджет рядом с ценами. Пока посетитель выбирает услугу, он может сразу забронировать удобное время.</p>
+          </article>
+          <article class="mt-channel-card">
+            <span class="mt-channel-label">Соцсети и мессенджеры</span>
+            <h3>Из чата без долгой переписки</h3>
+            <p>Закрепите ссылку в сообществе ВКонтакте или отправьте в Telegram. Клиент сам выберет специалиста и время, даже если вы заняты.</p>
+          </article>
+          <article class="mt-channel-card">
+            <span class="mt-channel-label">На картах</span>
+            <h3>С карты сразу к выбору времени</h3>
+            <p>Добавьте ссылку на запись в карточку компании. Клиент найдёт вас рядом с домом и сможет записаться без звонка.</p>
+            <ul class="mt-map-brands" aria-label="Картографические сервисы">
+              <li><img src="/assets/img/channels/yandex-maps.svg" alt="" width="36" height="36" loading="lazy"><span>Яндекс Карты</span></li>
+              <li><img src="/assets/img/channels/2gis.svg" alt="" width="36" height="36" loading="lazy"><span>2ГИС</span></li>
+              <li><img src="/assets/img/channels/google-maps.png" alt="" width="36" height="36" loading="lazy"><span>Google Карты</span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="mt-channels-result"><p><strong>Хотите, чтобы клиент вернулся?</strong> Разместите QR-код на стойке или визитке. Клиент сможет выбрать дату следующего визита с телефона.</p><a class="mt-btn mt-btn-cta" href="#beta">Попробовать 14 дней бесплатно</a></div>
       </section>
 
       <!-- LIVE SCHEDULE STATUS -->
@@ -680,6 +748,7 @@
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>

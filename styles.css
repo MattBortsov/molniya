@@ -862,6 +862,46 @@ a { color: inherit; }
   .mt-hero--home .mt-hero-intro { margin-top: 24px; }
   .booking-orbit { max-width: 500px; margin-top: 24px; }
 }
+/* Shared first screen on sector, migration and tool pages. */
+.mt-page:has(.sector-lead) { overflow-x: clip; }
+.sector-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 3vw, 52px);
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.sector-lead .booking-orbit { grid-row: 1; }
+.sector-lead .mt-hero-title {
+  font-size: clamp(36px, 3.8vw, 60px);
+  line-height: 1.07;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.sector-lead .mt-hero-sub { margin-top: 24px; max-width: 620px; }
+.sector-lead .sector-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px 22px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.sector-actions .mt-btn { margin: 0; white-space: normal; text-align: center; max-width: 100%; }
+@media (max-width: 980px) {
+  .mt-hero .sector-lead { display: flex; align-items: stretch; gap: 32px; }
+  .sector-lead .booking-orbit { margin: 0; }
+  .sector-lead .mt-hero-title { font-size: clamp(27px, 6.9vw, 54px); }
+}
+@media (max-width: 560px) {
+  .sector-lead .sector-actions { flex-direction: column; }
+  .sector-actions .mt-btn { width: 100%; padding: 16px 12px; font-size: 16px; }
+  .sector-lead .mt-hero-title br { display: none; }
+  .sector-lead .mt-hero-accent { display: block; }
+}
+
 .mt-hero-support {
   max-width: 360px;
   margin: 14px 0 0;

@@ -462,6 +462,20 @@ def render_footer_html(
     )
 
 
+def booking_orbit(service: str) -> str:
+    """Keep the animated example in sync with the homepage."""
+    home = INDEX_HTML.read_text(encoding="utf-8")
+    start = home.index('<figure class="booking-orbit"')
+    figure = home[start:home.index('</figure>', start) + len('</figure>')]
+    return figure.replace('· Стрижка', '· ' + html.escape(service))
+
+
+def booking_sections() -> str:
+    home = INDEX_HTML.read_text(encoding="utf-8")
+    start = home.rindex('      <div class="mt-section--tight-top">', 0, home.index('id="savings"'))
+    return home[start:home.index('      <!-- PRODUCT OVERVIEW -->', start)].rstrip()
+
+
 def build_auto_page() -> str:
     """Builds the complete auto landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="auto", asset_prefix="")
@@ -601,8 +615,9 @@ def build_auto_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -623,37 +638,18 @@ def build_auto_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для детейлинга,<br><span class="mt-hero-accent">автомойки и шиномонтажа</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, шахматка боксов и постов, акты приёмки авто и дисков с фото, учёт хранения шин и расчёт сдельной зарплаты мастеров</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для детейлинга,<br><span class="mt-hero-accent">автомойки и шиномонтажа</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, шахматка боксов и постов, акты приёмки авто и дисков с фото, учёт хранения шин и расчёт сдельной зарплаты мастеров</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для детейлинга, мойки и шиномонтажа">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Боксы и посты</span>
-                <span class="mt-facet-note">полировка, мойка и переобувка без очередей</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Акт осмотра</span>
-                <span class="mt-facet-note">фото сколов ЛКП и дисков со смартфона</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сдельная оплата</span>
-                <span class="mt-facet-note">нормочасы и % за смену в телефоне</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Сезон · скоро</span>
-                <span class="mt-facet-note">прогноз очередей и динамический прайс</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Мойка авто")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -673,8 +669,9 @@ def build_auto_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал записи и загрузка постов детейлинга в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE BAYS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка боксов" data-mt-reveal>
@@ -983,7 +980,8 @@ def build_auto_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -1101,8 +1099,9 @@ def build_detailing_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -1123,37 +1122,18 @@ def build_detailing_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для детейлинга:<br><span class="mt-hero-accent">онлайн-запись и акты осмотра кузова</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, цифровой акт осмотра кузова с замером толщины ЛКП, контроль боксов на 2–4 дня, списание пленок и керамики, сдельная зарплата мастеров</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для детейлинга:<br><span class="mt-hero-accent">онлайн-запись и акты осмотра кузова</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, цифровой акт осмотра кузова с замером толщины ЛКП, контроль боксов на 2–4 дня, списание пленок и керамики, сдельная зарплата мастеров</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для детейлинг-центров">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Боксы и посты</span>
-                <span class="mt-facet-note">заезды на 1–3 дня и точные нормочасы</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Акт осмотра ЛКП</span>
-                <span class="mt-facet-note">фото дефектов и замер толщиномером</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Смета и допы</span>
-                <span class="mt-facet-note">согласование скрытых работ в Telegram</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Склад пленок</span>
-                <span class="mt-facet-note">учет погонных метров и керамики 9H</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Полировка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -1173,8 +1153,9 @@ def build_detailing_page() -> str:
             <p class="mt-hero-media-caption">Журнал постов детейлинга: занятость боксов, этапы полировки и оклейки авто</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE BAYS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка боксов" data-mt-reveal>
@@ -1457,7 +1438,8 @@ def build_detailing_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -1597,8 +1579,9 @@ def build_tire_service_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -1618,43 +1601,19 @@ def build_tire_service_page() -> str:
 {nav_html}
 
       <!-- HERO -->
-      <section class="mt-hero mt-hero--with-art" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <div class="mt-hero-split">
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
             <h1 class="mt-hero-title">
               Программа для шиномонтажа:<br><span class="mt-hero-accent">онлайн-запись, посты и хранение шин</span>
             </h1>
-            <div class="mt-hero-art">
-              <img src="/assets/img/tire-service-crm.webp" alt="Абстрактная 3D-иллюстрация CRM для шиномонтажа: колесо и слоты расписания" width="957" height="640" fetchpriority="high" decoding="async">
-            </div>
-          </div>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 вместо живой очереди, прайс по радиусу колёс R13–R22 и RunFlat, учёт ячеек сезонного хранения шин, фотофиксация дисков и сдельная зарплата мастеров</p>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 вместо живой очереди, прайс по радиусу колёс R13–R22 и RunFlat, учёт ячеек сезонного хранения шин, фотофиксация дисков и сдельная зарплата мастеров</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для шиномонтажей">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Посты и подъёмники</span>
-                <span class="mt-facet-note">точная сетка по 30–45 мин без очередей</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Радиус R13–R22</span>
-                <span class="mt-facet-note">прайс с доплатой за RunFlat и TPMS</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Шинный отель</span>
-                <span class="mt-facet-note">ячейки хранения и напоминание к сезону</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Сдельная оплата</span>
-                <span class="mt-facet-note">процент мастеров и учёт грузиков и вентилей</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Смена шин")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -1674,8 +1633,9 @@ def build_tire_service_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал шиномонтажа: загрузка постов и подъёмников в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE BAYS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка постов шиномонтажа" data-mt-reveal>
@@ -1955,7 +1915,8 @@ def build_tire_service_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -2101,8 +2062,9 @@ def build_beauty_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -2123,37 +2085,18 @@ def build_beauty_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для салона красоты,<br><span class="mt-hero-accent">барбершопа и студии маникюра</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7, расписание мастеров, расчет зарплат и прозрачный учет материалов</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для салона красоты,<br><span class="mt-hero-accent">барбершопа и студии маникюра</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7, расписание мастеров, расчет зарплат и прозрачный учет материалов</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для салона красоты">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Журнал мастеров</span>
-                <span class="mt-facet-note">онлайн-запись 24/7 без накладок</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Зарплата и %</span>
-                <span class="mt-facet-note">автоматический расчёт выработки за смену</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Учёт материалов</span>
-                <span class="mt-facet-note">списание красителей и расходников</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Возвраты · скоро</span>
-                <span class="mt-facet-note">Напоминания в мессенджер и повторные визиты</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Укладка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -2173,8 +2116,9 @@ def build_beauty_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал записи и загрузка мастеров салона в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE WORKPLACES STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка кресел и мастеров" data-mt-reveal>
@@ -2522,7 +2466,8 @@ def build_beauty_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -2663,8 +2608,9 @@ def build_barbershop_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -2685,37 +2631,18 @@ def build_barbershop_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для барбершопа:<br><span class="mt-hero-accent">онлайн-запись и расписание кресел</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, журнал загрузки кресел по грейдам мастеров, напоминания без переплат за SMS, учёт косметики и сдельная зарплата барберов</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для барбершопа:<br><span class="mt-hero-accent">онлайн-запись и расписание кресел</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, журнал загрузки кресел по грейдам мастеров, напоминания без переплат за SMS, учёт косметики и сдельная зарплата барберов</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для барбершопов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сетка кресел</span>
-                <span class="mt-facet-note">интервалы 30, 45 и 60 минут</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Запись 24/7</span>
-                <span class="mt-facet-note">в мессенджерах за 2 клика</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Напоминания 0 ₽</span>
-                <span class="mt-facet-note">Telegram и WhatsApp без SMS</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Склад косметики</span>
-                <span class="mt-facet-note">автосписание глин и помад</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -2735,8 +2662,9 @@ def build_barbershop_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал барбершопа: занятость кресел и график мастеров в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE CHAIRS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Занятость кресел" data-mt-reveal>
@@ -3020,7 +2948,8 @@ def build_barbershop_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -3161,8 +3090,9 @@ def build_nails_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -3183,37 +3113,18 @@ def build_nails_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для студии маникюра:<br><span class="mt-hero-accent">онлайн-запись и расписание столов</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, расписание столов и реклайнеров, комплекс «в 4 руки», напоминания за 0 ₽, учет гель-лаков и зарплата мастеров без рутины</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для студии маникюра:<br><span class="mt-hero-accent">онлайн-запись и расписание столов</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, расписание столов и реклайнеров, комплекс «в 4 руки», напоминания за 0 ₽, учет гель-лаков и зарплата мастеров без рутины</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий маникюра">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Столы и реклайнеры</span>
-                <span class="mt-facet-note">учет снятия, укрепления и дизайна</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Услуга «в 4 руки»</span>
-                <span class="mt-facet-note">синхронизация мастеров и кресел</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Напоминания 0 ₽</span>
-                <span class="mt-facet-note">Telegram и WhatsApp без переплат за SMS</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Склад по СанПиН</span>
-                <span class="mt-facet-note">крафт-пакеты, базы и гель-лаки</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Маникюр")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -3233,8 +3144,9 @@ def build_nails_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал ногтевой студии: занятость столов, реклайнеров и график смен</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE WORKSTATIONS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Занятость рабочих мест" data-mt-reveal>
@@ -3517,7 +3429,8 @@ def build_nails_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -3658,8 +3571,9 @@ def build_massage_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -3680,37 +3594,18 @@ def build_massage_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для массажного салона:<br><span class="mt-hero-accent">онлайн-запись и расписание кабинетов</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, расписание кабинетов со свободными кушетками, учёт абонементов на курсы, автонапоминания за 0 ₽ и реактивация клиентов</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для массажного салона:<br><span class="mt-hero-accent">онлайн-запись и расписание кабинетов</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, расписание кабинетов со свободными кушетками, учёт абонементов на курсы, автонапоминания за 0 ₽ и реактивация клиентов</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для массажных салонов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Кабинеты и кушетки</span>
-                <span class="mt-facet-note">буфер 15–20 мин на душ и смену белья</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Курсы и абонементы</span>
-                <span class="mt-facet-note">автосписание сеансов и контроль сроков</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Напоминания 0 ₽</span>
-                <span class="mt-facet-note">Telegram и WhatsApp без переплат за SMS</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Спа для двоих</span>
-                <span class="mt-facet-note">синхронизация двух мастеров в кабинете</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Массаж")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -3730,8 +3625,9 @@ def build_massage_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание массажного салона: занятость кабинетов, кушеток и курсы процедур</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE ROOMS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Занятость кабинетов" data-mt-reveal>
@@ -4014,7 +3910,8 @@ def build_massage_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -4155,8 +4052,9 @@ def build_brows_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -4177,37 +4075,18 @@ def build_brows_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для студии ресниц и бровей:<br><span class="mt-hero-accent">онлайн-запись и расписание кушеток</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, фиксация схем и изгибов в карточке гостя, напоминания за 0 ₽, памятки по уходу и сдельная зарплата мастеров</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для студии ресниц и бровей:<br><span class="mt-hero-accent">онлайн-запись и расписание кушеток</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, фиксация схем и изгибов в карточке гостя, напоминания за 0 ₽, памятки по уходу и сдельная зарплата мастеров</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий ресниц и бровей">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сетка кушеток</span>
-                <span class="mt-facet-note">тайминг под объемы от 1.5 до 3 часов</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Схемы и изгибы</span>
-                <span class="mt-facet-note">C, D, L, M, длины и эффекты в профиле</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Напоминания 0 ₽</span>
-                <span class="mt-facet-note">Telegram и WhatsApp без срывов записей</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Памятки ухода</span>
-                <span class="mt-facet-note">автоотправка в мессенджер после сеанса</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Брови")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -4227,8 +4106,9 @@ def build_brows_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал студии взгляда: занятость кушеток, броу-баров и схемы наращивания</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE COUCHES STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Занятость кушеток и зон" data-mt-reveal>
@@ -4511,7 +4391,8 @@ def build_brows_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -4652,8 +4533,9 @@ def build_epilation_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -4674,37 +4556,18 @@ def build_epilation_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для студии эпиляции:<br><span class="mt-hero-accent">онлайн-запись и курсы процедур</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, автоворонка курсов из 6–10 сеансов, напоминания и памятки до/после за 0 ₽, учет зон и сдельная зарплата мастеров</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для студии эпиляции:<br><span class="mt-hero-accent">онлайн-запись и курсы процедур</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, автоворонка курсов из 6–10 сеансов, напоминания и памятки до/после за 0 ₽, учет зон и сдельная зарплата мастеров</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий эпиляции">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сетка аппаратов</span>
-                <span class="mt-facet-note">суммирование зон и точный тайминг</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Курсы 6–10 сеансов</span>
-                <span class="mt-facet-note">автоворонка по фазам роста волос</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Напоминания 0 ₽</span>
-                <span class="mt-facet-note">Telegram и WhatsApp без переплат за SMS</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Памятки до/после</span>
-                <span class="mt-facet-note">правила подготовки и ухода за кожей</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Эпиляция")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -4724,8 +4587,9 @@ def build_epilation_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание студии эпиляции: занятость аппаратов, кабинетов и курсы сеансов</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE APPARATUS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Занятость аппаратов" data-mt-reveal>
@@ -5008,7 +4872,8 @@ def build_epilation_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -5126,8 +4991,9 @@ def build_tattoo_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -5148,37 +5014,18 @@ def build_tattoo_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для тату-студии:<br><span class="mt-hero-accent">онлайн-запись и бронь сеансов</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 с прикреплением эскизов, бронирование дневных сеансов с предоплатой через СБП, памятки по заживлению за 0 ₽, учет пигментов и картриджей, сдельная зарплата тату-мастеров</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для тату-студии:<br><span class="mt-hero-accent">онлайн-запись и бронь сеансов</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 с прикреплением эскизов, бронирование дневных сеансов с предоплатой через СБП, памятки по заживлению за 0 ₽, учет пигментов и картриджей, сдельная зарплата тату-мастеров</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для тату-студий">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Дневные сеансы</span>
-                <span class="mt-facet-note">блокировка кушетки под крупные проекты</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Предоплата СБП</span>
-                <span class="mt-facet-note">защита от срывов и отмен в день сеанса</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Памятка заживления</span>
-                <span class="mt-facet-note">инструкция по уходу за 0 ₽ в Telegram</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Склад игл и пигментов</span>
-                <span class="mt-facet-note">учет картриджей Kwadron и стерилизации</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Сеанс тату")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -5198,8 +5045,9 @@ def build_tattoo_page() -> str:
             <p class="mt-hero-media-caption">Расписание тату-студии: занятость кушеток, дневные проекты и учет предоплат</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE BAYS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Занятость мест" data-mt-reveal>
@@ -5482,7 +5330,8 @@ def build_tattoo_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -5594,8 +5443,9 @@ def build_health_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -5616,37 +5466,18 @@ def build_health_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для клиники,<br><span class="mt-hero-accent">студии массажа и частной практики</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7, расписание кабинетов, электронная карта пациента и сдельный расчет зарплат</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для клиники,<br><span class="mt-hero-accent">студии массажа и частной практики</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7, расписание кабинетов, электронная карта пациента и сдельный расчет зарплат</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для медицины и оздоровления">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Врачи и кабинеты</span>
-                <span class="mt-facet-note">онлайн-запись и учет длительности приемов</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Карта пациента</span>
-                <span class="mt-facet-note">протоколы осмотров, история и анализы</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Зарплата и %</span>
-                <span class="mt-facet-note">сдельная оплата за прием и процедуры</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Профилактика · скоро</span>
-                <span class="mt-facet-note">Напоминания в мессенджер и повторные визиты</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Массаж")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -5666,8 +5497,9 @@ def build_health_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал записи и загрузка кабинетов клиники в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE CABINETS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка кабинетов и врачей" data-mt-reveal>
@@ -6028,7 +5860,8 @@ def build_health_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -6168,8 +6001,9 @@ def build_spaces_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -6190,37 +6024,18 @@ def build_spaces_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для аренды пространств,<br><span class="mt-hero-accent">коворкингов, площадок и залов</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет предоплат и защита от двойных броней</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для аренды пространств,<br><span class="mt-hero-accent">коворкингов, площадок и залов</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет предоплат и защита от двойных броней</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для аренды пространств">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Залы и зоны</span>
-                <span class="mt-facet-note">почасовое онлайн-бронирование 24/7</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Без овербукинга</span>
-                <span class="mt-facet-note">единый календарь и защита от накладок</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Депозиты и чеки</span>
-                <span class="mt-facet-note">учет предоплат, залогов и оборудования</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Комьюнити · скоро</span>
-                <span class="mt-facet-note">Напоминания в мессенджер и повторные брони</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Аренда зала")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -6240,8 +6055,9 @@ def build_spaces_page() -> str:
             <p class="mt-hero-media-caption">Интерактивная шахматка броней и загрузка площадок в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SPACES STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка залов и площадок" data-mt-reveal>
@@ -6623,7 +6439,8 @@ def build_spaces_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -6763,8 +6580,9 @@ def build_photostudios_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -6785,37 +6603,18 @@ def build_photostudios_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для фотостудий,<br><span class="mt-hero-accent">видеопавильонов и аренды залов</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет света и техники, напоминания арендаторам и защита от накладок</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для фотостудий,<br><span class="mt-hero-accent">видеопавильонов и аренды залов</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет света и техники, напоминания арендаторам и защита от накладок</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для фотостудий">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Залы и циклорамы</span>
-                <span class="mt-facet-note">почасовое онлайн-бронирование 24/7</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Без овербукинга</span>
-                <span class="mt-facet-note">шахматка в реальном времени и защита от накладок</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Свет и гримерки</span>
-                <span class="mt-facet-note">учет приборов, насадок, фонов и гримёрных мест</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Напоминания · скоро</span>
-                <span class="mt-facet-note">автосообщения в мессенджер с кодом двери и правилами</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Съёмка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -6835,8 +6634,9 @@ def build_photostudios_page() -> str:
             <p class="mt-hero-media-caption">Интерактивная шахматка броней студии и загрузка залов в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE STUDIOS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка залов студии" data-mt-reveal>
@@ -7137,7 +6937,8 @@ def build_photostudios_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -7277,8 +7078,9 @@ def build_cleaning_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -7299,37 +7101,18 @@ def build_cleaning_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для клининга,<br><span class="mt-hero-accent">выездных бригад и химчистки</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, интерактивное расписание выездов, калькулятор уборки по метражу, сдельный расчет зарплат клинеров и контроль заказов</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для клининга,<br><span class="mt-hero-accent">выездных бригад и химчистки</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, интерактивное расписание выездов, калькулятор уборки по метражу, сдельный расчет зарплат клинеров и контроль заказов</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для клининга">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Выездные бригады</span>
-                <span class="mt-facet-note">расписание смен и распределение по районам</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Калькулятор уборки</span>
-                <span class="mt-facet-note">авторасчет стоимости от комнат, площади и опций</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сдельная зарплата</span>
-                <span class="mt-facet-note">прозрачный процент клинерам за каждый заказ</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Напоминания · скоро</span>
-                <span class="mt-facet-note">автосообщения клиентам о выезде бригады и оценка</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Уборка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -7349,8 +7132,9 @@ def build_cleaning_page() -> str:
             <p class="mt-hero-media-caption">Интерактивное расписание выездных бригад и контроль заказов в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE TEAMS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка клининговых бригад" data-mt-reveal>
@@ -7683,7 +7467,8 @@ def build_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -7824,8 +7609,9 @@ def build_psychologist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -7846,37 +7632,18 @@ def build_psychologist_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Онлайн-запись и CRM<br><span class="mt-hero-accent">для частной практики психолога</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Персональная страница записи 24/7, свободные слоты по 50 минут с буфером на отдых, формы приёма и профиль клиента с личными заметками</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Онлайн-запись и CRM<br><span class="mt-hero-accent">для частной практики психолога</span>
+            </h1>
+            <p class="mt-hero-sub">Персональная страница записи 24/7, свободные слоты по 50 минут с буфером на отдых, формы приёма и профиль клиента с личными заметками</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для психологов и терапевтов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Слоты 50 + 10 мин</span>
-                <span class="mt-facet-note">автоматический буфер между сессиями</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Доступно 24/7</span>
-                <span class="mt-facet-note">персональная страница без приложений</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Формы приёма</span>
-                <span class="mt-facet-note">вопросы под услугу и история обращений</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Напоминания</span>
-                <span class="mt-facet-note">E-mail, мессенджер или SMS на выбор</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Консультация")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -7896,8 +7663,9 @@ def build_psychologist_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание консультаций и свободные слоты специалиста в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SESSIONS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание сессий" data-mt-reveal>
@@ -8198,7 +7966,8 @@ def build_psychologist_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -8339,8 +8108,9 @@ def build_psychotherapist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -8361,37 +8131,18 @@ def build_psychotherapist_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Онлайн-запись и CRM<br><span class="mt-hero-accent">для частной практики психотерапевта</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Персональная страница записи 24/7, жесткий сеттинг 50+10 минут с буфером на заметки и отдых, курсовое ведение клиентов и автоматические напоминания без ручной переписки в мессенджерах</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Онлайн-запись и CRM<br><span class="mt-hero-accent">для частной практики психотерапевта</span>
+            </h1>
+            <p class="mt-hero-sub">Персональная страница записи 24/7, жесткий сеттинг 50+10 минут с буфером на заметки и отдых, курсовое ведение клиентов и автоматические напоминания без ручной переписки в мессенджерах</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для врачей-психотерапевтов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сеттинг 50 + 10 мин</span>
-                <span class="mt-facet-note">автоматический буфер на заметки и отдых</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Курсовая терапия</span>
-                <span class="mt-facet-note">фиксация постоянного слота за клиентом</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Анкета и контракт</span>
-                <span class="mt-facet-note">сбор первичного анамнеза до первой встречи</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Онлайн и кабинет</span>
-                <span class="mt-facet-note">очный приём и ссылки на видеосвязь</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Консультация")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -8411,8 +8162,9 @@ def build_psychotherapist_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал терапевтических сессий, курсовая динамика и расписание приёма</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание сессий" data-mt-reveal>
@@ -8705,7 +8457,8 @@ def build_psychotherapist_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -8846,8 +8599,9 @@ def build_stretching_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -8868,37 +8622,18 @@ def build_stretching_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Онлайн-запись и расписание<br><span class="mt-hero-accent">для студий растяжки и стретчинга</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Персональная страница записи 24/7, наглядное расписание залов и тренеров, учёт абонементов и напоминания ученикам без рутины в чатах</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Онлайн-запись и расписание<br><span class="mt-hero-accent">для студий растяжки и стретчинга</span>
+            </h1>
+            <p class="mt-hero-sub">Персональная страница записи 24/7, наглядное расписание залов и тренеров, учёт абонементов и напоминания ученикам без рутины в чатах</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий растяжки и стретчинга">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Лимиты залов</span>
-                <span class="mt-facet-note">контроль мест по коврикам и гамакам</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Доступно 24/7</span>
-                <span class="mt-facet-note">страница записи без приложений</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Абонементы</span>
-                <span class="mt-facet-note">разовые уроки, пакеты и сгорающие визиты</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Напоминания</span>
-                <span class="mt-facet-note">E-mail, мессенджер или SMS на выбор</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Растяжка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -8918,8 +8653,9 @@ def build_stretching_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание тренировок и загрузка залов студии в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание тренировок" data-mt-reveal>
@@ -9220,7 +8956,8 @@ def build_stretching_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -9363,8 +9100,9 @@ def build_yoga_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -9385,37 +9123,18 @@ def build_yoga_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Онлайн-запись и расписание<br><span class="mt-hero-accent">для студий йоги и пилатеса</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Персональная страница записи 24/7, наглядное расписание залов и реформеров, учёт абонементов и напоминания ученикам без рутины в чатах</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Онлайн-запись и расписание<br><span class="mt-hero-accent">для студий йоги и пилатеса</span>
+            </h1>
+            <p class="mt-hero-sub">Персональная страница записи 24/7, наглядное расписание залов и реформеров, учёт абонементов и напоминания ученикам без рутины в чатах</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий йоги и пилатеса">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Лимиты залов</span>
-                <span class="mt-facet-note">контроль мест по коврикам и реформерам</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Доступно 24/7</span>
-                <span class="mt-facet-note">страница записи без приложений</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Абонементы</span>
-                <span class="mt-facet-note">разовые практики, пакеты и безлимиты</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Напоминания</span>
-                <span class="mt-facet-note">E-mail, мессенджер или SMS на выбор</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Йога")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -9435,8 +9154,9 @@ def build_yoga_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание практик и загрузка залов студии в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание практик" data-mt-reveal>
@@ -9737,7 +9457,8 @@ def build_yoga_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -10144,7 +9865,7 @@ def build_calendar_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -10166,62 +9887,40 @@ def build_calendar_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero mt-hero--tool" data-screen-label="Календарь и нормы">
-
-        <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Производственный календарь</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-          <div class="mt-hero-rating-badge" aria-label="Рейтинг 5 из 5 на основе 1 902 оценок">
-            <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-            <span><strong>5.0</strong> (1 902 оценки предпринимателей и бухгалтеров)</span>
-          </div>
-
-          <h1 class="mt-hero-title">
-            Производственный календарь<br><span class="mt-hero-accent">и калькулятор рабочих дней 2026–2027</span>
-          </h1>
-
-          <div class="mt-hero-bottom mt-hero-bottom--tool">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Официальные нормы рабочего времени по ТК РФ, государственные праздники, перенос нерабочих дней и моментальный расчет рабочих дней, смен и зарплаты для любого графика.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+              <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                  <meta itemprop="position" content="1">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                  <meta itemprop="position" content="2">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <span class="mt-breadcrumbs-current" itemprop="name">Производственный календарь</span>
+                  <meta itemprop="position" content="3">
+                </li>
+              </ol>
+            </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 5 из 5 на основе 1 902 оценок">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>5.0</strong> (1 902 оценки предпринимателей и бухгалтеров)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Производственный календарь<br><span class="mt-hero-accent">и калькулятор рабочих дней 2026–2027</span>
+            </h1>
+            <p class="mt-hero-sub">Официальные нормы рабочего времени по ТК РФ, государственные праздники, перенос нерабочих дней и моментальный расчет рабочих дней, смен и зарплаты для любого графика.</p>
+            <div class="sector-actions">
               <a class="mt-btn mt-btn-hero" href="#calculator">Перейти к калькулятору ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Параметры производственного календаря РФ">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Нормы ТК РФ</span>
-                <span class="mt-facet-note">40, 36 и 24 часа в неделю</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Праздники</span>
-                <span class="mt-facet-note">с учётом постановлений Правительства</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Калькулятор смен</span>
-                <span class="mt-facet-note">графики 5/2, 2/2, 3/3, 1/3</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Расчет в CRM</span>
-                <span class="mt-facet-note">автоматический табель и ФОТ в Молнии</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
-
       </section>
 
       <!-- CALENDAR & CALCULATOR APP -->
@@ -10590,7 +10289,7 @@ def build_calendar_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
 </body>
 </html>
 '''
@@ -10738,7 +10437,7 @@ def build_inn_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -10760,62 +10459,40 @@ def build_inn_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero mt-hero--tool" data-screen-label="Проверка по ИНН">
-
-        <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Проверка по ИНН</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-          <div class="mt-hero-rating-badge" aria-label="Рейтинг 5 из 5 на основе 1 847 оценок">
-            <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-            <span><strong>5.0</strong> (1 847 оценок предпринимателей и бухгалтеров)</span>
-          </div>
-
-          <h1 class="mt-hero-title">
-            Бесплатная проверка контрагента<br><span class="mt-hero-accent">по ИНН и ОГРН для сферы услуг</span>
-          </h1>
-
-          <div class="mt-hero-bottom mt-hero-bottom--tool">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Проверяйте поставщиков расходных материалов, арендодателей и подрядчиков по официальным реестрам ФНС России, ЕГРЮЛ/ЕГРИП и ЕФРСБ. Статус компании, риски банкротства, директор и реквизиты для договора без регистрации.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+              <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                  <meta itemprop="position" content="1">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                  <meta itemprop="position" content="2">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <span class="mt-breadcrumbs-current" itemprop="name">Проверка по ИНН</span>
+                  <meta itemprop="position" content="3">
+                </li>
+              </ol>
+            </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 5 из 5 на основе 1 847 оценок">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>5.0</strong> (1 847 оценок предпринимателей и бухгалтеров)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Бесплатная проверка контрагента<br><span class="mt-hero-accent">по ИНН и ОГРН для сферы услуг</span>
+            </h1>
+            <p class="mt-hero-sub">Проверяйте поставщиков расходных материалов, арендодателей и подрядчиков по официальным реестрам ФНС России, ЕГРЮЛ/ЕГРИП и ЕФРСБ. Статус компании, риски банкротства, директор и реквизиты для договора без регистрации.</p>
+            <div class="sector-actions">
               <a class="mt-btn mt-btn-hero" href="#tool">Перейти к проверке ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Возможности сервиса проверки по ИНН">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Базы ФНС РФ</span>
-                <span class="mt-facet-note">ЕГРЮЛ, ЕГРИП и ЕРКНМ</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Факторы риска</span>
-                <span class="mt-facet-note">банкротство, санкции, иноагенты</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Готовые реквизиты</span>
-                <span class="mt-facet-note">копирование для договора в 1 клик</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Выписка с ЭЦП</span>
-                <span class="mt-facet-note">официальный PDF из налоговой</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
-
       </section>
 
       <!-- INN CHECKER TOOL APP -->
@@ -11179,7 +10856,7 @@ def build_inn_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
 </body>
 </html>
 '''
@@ -11327,7 +11004,7 @@ def build_margin_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -11349,62 +11026,40 @@ def build_margin_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero mt-hero--tool" data-screen-label="Калькулятор доходности">
-
-        <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Калькулятор маржинальности</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-          <div class="mt-hero-rating-badge" aria-label="Рейтинг 5 из 5 на основе 1 794 оценок">
-            <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-            <span><strong>5.0</strong> (1 794 оценки владельцев сервисного бизнеса)</span>
-          </div>
-
-          <h1 class="mt-hero-title">
-            Калькулятор доходности и маржинальности<br><span class="mt-hero-accent">для бизнеса в сфере услуг</span>
-          </h1>
-
-          <div class="mt-hero-bottom mt-hero-bottom--tool">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Рассчитайте реальную юнит-экономику салона красоты, автосервиса, студии или клиники: выручку, чистую прибыль, точку безубыточности и скрытые потери от пустых окон в расписании.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+              <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                  <meta itemprop="position" content="1">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                  <meta itemprop="position" content="2">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <span class="mt-breadcrumbs-current" itemprop="name">Калькулятор маржинальности</span>
+                  <meta itemprop="position" content="3">
+                </li>
+              </ol>
+            </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 5 из 5 на основе 1 794 оценок">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>5.0</strong> (1 794 оценки владельцев сервисного бизнеса)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Калькулятор доходности и маржинальности<br><span class="mt-hero-accent">для бизнеса в сфере услуг</span>
+            </h1>
+            <p class="mt-hero-sub">Рассчитайте реальную юнит-экономику салона красоты, автосервиса, студии или клиники: выручку, чистую прибыль, точку безубыточности и скрытые потери от пустых окон в расписании.</p>
+            <div class="sector-actions">
               <a class="mt-btn mt-btn-hero" href="#calculator">Перейти к калькулятору ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Возможности калькулятора юнит-экономики">
-              <li class="mt-facet">
-                <span class="mt-facet-name">5 шаблонов</span>
-                <span class="mt-facet-note">салон, автосервис, студия, массаж, мойка</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Точка окупаемости</span>
-                <span class="mt-facet-note">минимальный объем для покрытия аренды</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Упущенная выгода</span>
-                <span class="mt-facet-note">стоимость простоев и свободных окон</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Эффект Молнии</span>
-                <span class="mt-facet-note">рост чистой прибыли при +20% загрузки</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
-
       </section>
 
       <!-- CALCULATOR APP -->
@@ -11857,7 +11512,7 @@ def build_margin_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
 </body>
 </html>
 '''
@@ -12004,7 +11659,7 @@ def build_carwash_weather_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -12026,62 +11681,40 @@ def build_carwash_weather_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero mt-hero--tool" data-screen-label="Индекс мойки авто">
-
-        <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Индекс мойки авто</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-          <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.95 из 5 на основе 2 140 отзывов водителей">
-            <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-            <span><strong>4.95</strong> (2 140 проверок чистоты и отзывов автовладельцев)</span>
-          </div>
-
-          <h1 class="mt-hero-title">
-            Индекс мойки авто:<br><span class="mt-hero-accent">мыть ли машину сегодня?</span>
-          </h1>
-
-          <div class="mt-hero-bottom mt-hero-bottom--tool">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Точный расчет дорожной грязи, осадков и слякоти на 5 дней по данным метеорологических радаров. Узнайте, сколько продержится кузов чистым и не потратите ли вы деньги впустую.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+              <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                  <meta itemprop="position" content="1">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                  <meta itemprop="position" content="2">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <span class="mt-breadcrumbs-current" itemprop="name">Индекс мойки авто</span>
+                  <meta itemprop="position" content="3">
+                </li>
+              </ol>
+            </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.95 из 5 на основе 2 140 отзывов водителей">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>4.95</strong> (2 140 проверок чистоты и отзывов автовладельцев)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Индекс мойки авто:<br><span class="mt-hero-accent">мыть ли машину сегодня?</span>
+            </h1>
+            <p class="mt-hero-sub">Точный расчет дорожной грязи, осадков и слякоти на 5 дней по данным метеорологических радаров. Узнайте, сколько продержится кузов чистым и не потратите ли вы деньги впустую.</p>
+            <div class="sector-actions">
               <a class="mt-btn mt-btn-hero" href="#weather-app">Проверить свой город ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Возможности инструмента Индекс мойки авто">
-              <li class="mt-facet">
-                <span class="mt-facet-name">20 городов РФ</span>
-                <span class="mt-facet-note">погодные радары и геопозиция</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Дорожные реагенты</span>
-                <span class="mt-facet-note">учет перехода через 0°C и слякоти</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">5 дней чистоты</span>
-                <span class="mt-facet-note">посуточный расчет индекса и погоды</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Шеринг прогноза</span>
-                <span class="mt-facet-note">карточка в Telegram, VK и WhatsApp</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
-
       </section>
 
       <!-- WEATHER APP -->
@@ -12420,7 +12053,7 @@ def build_carwash_weather_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
 </body>
 </html>
 '''
@@ -12565,7 +12198,7 @@ def build_qr_page() -> str:
   <meta name="twitter:description" content="{html.escape(description)}">
   <meta name="twitter:image" content="https://molniya-tech.ru/assets/img/logo/molniya-logo-horizontal.svg">
 
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
   {json_ld_str}
   </script>
@@ -12583,63 +12216,41 @@ def build_qr_page() -> str:
   <main>
     <!-- HERO -->
     <section class="mt-hero mt-hero--tool" data-screen-label="Генератор QR-кодов">
-
-      <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Генератор QR-кодов</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-        <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.96 из 5 на основе 1 840 отзывов">
-          <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-          <span><strong>4.96</strong> (1 840 отзывов и созданных QR-кодов для бизнеса)</span>
-        </div>
-
-        <h1 class="mt-hero-title">
-          Генератор брендовых QR-кодов<br><span class="mt-hero-accent">для вашего бизнеса</span>
-        </h1>
-
-        <div class="mt-hero-bottom mt-hero-bottom--tool">
-          <div class="mt-hero-intro">
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+                <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                  <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                    <meta itemprop="position" content="1">
+                  </li>
+                  <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                  <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                    <meta itemprop="position" content="2">
+                  </li>
+                  <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                  <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                    <span class="mt-breadcrumbs-current" itemprop="name">Генератор QR-кодов</span>
+                    <meta itemprop="position" content="3">
+                  </li>
+                </ol>
+              </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.96 из 5 на основе 1 840 отзывов">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>4.96</strong> (1 840 отзывов и созданных QR-кодов для бизнеса)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Генератор брендовых QR-кодов<br><span class="mt-hero-accent">для вашего бизнеса</span>
+            </h1>
             <p class="mt-hero-sub">Создавайте стильные QR-коды с вашим логотипом, фирменными цветами и понятным призывом к действию. Для онлайн-записи клиентов, безналичной оплаты по СБП, гостевого Wi-Fi и визиток. Скачивайте в сверхвысоком разрешении PNG или векторном SVG для типографий и наружной рекламы.</p>
-            <a class="mt-btn mt-btn-hero" href="#qr-generator">Создать QR-код ↓</a>
+            <div class="sector-actions">
+              <a class="mt-btn mt-btn-hero" href="#qr-generator">Создать QR-код ↓</a>
+            </div>
           </div>
-
-          <ul class="mt-facets mt-facets--full" aria-label="Возможности инструмента Генератор QR-кодов">
-            <li class="mt-facet">
-              <span class="mt-facet-name">6 форматов</span>
-              <span class="mt-facet-note">запись, СБП, Wi-Fi, Telegram, визитки</span>
-            </li>
-            <li class="mt-facet">
-              <span class="mt-facet-name">Любые логотипы</span>
-              <span class="mt-facet-note">Молния, СБП, Telegram или свой файл</span>
-            </li>
-            <li class="mt-facet">
-              <span class="mt-facet-name">Векторный SVG</span>
-              <span class="mt-facet-note">для типографий и наружки без пикселей</span>
-            </li>
-            <li class="mt-facet">
-              <span class="mt-facet-name">Печать тейбл-тентов</span>
-              <span class="mt-facet-note">настольный макет на ресепшн за 1 клик</span>
-            </li>
-          </ul>
+          {booking_orbit("Стрижка")}
         </div>
-      </div>
-
-    </section>
+      </section>
 
     <!-- QR GENERATOR APP -->
     <section class="mt-section mt-reveal" id="qr-generator" data-screen-label="Генератор QR-кодов" data-mt-reveal>
@@ -13024,7 +12635,7 @@ def build_qr_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
 </body>
 </html>
 '''
@@ -13170,7 +12781,7 @@ def build_salary_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -13192,62 +12803,40 @@ def build_salary_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero mt-hero--tool" data-screen-label="Калькулятор зарплаты мастеров">
-
-        <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Калькулятор зарплаты</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-          <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.97 из 5 на основе 1 420 оценок">
-            <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-            <span><strong>4.97</strong> (1 420 оценок владельцев сервисного бизнеса)</span>
-          </div>
-
-          <h1 class="mt-hero-title">
-            Калькулятор зарплаты мастеров и сдельного процента<br><span class="mt-hero-accent">для бизнеса в сфере услуг</span>
-          </h1>
-
-          <div class="mt-hero-bottom mt-hero-bottom--tool">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Рассчитайте справедливую оплату труда специалистов: оклад за выход, процент от услуг, бонус с витрины, вычет расходников по техкартам и безопасную долю ФОТ для стабильной прибыли компании.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+              <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                  <meta itemprop="position" content="1">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                  <meta itemprop="position" content="2">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <span class="mt-breadcrumbs-current" itemprop="name">Калькулятор зарплаты</span>
+                  <meta itemprop="position" content="3">
+                </li>
+              </ol>
+            </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.97 из 5 на основе 1 420 оценок">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>4.97</strong> (1 420 оценок владельцев сервисного бизнеса)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Калькулятор зарплаты мастеров и сдельного процента<br><span class="mt-hero-accent">для бизнеса в сфере услуг</span>
+            </h1>
+            <p class="mt-hero-sub">Рассчитайте справедливую оплату труда специалистов: оклад за выход, процент от услуг, бонус с витрины, вычет расходников по техкартам и безопасную долю ФОТ для стабильной прибыли компании.</p>
+            <div class="sector-actions">
               <a class="mt-btn mt-btn-hero" href="#calculator">Перейти к калькулятору ↓</a>
             </div>
-
-            <ul class="mt-facets" aria-label="Возможности калькулятора зарплаты мастеров">
-              <li class="mt-facet">
-                <span class="mt-facet-name">5 отраслевых схем</span>
-                <span class="mt-facet-note">бьюти, СТО, детейлинг, клининг, фитнес</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">2 модели мотивации</span>
-                <span class="mt-facet-note">гарант или %, оклад + сдельщина</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Контроль доли ФОТ</span>
-                <span class="mt-facet-note">индикатор нормы (до 42% от выручки)</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Расчетный листок</span>
-                <span class="mt-facet-note">готовый отчет в WhatsApp или Telegram</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
-
       </section>
 
       <!-- CALCULATOR APP -->
@@ -13721,7 +13310,7 @@ def build_salary_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
 </body>
 </html>
 '''
@@ -13862,8 +13451,9 @@ def build_education_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -13884,37 +13474,18 @@ def build_education_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для учебных центров,<br><span class="mt-hero-accent">школ танцев и курсов</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Учет абонементов и посещаемости, онлайн-запись на пробные уроки, расписание преподавателей и залов</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для учебных центров,<br><span class="mt-hero-accent">школ танцев и курсов</span>
+            </h1>
+            <p class="mt-hero-sub">Учет абонементов и посещаемости, онлайн-запись на пробные уроки, расписание преподавателей и залов</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для образовательных центров">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Группы и индивидуально</span>
-                <span class="mt-facet-note">расписание преподавателей и аудиторий</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Умные абонементы</span>
-                <span class="mt-facet-note">автосписание занятий, заморозки и остатки</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Зарплата педагогов</span>
-                <span class="mt-facet-note">сдельная ставка за ученика или группу</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Забота · скоро</span>
-                <span class="mt-facet-note">Напоминания в мессенджер об уроках и продлениях</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Урок")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -13934,8 +13505,9 @@ def build_education_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание занятий и загрузка аудиторий в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE CLASSROOMS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка аудиторий и групп" data-mt-reveal>
@@ -14261,7 +13833,8 @@ def build_education_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -14379,8 +13952,9 @@ def build_dance_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -14401,37 +13975,18 @@ def build_dance_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для студии танцев:<br><span class="mt-hero-accent">онлайн-запись и абонементы</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 на пробные уроки в Telegram и WhatsApp, расписание залов с лимитом учеников, учет абонементов на 8–12 занятий, заморозка по болезни, сдельная зарплата хореографов</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для студии танцев:<br><span class="mt-hero-accent">онлайн-запись и абонементы</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 на пробные уроки в Telegram и WhatsApp, расписание залов с лимитом учеников, учет абонементов на 8–12 занятий, заморозка по болезни, сдельная зарплата хореографов</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий танцев">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сетка залов</span>
-                <span class="mt-facet-note">лимит мест у станков и зеркал</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Абонементы 8–12</span>
-                <span class="mt-facet-note">автосписание и заморозка по справкам</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Пробные уроки</span>
-                <span class="mt-facet-note">онлайн-запись и доходимость 82%</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Зарплата тренеров</span>
-                <span class="mt-facet-note">ставка за урок и % с учеников группы</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Танцы")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -14451,8 +14006,9 @@ def build_dance_page() -> str:
             <p class="mt-hero-media-caption">Расписание танцевальных залов: загрузка площадок, группы и учет абонементов</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE HALLS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Занятость залов" data-mt-reveal>
@@ -14735,7 +14291,8 @@ def build_dance_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -14853,8 +14410,9 @@ def build_kids_center_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -14875,37 +14433,18 @@ def build_kids_center_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для детского центра:<br><span class="mt-hero-accent">онлайн-запись и учет абонементов</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-запись 24/7 по возрастным группам в Telegram и WhatsApp, учет справок о болезни и перерасчет абонементов, расписание кабинетов, автоуведомления родителям за 0 ₽, сдельная зарплата педагогов</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для детского центра:<br><span class="mt-hero-accent">онлайн-запись и учет абонементов</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-запись 24/7 по возрастным группам в Telegram и WhatsApp, учет справок о болезни и перерасчет абонементов, расписание кабинетов, автоуведомления родителям за 0 ₽, сдельная зарплата педагогов</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для детских центров">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Группы по возрасту</span>
-                <span class="mt-facet-note">лимит 6–8 детей и точный подбор кружка</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Справки и заморозка</span>
-                <span class="mt-facet-note">перенос уроков по болезни в 1 клик</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Напоминания 0 ₽</span>
-                <span class="mt-facet-note">Telegram и WhatsApp родителям о сменке</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Зарплата педагогов</span>
-                <span class="mt-facet-note">ставка за урок и учет присутствующих</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Занятие")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -14925,8 +14464,9 @@ def build_kids_center_page() -> str:
             <p class="mt-hero-media-caption">Расписание детского центра: занятость кабинетов, группы по возрасту и учет посещений</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE CLASSROOMS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Занятость кабинетов" data-mt-reveal>
@@ -15209,7 +14749,8 @@ def build_kids_center_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -15349,8 +14890,9 @@ def build_pets_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -15371,37 +14913,18 @@ def build_pets_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для груминг-салонов:<br><span class="mt-hero-accent">запись и расписание</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Учет питомцев по породам и весу, онлайн-запись 24/7, расписание столов и мастеров, расчет зарплат и напоминания о регулярном груминге</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для груминг-салонов:<br><span class="mt-hero-accent">запись и расписание</span>
+            </h1>
+            <p class="mt-hero-sub">Учет питомцев по породам и весу, онлайн-запись 24/7, расписание столов и мастеров, расчет зарплат и напоминания о регулярном груминге</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для зообизнеса">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Породы и вес</span>
-                <span class="mt-facet-note">авторасчет времени процедуры под породу</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Карточка питомца</span>
-                <span class="mt-facet-note">повадки, аллергии, ветпаспорт и история визитов</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Зарплата мастеров</span>
-                <span class="mt-facet-note">сдельный расчет % от услуг с вычетом косметики</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">AI & Забота · скоро</span>
-                <span class="mt-facet-note">Напоминания в мессенджер о повторной стрижке через 4 недели</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Груминг")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -15421,8 +14944,9 @@ def build_pets_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание столов и мастеров груминга в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE STATIONS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка столов и мастеров" data-mt-reveal>
@@ -15725,7 +15249,8 @@ def build_pets_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -15865,8 +15390,9 @@ def build_repair_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -15887,37 +15413,18 @@ def build_repair_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для сервисного центра:<br><span class="mt-hero-accent">учет ремонтов и склад</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Учет заказ-нарядов от приемки до выдачи, склад запчастей, рабочие места инженеров, уведомления клиентов в мессенджер и прозрачный расчет сдельной зарплаты мастеров.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для сервисного центра:<br><span class="mt-hero-accent">учет ремонтов и склад</span>
+            </h1>
+            <p class="mt-hero-sub">Учет заказ-нарядов от приемки до выдачи, склад запчастей, рабочие места инженеров, уведомления клиентов в мессенджер и прозрачный расчет сдельной зарплаты мастеров.</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для сервисного центра">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Заказ-наряды</span>
-                <span class="mt-facet-note">приемка за 1 мин с печатью квитанции и QR-кодом</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Склад запчастей</span>
-                <span class="mt-facet-note">автосписание деталей и контроль себестоимости</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Зарплата инженеров</span>
-                <span class="mt-facet-note">сдельный расчет % от работ без рутины в Excel</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Мессенджеры & Статусы</span>
-                <span class="mt-facet-note">автосообщения клиенту «Устройство готово!»</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Ремонт")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -15937,8 +15444,9 @@ def build_repair_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал заказов и статус рабочих мест инженеров в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE STATIONS STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка столов и инженеров" data-mt-reveal>
@@ -16241,7 +15749,8 @@ def build_repair_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -16391,8 +15900,9 @@ def build_dikidi_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -16413,42 +15923,22 @@ def build_dikidi_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <div class="mt-sector-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Специальное предложение · Миграция с DIKIDI
-          </div>
-
-          <h1 class="mt-hero-title">
-            Переходите с DIKIDI на Молнию:<br><span class="mt-hero-accent">3 месяца работы в подарок</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Все привычные возможности DIKIDI Business — онлайн-запись, журнал, расчет зарплат и склад — в сверхбыстрой CRM. Бесплатный перенос базы за 15 минут, уведомления в мессенджер за 0 ₽ и надёжная защита от ухода клиентов к конкурентам.</p>
-              <a class="mt-btn mt-btn-hero" href="#beta">Получить 3 месяца бесплатно</a>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <div class="mt-sector-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Специальное предложение · Миграция с DIKIDI
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества перехода с DIKIDI">
-              <li class="mt-facet">
-                <span class="mt-facet-name">3 месяца в подарок</span>
-                <span class="mt-facet-note">максимальный тариф при переходе</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Перенос за 15 минут</span>
-                <span class="mt-facet-note">клиенты, история визитов и прайс</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">0 ₽ за уведомления</span>
-                <span class="mt-facet-note">сервисный мессенджер вместо платных SMS</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">База только ваша</span>
-                <span class="mt-facet-note">прямая запись без каталогов с конкурентами</span>
-              </li>
-            </ul>
+            <h1 class="mt-hero-title">
+              Переходите с DIKIDI на Молнию:<br><span class="mt-hero-accent">3 месяца работы в подарок</span>
+            </h1>
+            <p class="mt-hero-sub">Все привычные возможности DIKIDI Business — онлайн-запись, журнал, расчет зарплат и склад — в сверхбыстрой CRM. Бесплатный перенос базы за 15 минут, уведомления в мессенджер за 0 ₽ и надёжная защита от ухода клиентов к конкурентам.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить 3 месяца бесплатно</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
+          {booking_orbit("Маникюр")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -16468,8 +15958,9 @@ def build_dikidi_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал записи и загрузка мастеров в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE WORKPLACES STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка мастеров и рабочих мест" data-mt-reveal>
@@ -16831,7 +16322,8 @@ def build_dikidi_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -16972,8 +16464,9 @@ def build_yclients_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -16994,42 +16487,22 @@ def build_yclients_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <div class="mt-sector-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            Специальное предложение · Миграция с YCLIENTS
-          </div>
-
-          <h1 class="mt-hero-title">
-            Быстрый аналог YCLIENTS:<br><span class="mt-hero-accent">3 месяца работы в подарок</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Все привычные возможности YCLIENTS — онлайн-запись, журнал мастеров, склад и расчет зарплат — в лёгкой и современной CRM. Бесплатный перенос базы за 15 минут, уведомления в мессенджер за 0 ₽ и честный тариф без доплат за каждого нового сотрудника.</p>
-              <a class="mt-btn mt-btn-hero" href="#beta">Получить 3 месяца бесплатно</a>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <div class="mt-sector-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Специальное предложение · Миграция с YCLIENTS
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества перехода с YCLIENTS">
-              <li class="mt-facet">
-                <span class="mt-facet-name">3 месяца в подарок</span>
-                <span class="mt-facet-note">максимальный тариф при переходе</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Перенос за 15 минут</span>
-                <span class="mt-facet-note">клиенты, история визитов и прайс</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">0 ₽ за уведомления</span>
-                <span class="mt-facet-note">сервисный мессенджер вместо платных SMS</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Честный тариф</span>
-                <span class="mt-facet-note">без наценки за количество мастеров</span>
-              </li>
-            </ul>
+            <h1 class="mt-hero-title">
+              Быстрый аналог YCLIENTS:<br><span class="mt-hero-accent">3 месяца работы в подарок</span>
+            </h1>
+            <p class="mt-hero-sub">Все привычные возможности YCLIENTS — онлайн-запись, журнал мастеров, склад и расчет зарплат — в лёгкой и современной CRM. Бесплатный перенос базы за 15 минут, уведомления в мессенджер за 0 ₽ и честный тариф без доплат за каждого нового сотрудника.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-hero" href="#beta">Получить 3 месяца бесплатно</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -17049,8 +16522,9 @@ def build_yclients_page() -> str:
             <p class="mt-hero-media-caption">Электронный журнал записи и загрузка мастеров в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE WORKPLACES STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка мастеров и рабочих мест" data-mt-reveal>
@@ -17417,7 +16891,8 @@ def build_yclients_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -17565,7 +17040,7 @@ def build_pricelist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -17587,62 +17062,40 @@ def build_pricelist_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero mt-hero--tool" data-screen-label="Конструктор прайс-листов">
-
-        <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Конструктор прайс-листов</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-          <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.98 из 5 на основе 1 560 оценок">
-            <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-            <span><strong>4.98</strong> (1 560 созданных прайс-листов)</span>
-          </div>
-
-          <h1 class="mt-hero-title">
-            Онлайн-конструктор прайс-листов услуг<br><span class="mt-hero-accent">с печатью A4 и экспортом в PDF</span>
-          </h1>
-
-          <div class="mt-hero-bottom mt-hero-bottom--tool">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Создайте стильный печатный прейскурант для стойки ресепшн, уголка потребителя или соцсетей за 2 минуты: готовые шаблоны для 5 сфер бизнеса, фирменная верстка с точками и моментальная печать.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+              <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                  <meta itemprop="position" content="1">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                  <meta itemprop="position" content="2">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <span class="mt-breadcrumbs-current" itemprop="name">Конструктор прайс-листов</span>
+                  <meta itemprop="position" content="3">
+                </li>
+              </ol>
+            </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.98 из 5 на основе 1 560 оценок">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>4.98</strong> (1 560 созданных прайс-листов)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Онлайн-конструктор прайс-листов услуг<br><span class="mt-hero-accent">с печатью A4 и экспортом в PDF</span>
+            </h1>
+            <p class="mt-hero-sub">Создайте стильный печатный прейскурант для стойки ресепшн, уголка потребителя или соцсетей за 2 минуты: готовые шаблоны для 5 сфер бизнеса, фирменная верстка с точками и моментальная печать.</p>
+            <div class="sector-actions">
               <a class="mt-btn mt-btn-hero" href="#calculator">Создать свой прайс-лист ↓</a>
             </div>
-
-            <ul class="mt-facets" aria-label="Возможности конструктора прайс-листов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">5 готовых шаблонов</span>
-                <span class="mt-facet-note">бьюти, барбершоп, авто, массаж, клининг</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">3 темы оформления</span>
-                <span class="mt-facet-note">Молния, Премиум Нуар, Сканди Эко</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Формат A4 и PDF</span>
-                <span class="mt-facet-note">идеальная верстка без полей для печати</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Копирование текстом</span>
-                <span class="mt-facet-note">готовый структурированный прайс в мессенджеры</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
-
       </section>
 
       <!-- CONSTRUCTOR APP -->
@@ -17985,7 +17438,7 @@ def build_pricelist_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=season-26" defer></script>
+    <script src="/script.js?v=lead-1" defer></script>
   </div>
 </body>
 </html>'''
@@ -18132,7 +17585,7 @@ def build_acquiring_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -18154,62 +17607,40 @@ def build_acquiring_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero mt-hero--tool" data-screen-label="Калькулятор эквайринга">
-
-        <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Калькулятор эквайринга</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-          <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.98 из 5 на основе 1 680 оценок">
-            <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-            <span><strong>4.98</strong> (1 680 расчетов владельцев бизнеса)</span>
-          </div>
-
-          <h1 class="mt-hero-title">
-            Калькулятор торгового эквайринга<br><span class="mt-hero-accent">и чистой экономии на СБП</span>
-          </h1>
-
-          <div class="mt-hero-bottom mt-hero-bottom--tool">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Рассчитайте переплату банку по классическому эквайрингу (1.8%–2.6%) и узнайте, сколько сотен тысяч рублей сбережет вашему бизнесу прием платежей по динамическому QR-коду СБП со ставкой от 0.4%.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+              <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                  <meta itemprop="position" content="1">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                  <meta itemprop="position" content="2">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <span class="mt-breadcrumbs-current" itemprop="name">Калькулятор эквайринга</span>
+                  <meta itemprop="position" content="3">
+                </li>
+              </ol>
+            </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.98 из 5 на основе 1 680 оценок">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>4.98</strong> (1 680 расчетов владельцев бизнеса)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Калькулятор торгового эквайринга<br><span class="mt-hero-accent">и чистой экономии на СБП</span>
+            </h1>
+            <p class="mt-hero-sub">Рассчитайте переплату банку по классическому эквайрингу (1.8%–2.6%) и узнайте, сколько сотен тысяч рублей сбережет вашему бизнесу прием платежей по динамическому QR-коду СБП со ставкой от 0.4%.</p>
+            <div class="sector-actions">
               <a class="mt-btn mt-btn-hero" href="#calculator">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets" aria-label="Возможности калькулятора эквайринга">
-              <li class="mt-facet">
-                <span class="mt-facet-name">5 отраслевых профилей</span>
-                <span class="mt-facet-note">салоны, автосервисы, детейлинг, клиники, клининг</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Ставка СБП от 0.4%</span>
-                <span class="mt-facet-note">в 3–5 раз ниже банковского эквайринга</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Зачисление за 15 секунд</span>
-                <span class="mt-facet-note">без кассовых разрывов на выходных и праздниках</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Учет оплат в Молнии</span>
-                <span class="mt-facet-note">фиксация оплат по СБП, картам и предоплатам в онлайн-записи</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
-
       </section>
 
       <!-- CALCULATOR APP -->
@@ -18628,7 +18059,7 @@ def build_acquiring_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=season-26" defer></script>
+    <script src="/script.js?v=lead-1" defer></script>
   </div>
 </body>
 </html>'''
@@ -19118,7 +18549,7 @@ def build_shifts_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -19140,62 +18571,40 @@ def build_shifts_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero mt-hero--tool" data-screen-label="Генератор графиков смен">
-
-        <div class="mt-hero-lead mt-hero-lead--tool">
-          <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
-            <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
-                <meta itemprop="position" content="1">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
-                <meta itemprop="position" content="2">
-              </li>
-              <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
-              <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-                <span class="mt-breadcrumbs-current" itemprop="name">Генератор графиков смен</span>
-                <meta itemprop="position" content="3">
-              </li>
-            </ol>
-          </nav>
-          <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.97 из 5 на основе 1 420 оценок">
-            <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
-            <span><strong>4.97</strong> (1 420 составленных графиков управляющих)</span>
-          </div>
-
-          <h1 class="mt-hero-title">
-            Генератор графиков смен мастеров<br><span class="mt-hero-accent">2/2, 3/3 и 5/2 с печатью А4</span>
-          </h1>
-
-          <div class="mt-hero-bottom mt-hero-bottom--tool">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Составьте сбалансированное расписание сотрудников на любой месяц: готовые шаблоны чередования смен, автоподсчет отработанных часов, ручная корректировка в один клик и экспорт в Telegram или на печать.</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
+              <ol class="mt-breadcrumbs-list" itemscope itemtype="https://schema.org/BreadcrumbList">
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/" itemprop="item"><span itemprop="name">Главная</span></a>
+                  <meta itemprop="position" content="1">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <a class="mt-breadcrumbs-link" href="/tools" itemprop="item"><span itemprop="name">Инструменты</span></a>
+                  <meta itemprop="position" content="2">
+                </li>
+                <li class="mt-breadcrumbs-sep" aria-hidden="true">/</li>
+                <li class="mt-breadcrumbs-item mt-breadcrumbs-item--current" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+                  <span class="mt-breadcrumbs-current" itemprop="name">Генератор графиков смен</span>
+                  <meta itemprop="position" content="3">
+                </li>
+              </ol>
+            </nav>
+            <div class="mt-hero-rating-badge" aria-label="Рейтинг 4.97 из 5 на основе 1 420 оценок">
+              <span class="mt-rating-stars-mini" aria-hidden="true">★★★★★</span>
+              <span><strong>4.97</strong> (1 420 составленных графиков управляющих)</span>
+            </div>
+            <h1 class="mt-hero-title">
+              Генератор графиков смен мастеров<br><span class="mt-hero-accent">2/2, 3/3 и 5/2 с печатью А4</span>
+            </h1>
+            <p class="mt-hero-sub">Составьте сбалансированное расписание сотрудников на любой месяц: готовые шаблоны чередования смен, автоподсчет отработанных часов, ручная корректировка в один клик и экспорт в Telegram или на печать.</p>
+            <div class="sector-actions">
               <a class="mt-btn mt-btn-hero" href="#calculator">Составить график смен ↓</a>
             </div>
-
-            <ul class="mt-facets" aria-label="Возможности генератора смен">
-              <li class="mt-facet">
-                <span class="mt-facet-name">5 отраслевых шаблонов</span>
-                <span class="mt-facet-note">салоны, барбершопы, автосервисы, детейлинг, клининг</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Схемы 2/2, 3/3 и 5/2</span>
-                <span class="mt-facet-note">автоматическое чередование смен А и Б</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Учет баланса часов</span>
-                <span class="mt-facet-note">автоподсчет смен и рабочего времени по ТК РФ</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Печать A4 & Telegram</span>
-                <span class="mt-facet-note">аккуратная альбомная печать и быстрый экспорт в чат</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Стрижка")}
         </div>
-
       </section>
 
       <!-- SHIFTS MAKER APP -->
@@ -19520,7 +18929,7 @@ def build_shifts_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
 </body>
 </html>'''
 
@@ -21524,8 +20933,9 @@ def build_trainers_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -21546,37 +20956,18 @@ def build_trainers_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Онлайн-запись и расписание<br><span class="mt-hero-accent">для персональных тренеров</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Персональная страница записи 24/7, учёт пакетов тренировок, замеры прогресса и напоминания подопечным без хаоса в мессенджерах</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Онлайн-запись и расписание<br><span class="mt-hero-accent">для персональных тренеров</span>
+            </h1>
+            <p class="mt-hero-sub">Персональная страница записи 24/7, учёт пакетов тренировок, замеры прогресса и напоминания подопечным без хаоса в мессенджерах</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для персональных тренеров">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Пакеты занятий</span>
-                <span class="mt-facet-note">автоучёт остатка тренировок и продлений</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Доступно 24/7</span>
-                <span class="mt-facet-note">онлайн-запись подопечных без звонков</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Замеры и цели</span>
-                <span class="mt-facet-note">динамика веса, объёмов и рабочие веса</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Напоминания</span>
-                <span class="mt-facet-note">E-mail, мессенджер или SMS подопечным</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Тренировка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -21596,8 +20987,9 @@ def build_trainers_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание персональных тренировок и учет подопечных в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание тренировок" data-mt-reveal>
@@ -21880,7 +21272,8 @@ def build_trainers_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -22022,8 +21415,9 @@ def build_martial_arts_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -22044,37 +21438,18 @@ def build_martial_arts_page() -> str:
 
       <!-- HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Онлайн-запись и расписание<br><span class="mt-hero-accent">для клубов единоборств и бокса</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Персональная страница записи 24/7, сетка рингов и татами, учёт детских и взрослых групп, контроль абонементов и напоминания бойцам без рутины в чатах</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Онлайн-запись и расписание<br><span class="mt-hero-accent">для клубов единоборств и бокса</span>
+            </h1>
+            <p class="mt-hero-sub">Персональная страница записи 24/7, сетка рингов и татами, учёт детских и взрослых групп, контроль абонементов и напоминания бойцам без рутины в чатах</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для клубов единоборств">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Лимиты залов</span>
-                <span class="mt-facet-note">контроль мест на татами и в ринге</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Доступно 24/7</span>
-                <span class="mt-facet-note">онлайн-запись бойцов без звонков</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Абонементы</span>
-                <span class="mt-facet-note">пакеты тренировок, безлимиты и заморозки</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Напоминания</span>
-                <span class="mt-facet-note">E-mail, мессенджер или SMS спортсменам</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Тренировка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -22094,8 +21469,9 @@ def build_martial_arts_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание тренировок бойцовского клуба и загрузка залов в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание рингов и татами" data-mt-reveal>
@@ -22378,7 +21754,8 @@ def build_martial_arts_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -22503,11 +21880,12 @@ def build_quests_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -22516,34 +21894,18 @@ def build_quests_page() -> str:
     <div class="mt-page-content">
 
       <!-- QUESTS HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для квест-румов: <span class="mt-hero-accent">онлайн-бронирование сеансов и расписание</span></h1>
-          <p class="mt-hero-desc">Интерактивная сетка сеансов 24/7, автоматический буфер 15–20 минут на сборку локации, доплата за участников, бронь лаунж-зоны и напоминания командам без звонков и путаницы.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_quests" target="_blank" rel="noopener">Подключить квест-рум</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для квест-румов: <span class="mt-hero-accent">онлайн-бронирование сеансов и расписание</span></h1>
+            <p class="mt-hero-sub">Интерактивная сетка сеансов 24/7, автоматический буфер 15–20 минут на сборку локации, доплата за участников, бронь лаунж-зоны и напоминания командам без звонков и путаницы.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_quests" target="_blank" rel="noopener">Подключить квест-рум</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для квест-румов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Сеансы 60–90 мин</span>
-                <span class="mt-facet-note">сетка игр без ручных накладок</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Буфер на сборку</span>
-                <span class="mt-facet-note">автопауза 15 мин на сброс локации</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Доплата за игроков</span>
-                <span class="mt-facet-note">автопересчёт за 5-го и 6-го участника</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Лаунж-зона</span>
-                <span class="mt-facet-note">бронь комнат под торт и праздники</span>
-              </li>
-            </ul>
-          </div>
+          {booking_orbit("Квест")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -22563,8 +21925,9 @@ def build_quests_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание сеансов квестов, бронь комнат и статус локаций в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание сеансов" data-mt-reveal>
@@ -22847,7 +22210,8 @@ def build_quests_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -22972,11 +22336,12 @@ def build_vr_arena_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -22985,34 +22350,18 @@ def build_vr_arena_page() -> str:
     <div class="mt-page-content">
 
       <!-- VR-ARENA HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для VR-арен и клубов: <span class="mt-hero-accent">онлайн-запись и управление сеансами</span></h1>
-          <p class="mt-hero-desc">Интерактивное расписание сеансов 24/7, свободное перемещение Free-Roam, автоматический буфер 15 минут на дезинфекцию шлемов, пакеты дней рождения и напоминания гостям.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_vr_arena" target="_blank" rel="noopener">Подключить VR-арену</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для VR-арен и клубов: <span class="mt-hero-accent">онлайн-запись и управление сеансами</span></h1>
+            <p class="mt-hero-sub">Интерактивное расписание сеансов 24/7, свободное перемещение Free-Roam, автоматический буфер 15 минут на дезинфекцию шлемов, пакеты дней рождения и напоминания гостям.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_vr_arena" target="_blank" rel="noopener">Подключить VR-арену</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для VR-арен">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Free-Roam арена</span>
-                <span class="mt-facet-note">сетка игр со свободным перемещением</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Учёт шлемов</span>
-                <span class="mt-facet-note">Quest 3 и Pico 4 без овербукинга</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Буфер 15 минут</span>
-                <span class="mt-facet-note">дезинфекция масок и замена АКБ</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Пакеты праздников</span>
-                <span class="mt-facet-note">VR + лаунж-зона под торт и PS5</span>
-              </li>
-            </ul>
-          </div>
+          {booking_orbit("VR-игра")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -23032,8 +22381,9 @@ def build_vr_arena_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание сеансов VR-арены, бронь шлемов и комнат отдыха в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание сеансов" data-mt-reveal>
@@ -23316,7 +22666,8 @@ def build_vr_arena_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -23441,11 +22792,12 @@ def build_karting_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -23454,34 +22806,18 @@ def build_karting_page() -> str:
     <div class="mt-page-content">
 
       <!-- KARTING HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для картинг-центров: <span class="mt-hero-accent">онлайн-запись и управление заездами</span></h1>
-          <p class="mt-hero-desc">Интерактивная сетка заездов 24/7, учёт детских и взрослых картов, автоматический буфер на пит-лейне, бронь турниров Мини Гран-при и напоминания пилотам без очередей.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_karting" target="_blank" rel="noopener">Подключить автодром</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для картинг-центров: <span class="mt-hero-accent">онлайн-запись и управление заездами</span></h1>
+            <p class="mt-hero-sub">Интерактивная сетка заездов 24/7, учёт детских и взрослых картов, автоматический буфер на пит-лейне, бронь турниров Мини Гран-при и напоминания пилотам без очередей.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_karting" target="_blank" rel="noopener">Подключить автодром</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для картинг-центров">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Заезды 10 мин</span>
-                <span class="mt-facet-note">сетка сессий без накладок на треке</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Парк картов</span>
-                <span class="mt-facet-note">детские, взрослые и twin-карты</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Буфер на пит-лейне</span>
-                <span class="mt-facet-note">посадка, экипировка и инструктаж</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Турниры и лаунж</span>
-                <span class="mt-facet-note">Мини Гран-при, подиум и банкеты</span>
-              </li>
-            </ul>
-          </div>
+          {booking_orbit("Заезд")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -23501,8 +22837,9 @@ def build_karting_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание заездов на треке, статус картов и бронь пит-лейна в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание заездов" data-mt-reveal>
@@ -23785,7 +23122,8 @@ def build_karting_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -23910,11 +23248,12 @@ def build_anticafe_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -23923,34 +23262,18 @@ def build_anticafe_page() -> str:
     <div class="mt-page-content">
 
       <!-- ANTICAFE HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для антикафе: <span class="mt-hero-accent">онлайн-бронирование комнат и таймер гостей</span></h1>
-          <p class="mt-hero-desc">Интерактивная сетка VIP-комнат с PS5 и кинозалов 24/7, поминутный биллинг со стоп-чеком, автоматический буфер на уборку и проветривание, пакеты дней рождения и учёт настольных игр.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_anticafe" target="_blank" rel="noopener">Подключить тайм-клуб</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для антикафе: <span class="mt-hero-accent">онлайн-бронирование комнат и таймер гостей</span></h1>
+            <p class="mt-hero-sub">Интерактивная сетка VIP-комнат с PS5 и кинозалов 24/7, поминутный биллинг со стоп-чеком, автоматический буфер на уборку и проветривание, пакеты дней рождения и учёт настольных игр.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_anticafe" target="_blank" rel="noopener">Подключить тайм-клуб</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для антикафе и тайм-клубов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">VIP-комнаты</span>
-                <span class="mt-facet-note">бронь PS5, кинозала и Мафии</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Таймер гостей</span>
-                <span class="mt-facet-note">поминутный тариф со стоп-чеком</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Буфер 15 мин</span>
-                <span class="mt-facet-note">уборка посуды и проветривание</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Праздники</span>
-                <span class="mt-facet-note">дни рождения, турниры и лаунж</span>
-              </li>
-            </ul>
-          </div>
+          {booking_orbit("Бронь зала")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -23970,8 +23293,9 @@ def build_anticafe_page() -> str:
             <p class="mt-hero-media-caption">Электронная шахматка комнат, таймер открытых визитов и статус стоп-чека в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание комнат" data-mt-reveal>
@@ -24254,7 +23578,8 @@ def build_anticafe_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -24379,11 +23704,12 @@ def build_saunas_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -24392,34 +23718,18 @@ def build_saunas_page() -> str:
     <div class="mt-page-content">
 
       <!-- SAUNAS HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для бань и саун: <span class="mt-hero-accent">онлайн-бронирование парных и санитарные часы</span></h1>
-          <p class="mt-hero-desc">Интерактивная шахматка парных от 2 часов 24/7, автоматический буфер на уборку и просушку, учёт услуг банщика и веников, приём предоплаты онлайн и напоминания гостям.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_saunas" target="_blank" rel="noopener">Подключить банный комплекс</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для бань и саун: <span class="mt-hero-accent">онлайн-бронирование парных и санитарные часы</span></h1>
+            <p class="mt-hero-sub">Интерактивная шахматка парных от 2 часов 24/7, автоматический буфер на уборку и просушку, учёт услуг банщика и веников, приём предоплаты онлайн и напоминания гостям.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_saunas" target="_blank" rel="noopener">Подключить банный комплекс</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для бань и банных комплексов">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Парные от 2 часов</span>
-                <span class="mt-facet-note">шахматка слотов без часовых дыр</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Услуги банщика</span>
-                <span class="mt-facet-note">авторское парение, веники и чаны</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Санитарный час</span>
-                <span class="mt-facet-note">уборка, просушка и дезинфекция</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Предоплата онлайн</span>
-                <span class="mt-facet-note">защита от пустых топок и простоев</span>
-              </li>
-            </ul>
-          </div>
+          {booking_orbit("Бронь сауны")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -24439,8 +23749,9 @@ def build_saunas_page() -> str:
             <p class="mt-hero-media-caption">Электронная шахматка парных, статус готовности пара и расписание банщиков в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Расписание парных" data-mt-reveal>
@@ -24723,7 +24034,8 @@ def build_saunas_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -24848,11 +24160,12 @@ def build_glamping_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -24861,34 +24174,18 @@ def build_glamping_page() -> str:
     <div class="mt-page-content">
 
       <!-- GLAMPING HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для глэмпингов и беседок: <span class="mt-hero-accent">онлайн-бронирование и шахматка</span></h1>
-          <p class="mt-hero-desc">Интерактивная шахматка домиков и гриль-беседок 24/7, учёт залога за чистоту, допродажи чанов фурако и дров, автоматический буфер на клининг и онлайн-предоплата.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_glamping" target="_blank" rel="noopener">Подключить глэмпинг</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для глэмпингов и беседок: <span class="mt-hero-accent">онлайн-бронирование и шахматка</span></h1>
+            <p class="mt-hero-sub">Интерактивная шахматка домиков и гриль-беседок 24/7, учёт залога за чистоту, допродажи чанов фурако и дров, автоматический буфер на клининг и онлайн-предоплата.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_glamping" target="_blank" rel="noopener">Подключить глэмпинг</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для глэмпингов и баз отдыха">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Посуточно и по часам</span>
-                <span class="mt-facet-note">домики, шатры и беседки</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Залог за чистоту</span>
-                <span class="mt-facet-note">контроль имущества и чекаут</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Чаны и допуслуги</span>
-                <span class="mt-facet-note">фурако, дрова, угли и казаны</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Буфер на клининг</span>
-                <span class="mt-facet-note">уборка территории без накладок</span>
-              </li>
-            </ul>
-          </div>
+          {booking_orbit("Бронь дома")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -24908,8 +24205,9 @@ def build_glamping_page() -> str:
             <p class="mt-hero-media-caption">Электронная шахматка домиков и беседок, статус уборки и растопки чанов в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Шахматка глэмпинга" data-mt-reveal>
@@ -25192,7 +24490,8 @@ def build_glamping_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -25332,8 +24631,9 @@ def build_furniture_cleaning_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
 
@@ -25354,37 +24654,18 @@ def build_furniture_cleaning_page() -> str:
 
       <!-- FURNITURE HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для химчистки мебели: <span class="mt-hero-accent">калькулятор посадочных мест и выезд мастеров</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Онлайн-расчёт стоимости чистки диванов и матрасов 24/7, маршруты мастеров с экстракторами по районам, фотофиксация пятен «до/после» и сдельная зарплата без рутины в чатах</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для химчистки мебели: <span class="mt-hero-accent">калькулятор посадочных мест и выезд мастеров</span>
+            </h1>
+            <p class="mt-hero-sub">Онлайн-расчёт стоимости чистки диванов и матрасов 24/7, маршруты мастеров с экстракторами по районам, фотофиксация пятен «до/после» и сдельная зарплата без рутины в чатах</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для выездной химчистки">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Посадочные места</span>
-                <span class="mt-facet-note">калькулятор диванов и матрасов</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Маршруты мастеров</span>
-                <span class="mt-facet-note">выезды по районам с авто-буфером</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Фото «до/после»</span>
-                <span class="mt-facet-note">фиксация пятен со смартфона</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Зарплата 35–45%</span>
-                <span class="mt-facet-note">автоматический расчёт за смену</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Химчистка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -25404,8 +24685,9 @@ def build_furniture_cleaning_page() -> str:
             <p class="mt-hero-media-caption">Электронное расписание выездов мастеров с экстракторами, адреса и статусы чистки в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="График мастеров химчистки" data-mt-reveal>
@@ -25688,7 +24970,8 @@ def build_furniture_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -25812,11 +25095,12 @@ def build_window_cleaning_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -25825,34 +25109,18 @@ def build_window_cleaning_page() -> str:
     <div class="mt-page-content">
 
       <!-- WINDOW CLEANING HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для мойки окон и витрин: <span class="mt-hero-accent">калькулятор створок и выезд мастеров</span></h1>
-          <p class="mt-hero-desc">Онлайн-расчёт мойки окон, балконов и витрин 24/7, маршрутизация мастеров по районам, чек-листы чистоты без разводов и сдельная зарплата без рутины.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_window_cleaning" target="_blank" rel="noopener">Подключить мойку окон</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для мойки окон и витрин: <span class="mt-hero-accent">калькулятор створок и выезд мастеров</span></h1>
+            <p class="mt-hero-sub">Онлайн-расчёт мойки окон, балконов и витрин 24/7, маршрутизация мастеров по районам, чек-листы чистоты без разводов и сдельная зарплата без рутины.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_window_cleaning" target="_blank" rel="noopener">Подключить мойку окон</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для сервиса мойки окон">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Створки и балконы</span>
-                <span class="mt-facet-note">точный расчёт без переплат</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Логистика бригад</span>
-                <span class="mt-facet-note">маршруты по районам без пробок</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Чек-лист без разводов</span>
-                <span class="mt-facet-note">акт сдачи и подпись на экране</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Зарплата 35–45%</span>
-                <span class="mt-facet-note">автоматический расчёт смены</span>
-              </li>
-            </ul>
-          </div>
+          {booking_orbit("Мойка окон")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -25872,8 +25140,9 @@ def build_window_cleaning_page() -> str:
             <p class="mt-hero-media-caption">Электронный график выездов мастеров по мойке окон, адреса, этажность и статусы выполнения в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="График мастеров мойки окон" data-mt-reveal>
@@ -26156,7 +25425,8 @@ def build_window_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -26281,11 +25551,12 @@ def build_pest_control_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -26294,34 +25565,18 @@ def build_pest_control_page() -> str:
     <div class="mt-page-content">
 
       <!-- PEST CONTROL HERO -->
-      <section class="mt-hero mt-reveal" data-screen-label="Главный экран" data-mt-reveal>
-        <div class="mt-hero-col mt-hero-col--copy">
-          <h1 class="mt-hero-title">Программа для дезинсекции и дезинфекции: <span class="mt-hero-accent">онлайн-запись и акты СанПиН</span></h1>
-          <p class="mt-hero-desc">Конфиденциальный калькулятор обработки квартир и бизнеса 24/7, маршруты дезинфекторов с холодным туманом, электронные гарантийные талоны и учёт препаратов на складе.</p>
-          <div class="mt-hero-actions">
-            <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
-            <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_pest_control" target="_blank" rel="noopener">Подключить службу СЭС</a>
+      <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">Программа для дезинсекции и дезинфекции: <span class="mt-hero-accent">онлайн-запись и акты СанПиН</span></h1>
+            <p class="mt-hero-sub">Конфиденциальный калькулятор обработки квартир и бизнеса 24/7, маршруты дезинфекторов с холодным туманом, электронные гарантийные талоны и учёт препаратов на складе.</p>
+            <div class="sector-actions saving-hero-actions">
+              <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
+              <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_pest_control" target="_blank" rel="noopener">Подключить службу СЭС</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
+            </div>
           </div>
-          <div class="mt-hero-highlights">
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для служб дезинсекции и дезинфекции">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Квартиры и бизнес</span>
-                <span class="mt-facet-note">дезинсекция, дезинфекция, дератизация</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Холодный туман</span>
-                <span class="mt-facet-note">ULV-обработка и барьерная защита</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Гарантия 12 мес</span>
-                <span class="mt-facet-note">электронный талон и повторные выезды</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Акты СанПиН</span>
-                <span class="mt-facet-note">документы для Роспотребнадзора</span>
-              </li>
-            </ul>
-          </div>
+          {booking_orbit("Обработка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -26341,8 +25596,9 @@ def build_pest_control_page() -> str:
             <p class="mt-hero-media-caption">Электронный график выездов дезинфекторов, адреса, типы вредителей и статусы обработки в реальном времени</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="График дезинфекторов" data-mt-reveal>
@@ -26625,7 +25881,8 @@ def build_pest_control_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -26751,11 +26008,12 @@ def build_videopavilion_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -26765,37 +26023,18 @@ def build_videopavilion_page() -> str:
 
       <!-- VIDEOPAVILION HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для видеостудий:<br><span class="mt-hero-accent">смены, циклорамы и свет</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Посменная сетка 4, 8 и 12 часов, бронь телесуфлера и света Aputure/Nanlite, звукоизоляция и авто-буфер на перекраску циклорамы</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для видеостудий:<br><span class="mt-hero-accent">смены, циклорамы и свет</span>
+            </h1>
+            <p class="mt-hero-sub">Посменная сетка 4, 8 и 12 часов, бронь телесуфлера и света Aputure/Nanlite, звукоизоляция и авто-буфер на перекраску циклорамы</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для видеопавильонов и видеостудий">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Хромакей и циклорама</span>
-                <span class="mt-facet-note">зеленый, белый, серый и черный угол</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Смены 4, 8 и 12 часов</span>
-                <span class="mt-facet-note">без накладок между съемочными группами</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Свет и суфлер</span>
-                <span class="mt-facet-note">Aputure 600d/1200d, Nanlite, суфлер 19"</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Звукоизоляция</span>
-                <span class="mt-facet-note">тишина для синхронной записи звука</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Видеосъёмка")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -26815,8 +26054,9 @@ def build_videopavilion_page() -> str:
             <p class="mt-hero-media-caption">Сменная шахматка видеопавильонов, бронь съемочного света и статусы готовности залов</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка павильонов" data-mt-reveal>
@@ -27099,7 +26339,8 @@ def build_videopavilion_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -27225,11 +26466,12 @@ def build_recording_studio_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -27239,37 +26481,18 @@ def build_recording_studio_page() -> str:
 
       <!-- RECORDING STUDIO HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            Программа для студий звукозаписи:<br><span class="mt-hero-accent">почасовая бронь залов и звука</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Почасовая сетка тон-залов и вокальных комнат 24/7, выбор записи со звукорежиссером или сухой аренды, подкасты на 4 камеры и онлайн-предоплата</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              Программа для студий звукозаписи:<br><span class="mt-hero-accent">почасовая бронь залов и звука</span>
+            </h1>
+            <p class="mt-hero-sub">Почасовая сетка тон-залов и вокальных комнат 24/7, выбор записи со звукорежиссером или сухой аренды, подкасты на 4 камеры и онлайн-предоплата</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для студий звукозаписи и подкастных">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Тон-зал и кабина</span>
-                <span class="mt-facet-note">акустическая развязка и микрофоны Shure</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">С режиссером или без</span>
-                <span class="mt-facet-note">гибкие почасовые тарифы и авторасчет</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Подкасты на 4 камеры</span>
-                <span class="mt-facet-note">микшер Rodecaster и свет Nanlite</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Сведение треков</span>
-                <span class="mt-facet-note">контроль правок и передача WAV/MP3</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Запись вокала")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -27289,8 +26512,9 @@ def build_recording_studio_page() -> str:
             <p class="mt-hero-media-caption">Почасовая сетка студии звукозаписи, занятость звукорежиссеров и онлайн-оплата</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка залов" data-mt-reveal>
@@ -27573,7 +26797,8 @@ def build_recording_studio_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
@@ -27699,11 +26924,12 @@ def build_equipment_rental_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=sector-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
   <script src="/metrika.js" defer></script>
+  <link rel="stylesheet" href="/economy.css?v=1">
 </head>
 <body>
   <div class="mt-page">
@@ -27713,37 +26939,18 @@ def build_equipment_rental_page() -> str:
 
       <!-- EQUIPMENT RENTAL HERO -->
       <section class="mt-hero" data-screen-label="Герой" data-mt-hero-scene>
-
-        <div class="mt-hero-lead">
-          <h1 class="mt-hero-title">
-            CRM для кинорентала:<br><span class="mt-hero-accent">учёт оборудования, залоги и акты</span>
-          </h1>
-
-          <div class="mt-hero-bottom">
-            <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Суточная шахматка камер Sony FX3/RED, кинооптики и света, скоринг арендаторов, электронные акты приёма-передачи по штрихкодам и тариф Weekend</p>
+        <div class="mt-hero-lead sector-lead">
+          <div class="sector-copy">
+            <h1 class="mt-hero-title">
+              CRM для кинорентала:<br><span class="mt-hero-accent">учёт оборудования, залоги и акты</span>
+            </h1>
+            <p class="mt-hero-sub">Суточная шахматка камер Sony FX3/RED, кинооптики и света, скоринг арендаторов, электронные акты приёма-передачи по штрихкодам и тариф Weekend</p>
+            <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
+              <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
             </div>
-
-            <ul class="mt-facets mt-facets--full" aria-label="Преимущества для кинорентала и проката съемочной техники">
-              <li class="mt-facet">
-                <span class="mt-facet-name">Камеры, оптика и свет</span>
-                <span class="mt-facet-note">Sony FX3/FX6, RED, Aputure, стедикамы</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Суточная сетка и Weekend</span>
-                <span class="mt-facet-note">1.5 смены с пятницы до понедельника</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name">Скоринг и залоги</span>
-                <span class="mt-facet-note">проверка паспорта и холдирование на карте</span>
-              </li>
-              <li class="mt-facet">
-                <span class="mt-facet-name mt-facet-name--soon">Электронный акт сдачи</span>
-                <span class="mt-facet-note">сканер штрихкодов и фотофиксация дефектов</span>
-              </li>
-            </ul>
           </div>
+          {booking_orbit("Прокат")}
         </div>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
@@ -27763,8 +26970,9 @@ def build_equipment_rental_page() -> str:
             <p class="mt-hero-media-caption">Суточный календарь занятости кинооборудования, залоги и электронные акты приёма-передачи</p>
           </div>
         </div>
-
       </section>
+
+{booking_sections()}
 
       <!-- LIVE SCHEDULE STATUS -->
       <section class="mt-section mt-reveal" data-screen-label="Загрузка техники" data-mt-reveal>
@@ -28047,7 +27255,8 @@ def build_equipment_rental_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>
 '''
