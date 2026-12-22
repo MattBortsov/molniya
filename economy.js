@@ -1,6 +1,9 @@
 (() => {
   const el = id => document.getElementById(id);
   const input = el('crm-fee');
+  const comparison = el('sector-comparison');
+  const fallback = comparison?.textContent;
+  const exampleFee = Number(input.defaultValue.replace(/\s/g, ''));
   const presets = document.querySelectorAll('[data-fee]');
   const format = new Intl.NumberFormat('ru-RU');
   const money = value => format.format(value) + ' ₽';
@@ -51,6 +54,7 @@
     failed = false;
     plan = null;
     const heroPrice = el('hero-price');
+    if (comparison) comparison.textContent = fallback;
     if (heroPrice) heroPrice.textContent = '';
     render();
     const controller = new AbortController();
@@ -62,6 +66,16 @@
       if (!Number.isSafeInteger(annual.amount_kopecks) || annual.amount_kopecks <= 0 ||
           annual.paid_months !== 12 || ![0,3].includes(annual.bonus_months)) throw Error();
       plan = annual;
+      if (comparison) {
+        const months = plan.paid_months + plan.bonus_months;
+        const cost = plan.amount_kopecks / 100;
+        const savings = exampleFee * months - cost;
+        if (savings > 0) {
+          comparison.textContent = 'Если вы платите за CRM ' + money(exampleFee) +
+            ' в месяц, за ' + months + ' месяцев с «Молнией» вы сэкономите ' +
+            money(savings) + ' на подписке. Один платёж за весь срок — ' + money(cost) + '.';
+        }
+      }
       if (heroPrice) heroPrice.textContent = ' Годовой тариф — ' + money(plan.amount_kopecks / 100) +
         ' за ' + (12 + plan.bonus_months) + ' месяцев (≈ ' +
         money(Math.round(plan.amount_kopecks / 100 / (12 + plan.bonus_months))) + ' в месяц).';

@@ -462,6 +462,12 @@ def render_footer_html(
     )
 
 
+def sector_experiment(industry: str) -> str:
+    """Run immediately after the original heading and intro, before first paint."""
+    return (f'<script src="/experiment.js?v=sector-1" data-experiment="sector-direct-v1" '
+            f'data-industry="{html.escape(industry)}"></script>')
+
+
 def booking_orbit(service: str) -> str:
     """Keep the animated example in sync with the homepage."""
     home = INDEX_HTML.read_text(encoding="utf-8")
@@ -644,6 +650,7 @@ def build_auto_page() -> str:
               CRM для детейлинга,<br><span class="mt-hero-accent">автомойки и шиномонтажа</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, шахматка боксов и постов, акты приёмки авто и дисков с фото, учёт хранения шин и расчёт сдельной зарплаты мастеров</p>
+            {sector_experiment("автосервиса и автомойки")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -981,7 +988,7 @@ def build_auto_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -1128,6 +1135,7 @@ def build_detailing_page() -> str:
               Программа для детейлинга:<br><span class="mt-hero-accent">онлайн-запись и акты осмотра кузова</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, цифровой акт осмотра кузова с замером толщины ЛКП, контроль боксов на 2–4 дня, списание пленок и керамики, сдельная зарплата мастеров</p>
+            {sector_experiment("детейлинга")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -1439,7 +1447,7 @@ def build_detailing_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -1608,6 +1616,7 @@ def build_tire_service_page() -> str:
               Программа для шиномонтажа:<br><span class="mt-hero-accent">онлайн-запись, посты и хранение шин</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 вместо живой очереди, прайс по радиусу колёс R13–R22 и RunFlat, учёт ячеек сезонного хранения шин, фотофиксация дисков и сдельная зарплата мастеров</p>
+            {sector_experiment("шиномонтажа")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -1916,7 +1925,7 @@ def build_tire_service_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -2091,6 +2100,7 @@ def build_beauty_page() -> str:
               CRM для салона красоты,<br><span class="mt-hero-accent">барбершопа и студии маникюра</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7, расписание мастеров, расчет зарплат и прозрачный учет материалов</p>
+            {sector_experiment("салона красоты")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -2467,7 +2477,7 @@ def build_beauty_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -2637,6 +2647,7 @@ def build_barbershop_page() -> str:
               Программа для барбершопа:<br><span class="mt-hero-accent">онлайн-запись и расписание кресел</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, журнал загрузки кресел по грейдам мастеров, напоминания без переплат за SMS, учёт косметики и сдельная зарплата барберов</p>
+            {sector_experiment("барбершопа")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -2949,7 +2960,7 @@ def build_barbershop_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -3119,6 +3130,7 @@ def build_nails_page() -> str:
               Программа для студии маникюра:<br><span class="mt-hero-accent">онлайн-запись и расписание столов</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, расписание столов и реклайнеров, комплекс «в 4 руки», напоминания за 0 ₽, учет гель-лаков и зарплата мастеров без рутины</p>
+            {sector_experiment("маникюрной студии")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -3430,7 +3442,7 @@ def build_nails_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -3600,6 +3612,7 @@ def build_massage_page() -> str:
               Программа для массажного салона:<br><span class="mt-hero-accent">онлайн-запись и расписание кабинетов</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, расписание кабинетов со свободными кушетками, учёт абонементов на курсы, автонапоминания за 0 ₽ и реактивация клиентов</p>
+            {sector_experiment("массажного кабинета")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -3911,7 +3924,7 @@ def build_massage_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -4081,6 +4094,7 @@ def build_brows_page() -> str:
               Программа для студии ресниц и бровей:<br><span class="mt-hero-accent">онлайн-запись и расписание кушеток</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, фиксация схем и изгибов в карточке гостя, напоминания за 0 ₽, памятки по уходу и сдельная зарплата мастеров</p>
+            {sector_experiment("бровиста")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -4392,7 +4406,7 @@ def build_brows_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -4562,6 +4576,7 @@ def build_epilation_page() -> str:
               Программа для студии эпиляции:<br><span class="mt-hero-accent">онлайн-запись и курсы процедур</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 в Telegram и WhatsApp, автоворонка курсов из 6–10 сеансов, напоминания и памятки до/после за 0 ₽, учет зон и сдельная зарплата мастеров</p>
+            {sector_experiment("студии эпиляции")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -4873,7 +4888,7 @@ def build_epilation_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -5020,6 +5035,7 @@ def build_tattoo_page() -> str:
               Программа для тату-студии:<br><span class="mt-hero-accent">онлайн-запись и бронь сеансов</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 с прикреплением эскизов, бронирование дневных сеансов с предоплатой через СБП, памятки по заживлению за 0 ₽, учет пигментов и картриджей, сдельная зарплата тату-мастеров</p>
+            {sector_experiment("тату-студии")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -5331,7 +5347,7 @@ def build_tattoo_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -5472,6 +5488,7 @@ def build_health_page() -> str:
               CRM для клиники,<br><span class="mt-hero-accent">студии массажа и частной практики</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7, расписание кабинетов, электронная карта пациента и сдельный расчет зарплат</p>
+            {sector_experiment("центра здоровья")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -5861,7 +5878,7 @@ def build_health_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -6030,6 +6047,7 @@ def build_spaces_page() -> str:
               CRM для аренды пространств,<br><span class="mt-hero-accent">коворкингов, площадок и залов</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет предоплат и защита от двойных броней</p>
+            {sector_experiment("аренды помещений")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -6440,7 +6458,7 @@ def build_spaces_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -6609,6 +6627,7 @@ def build_photostudios_page() -> str:
               CRM для фотостудий,<br><span class="mt-hero-accent">видеопавильонов и аренды залов</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет света и техники, напоминания арендаторам и защита от накладок</p>
+            {sector_experiment("фотостудии")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -6938,7 +6957,7 @@ def build_photostudios_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -7107,6 +7126,7 @@ def build_cleaning_page() -> str:
               CRM для клининга,<br><span class="mt-hero-accent">выездных бригад и химчистки</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись клиентов 24/7, интерактивное расписание выездов, калькулятор уборки по метражу, сдельный расчет зарплат клинеров и контроль заказов</p>
+            {sector_experiment("клининга")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -7468,7 +7488,7 @@ def build_cleaning_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -7638,6 +7658,7 @@ def build_psychologist_page() -> str:
               Онлайн-запись и CRM<br><span class="mt-hero-accent">для частной практики психолога</span>
             </h1>
             <p class="mt-hero-sub">Персональная страница записи 24/7, свободные слоты по 50 минут с буфером на отдых, формы приёма и профиль клиента с личными заметками</p>
+            {sector_experiment("психолога")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -7967,7 +7988,7 @@ def build_psychologist_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -8137,6 +8158,7 @@ def build_psychotherapist_page() -> str:
               Онлайн-запись и CRM<br><span class="mt-hero-accent">для частной практики психотерапевта</span>
             </h1>
             <p class="mt-hero-sub">Персональная страница записи 24/7, жесткий сеттинг 50+10 минут с буфером на заметки и отдых, курсовое ведение клиентов и автоматические напоминания без ручной переписки в мессенджерах</p>
+            {sector_experiment("психотерапевта")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -8458,7 +8480,7 @@ def build_psychotherapist_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -8628,6 +8650,7 @@ def build_stretching_page() -> str:
               Онлайн-запись и расписание<br><span class="mt-hero-accent">для студий растяжки и стретчинга</span>
             </h1>
             <p class="mt-hero-sub">Персональная страница записи 24/7, наглядное расписание залов и тренеров, учёт абонементов и напоминания ученикам без рутины в чатах</p>
+            {sector_experiment("студии растяжки")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -8957,7 +8980,7 @@ def build_stretching_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -9129,6 +9152,7 @@ def build_yoga_page() -> str:
               Онлайн-запись и расписание<br><span class="mt-hero-accent">для студий йоги и пилатеса</span>
             </h1>
             <p class="mt-hero-sub">Персональная страница записи 24/7, наглядное расписание залов и реформеров, учёт абонементов и напоминания ученикам без рутины в чатах</p>
+            {sector_experiment("студии йоги")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -9458,7 +9482,7 @@ def build_yoga_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -13480,6 +13504,7 @@ def build_education_page() -> str:
               CRM для учебных центров,<br><span class="mt-hero-accent">школ танцев и курсов</span>
             </h1>
             <p class="mt-hero-sub">Учет абонементов и посещаемости, онлайн-запись на пробные уроки, расписание преподавателей и залов</p>
+            {sector_experiment("учебного центра")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -13834,7 +13859,7 @@ def build_education_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -13981,6 +14006,7 @@ def build_dance_page() -> str:
               Программа для студии танцев:<br><span class="mt-hero-accent">онлайн-запись и абонементы</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 на пробные уроки в Telegram и WhatsApp, расписание залов с лимитом учеников, учет абонементов на 8–12 занятий, заморозка по болезни, сдельная зарплата хореографов</p>
+            {sector_experiment("студии танцев")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -14292,7 +14318,7 @@ def build_dance_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -14439,6 +14465,7 @@ def build_kids_center_page() -> str:
               Программа для детского центра:<br><span class="mt-hero-accent">онлайн-запись и учет абонементов</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-запись 24/7 по возрастным группам в Telegram и WhatsApp, учет справок о болезни и перерасчет абонементов, расписание кабинетов, автоуведомления родителям за 0 ₽, сдельная зарплата педагогов</p>
+            {sector_experiment("детского центра")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -14750,7 +14777,7 @@ def build_kids_center_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -14919,6 +14946,7 @@ def build_pets_page() -> str:
               CRM для груминг-салонов:<br><span class="mt-hero-accent">запись и расписание</span>
             </h1>
             <p class="mt-hero-sub">Учет питомцев по породам и весу, онлайн-запись 24/7, расписание столов и мастеров, расчет зарплат и напоминания о регулярном груминге</p>
+            {sector_experiment("зообизнеса")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -15250,7 +15278,7 @@ def build_pets_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -15419,6 +15447,7 @@ def build_repair_page() -> str:
               CRM для сервисного центра:<br><span class="mt-hero-accent">учет ремонтов и склад</span>
             </h1>
             <p class="mt-hero-sub">Учет заказ-нарядов от приемки до выдачи, склад запчастей, рабочие места инженеров, уведомления клиентов в мессенджер и прозрачный расчет сдельной зарплаты мастеров.</p>
+            {sector_experiment("сервисного центра")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -15750,7 +15779,7 @@ def build_repair_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -20962,6 +20991,7 @@ def build_trainers_page() -> str:
               Онлайн-запись и расписание<br><span class="mt-hero-accent">для персональных тренеров</span>
             </h1>
             <p class="mt-hero-sub">Персональная страница записи 24/7, учёт пакетов тренировок, замеры прогресса и напоминания подопечным без хаоса в мессенджерах</p>
+            {sector_experiment("тренера")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -21273,7 +21303,7 @@ def build_trainers_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -21444,6 +21474,7 @@ def build_martial_arts_page() -> str:
               Онлайн-запись и расписание<br><span class="mt-hero-accent">для клубов единоборств и бокса</span>
             </h1>
             <p class="mt-hero-sub">Персональная страница записи 24/7, сетка рингов и татами, учёт детских и взрослых групп, контроль абонементов и напоминания бойцам без рутины в чатах</p>
+            {sector_experiment("клуба единоборств")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -21755,7 +21786,7 @@ def build_martial_arts_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -21899,6 +21930,7 @@ def build_quests_page() -> str:
           <div class="sector-copy">
             <h1 class="mt-hero-title">Программа для квест-румов: <span class="mt-hero-accent">онлайн-бронирование сеансов и расписание</span></h1>
             <p class="mt-hero-sub">Интерактивная сетка сеансов 24/7, автоматический буфер 15–20 минут на сборку локации, доплата за участников, бронь лаунж-зоны и напоминания командам без звонков и путаницы.</p>
+            {sector_experiment("квест-рума")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
               <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_quests" target="_blank" rel="noopener">Подключить квест-рум</a>
@@ -22211,7 +22243,7 @@ def build_quests_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -22355,6 +22387,7 @@ def build_vr_arena_page() -> str:
           <div class="sector-copy">
             <h1 class="mt-hero-title">Программа для VR-арен и клубов: <span class="mt-hero-accent">онлайн-запись и управление сеансами</span></h1>
             <p class="mt-hero-sub">Интерактивное расписание сеансов 24/7, свободное перемещение Free-Roam, автоматический буфер 15 минут на дезинфекцию шлемов, пакеты дней рождения и напоминания гостям.</p>
+            {sector_experiment("VR-арены")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
               <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_vr_arena" target="_blank" rel="noopener">Подключить VR-арену</a>
@@ -22667,7 +22700,7 @@ def build_vr_arena_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -22811,6 +22844,7 @@ def build_karting_page() -> str:
           <div class="sector-copy">
             <h1 class="mt-hero-title">Программа для картинг-центров: <span class="mt-hero-accent">онлайн-запись и управление заездами</span></h1>
             <p class="mt-hero-sub">Интерактивная сетка заездов 24/7, учёт детских и взрослых картов, автоматический буфер на пит-лейне, бронь турниров Мини Гран-при и напоминания пилотам без очередей.</p>
+            {sector_experiment("картинга")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
               <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_karting" target="_blank" rel="noopener">Подключить автодром</a>
@@ -23123,7 +23157,7 @@ def build_karting_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -23267,6 +23301,7 @@ def build_anticafe_page() -> str:
           <div class="sector-copy">
             <h1 class="mt-hero-title">Программа для антикафе: <span class="mt-hero-accent">онлайн-бронирование комнат и таймер гостей</span></h1>
             <p class="mt-hero-sub">Интерактивная сетка VIP-комнат с PS5 и кинозалов 24/7, поминутный биллинг со стоп-чеком, автоматический буфер на уборку и проветривание, пакеты дней рождения и учёт настольных игр.</p>
+            {sector_experiment("антикафе")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
               <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_anticafe" target="_blank" rel="noopener">Подключить тайм-клуб</a>
@@ -23579,7 +23614,7 @@ def build_anticafe_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -23723,6 +23758,7 @@ def build_saunas_page() -> str:
           <div class="sector-copy">
             <h1 class="mt-hero-title">Программа для бань и саун: <span class="mt-hero-accent">онлайн-бронирование парных и санитарные часы</span></h1>
             <p class="mt-hero-sub">Интерактивная шахматка парных от 2 часов 24/7, автоматический буфер на уборку и просушку, учёт услуг банщика и веников, приём предоплаты онлайн и напоминания гостям.</p>
+            {sector_experiment("сауны")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
               <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_saunas" target="_blank" rel="noopener">Подключить банный комплекс</a>
@@ -24035,7 +24071,7 @@ def build_saunas_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -24179,6 +24215,7 @@ def build_glamping_page() -> str:
           <div class="sector-copy">
             <h1 class="mt-hero-title">Программа для глэмпингов и беседок: <span class="mt-hero-accent">онлайн-бронирование и шахматка</span></h1>
             <p class="mt-hero-sub">Интерактивная шахматка домиков и гриль-беседок 24/7, учёт залога за чистоту, допродажи чанов фурако и дров, автоматический буфер на клининг и онлайн-предоплата.</p>
+            {sector_experiment("глэмпинга")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
               <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_glamping" target="_blank" rel="noopener">Подключить глэмпинг</a>
@@ -24491,7 +24528,7 @@ def build_glamping_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -24660,6 +24697,7 @@ def build_furniture_cleaning_page() -> str:
               Программа для химчистки мебели: <span class="mt-hero-accent">калькулятор посадочных мест и выезд мастеров</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-расчёт стоимости чистки диванов и матрасов 24/7, маршруты мастеров с экстракторами по районам, фотофиксация пятен «до/после» и сдельная зарплата без рутины в чатах</p>
+            {sector_experiment("химчистки мебели")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -24971,7 +25009,7 @@ def build_furniture_cleaning_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -25114,6 +25152,7 @@ def build_window_cleaning_page() -> str:
           <div class="sector-copy">
             <h1 class="mt-hero-title">Программа для мойки окон и витрин: <span class="mt-hero-accent">калькулятор створок и выезд мастеров</span></h1>
             <p class="mt-hero-sub">Онлайн-расчёт мойки окон, балконов и витрин 24/7, маршрутизация мастеров по районам, чек-листы чистоты без разводов и сдельная зарплата без рутины.</p>
+            {sector_experiment("мойки окон")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
               <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_window_cleaning" target="_blank" rel="noopener">Подключить мойку окон</a>
@@ -25426,7 +25465,7 @@ def build_window_cleaning_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -25570,6 +25609,7 @@ def build_pest_control_page() -> str:
           <div class="sector-copy">
             <h1 class="mt-hero-title">Программа для дезинсекции и дезинфекции: <span class="mt-hero-accent">онлайн-запись и акты СанПиН</span></h1>
             <p class="mt-hero-sub">Конфиденциальный калькулятор обработки квартир и бизнеса 24/7, маршруты дезинфекторов с холодным туманом, электронные гарантийные талоны и учёт препаратов на складе.</p>
+            {sector_experiment("службы дезинсекции")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-cta" href="https://rutube.ru/video/cb37952e428c0c451b6dd013c7068593/" target="_blank" rel="noopener">Смотреть видео о Молнии ↗</a>
               <a class="mt-btn mt-btn-secondary" href="https://t.me/molniya_tex?start=sector_pest_control" target="_blank" rel="noopener">Подключить службу СЭС</a>
@@ -25882,7 +25922,7 @@ def build_pest_control_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -26029,6 +26069,7 @@ def build_videopavilion_page() -> str:
               Программа для видеостудий:<br><span class="mt-hero-accent">смены, циклорамы и свет</span>
             </h1>
             <p class="mt-hero-sub">Посменная сетка 4, 8 и 12 часов, бронь телесуфлера и света Aputure/Nanlite, звукоизоляция и авто-буфер на перекраску циклорамы</p>
+            {sector_experiment("видеостудии")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -26340,7 +26381,7 @@ def build_videopavilion_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -26487,6 +26528,7 @@ def build_recording_studio_page() -> str:
               Программа для студий звукозаписи:<br><span class="mt-hero-accent">почасовая бронь залов и звука</span>
             </h1>
             <p class="mt-hero-sub">Почасовая сетка тон-залов и вокальных комнат 24/7, выбор записи со звукорежиссером или сухой аренды, подкасты на 4 камеры и онлайн-предоплата</p>
+            {sector_experiment("студии звукозаписи")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -26798,7 +26840,7 @@ def build_recording_studio_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
@@ -26945,6 +26987,7 @@ def build_equipment_rental_page() -> str:
               CRM для кинорентала:<br><span class="mt-hero-accent">учёт оборудования, залоги и акты</span>
             </h1>
             <p class="mt-hero-sub">Суточная шахматка камер Sony FX3/RED, кинооптики и света, скоринг арендаторов, электронные акты приёма-передачи по штрихкодам и тариф Weekend</p>
+            {sector_experiment("проката техники")}
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить бесплатный доступ</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -27256,7 +27299,7 @@ def build_equipment_rental_page() -> str:
   </div>
 
   <script src="/script.js?v=lead-1"></script>
-  <script src="/economy.js?v=1"></script>
+  <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
 '''
