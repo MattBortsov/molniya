@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-experiment="direct-v1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Молния Тех — онлайн-запись 24/7 и CRM для бизнеса в сфере услуг</title>
-  <meta name="description" content="Принимайте записи 24/7, управляйте загрузкой и сокращайте ручную работу. Расписание, клиенты, этапы работ и расчёт зарплат в одной CRM. Поможем с подключением.">
+  <meta name="description" content="Принимайте записи 24/7 и рассчитайте экономию на CRM. Расписание, клиенты, этапы работ и расчёт зарплат в одной CRM. Поможем с подключением.">
   <meta name="yandex-verification" content="1296a7e97055c592">
   <link rel="canonical" href="https://molniya-tech.ru/">
   <link rel="alternate" type="application/rss+xml" title="Молния Тех — RSS" href="https://molniya-tech.ru/rss.xml">
@@ -19,13 +19,13 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://molniya-tech.ru/">
   <meta property="og:title" content="Молния Тех — онлайн-запись 24/7 и CRM для бизнеса в сфере услуг">
-  <meta property="og:description" content="Больше записей. Больше денег. Меньше ручной работы. Клиенты сами выбирают время, а вы видите загрузку, выручку и зарплаты в одной CRM.">
+  <meta property="og:description" content="Больше записей. Больше денег. Меньше расходов. Клиенты сами выбирают время, а вы видите загрузку, выручку и зарплаты в одной CRM.">
   <meta property="og:image" content="https://molniya-tech.ru/assets/img/schedule.jpg">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="811">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Молния Тех — онлайн-запись 24/7 и CRM для бизнеса в сфере услуг">
-  <meta name="twitter:description" content="Больше записей. Больше денег. Меньше ручной работы. Клиенты сами выбирают время, а вы видите загрузку, выручку и зарплаты в одной CRM.">
+  <meta name="twitter:description" content="Больше записей. Больше денег. Меньше расходов. Клиенты сами выбирают время, а вы видите загрузку, выручку и зарплаты в одной CRM.">
   <meta name="twitter:image" content="https://molniya-tech.ru/assets/img/schedule.jpg">
 
   <script type="application/ld+json">
@@ -70,7 +70,7 @@
         "name": "Молния Тех",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web, iOS, Android",
-        "description": "Больше записей. Больше денег. Меньше ручной работы. Клиенты сами выбирают время, а вы видите загрузку, выручку и зарплаты в одной CRM.",
+        "description": "Больше записей. Больше денег. Меньше расходов. Клиенты сами выбирают время, а вы видите загрузку, выручку и зарплаты в одной CRM.",
         "url": "https://molniya-tech.ru/",
         "author": {
           "@id": "https://molniya-tech.ru/#organization"
@@ -89,9 +89,11 @@
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=season-26-2">
 
+  <link rel="stylesheet" href="/economy.css?v=1">
   <!-- Yandex.Metrika counter -->
   <script src="metrika.js?v=20260708"></script>
   <noscript><div><img src="https://mc.yandex.ru/watch/110503215" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <script src="/experiment.js?v=1"></script>
 </head>
 <body>
 
@@ -316,16 +318,19 @@
           <h1 class="mt-hero-title">
             Больше записей.<br>
             <span class="mt-hero-accent">Больше денег.</span><br>
-            Меньше ручной работы.
+            <span class="offer-routine">Меньше ручной работы.</span><span class="offer-savings">Меньше расходов.</span>
           </h1>
 
           <div class="mt-hero-bottom">
             <div class="mt-hero-intro">
-              <p class="mt-hero-sub">Заполняйте свободные окна 24/7. Клиенты записываются через сайт и по ссылке из Яндекс Карт, 2ГИС и соцсетей. Молния напомнит о визите и покажет, сколько вы заработали.</p>
+              <p class="mt-hero-sub">Принимайте записи с карт, из соцсетей и с сайта 24/7. Клиентская база, расписание и расчёт зарплат — в одной CRM.<span id="hero-price"></span></p>
+              <div class="saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
                 14 дней бесплатно
               </a>
+              <a href="#savings">Рассчитать экономию ↓</a>
+              </div>
               <p class="mt-hero-support">Поможем перенести базу клиентов и настроить запись.</p>
             </div>
 
@@ -346,6 +351,43 @@
             </figure>
           </div>
         </div>
+
+      <section class="savings" id="savings" aria-labelledby="saving-title">
+        <div class="saving-input">
+          <p class="saving-eyebrow">Калькулятор экономии</p>
+          <h2 id="saving-title">Сколько можно <em>сэкономить на CRM?</em></h2>
+          <label for="crm-fee">Сколько вы платите за CRM в месяц?</label>
+          <div class="saving-field">
+            <input id="crm-fee" class="ym-disable-keys" inputmode="numeric" type="text" value="3 000" maxlength="12" autocomplete="off" aria-describedby="fee-note">
+            <span>₽ / мес.</span>
+          </div>
+          <div class="saving-presets" aria-label="Примеры стоимости">
+            <button type="button" data-fee="1500">1 500 ₽</button>
+            <button type="button" data-fee="3000">3 000 ₽</button>
+            <button type="button" data-fee="5000">5 000 ₽</button>
+            <button type="button" data-fee="10000">10 000 ₽</button>
+          </div>
+          <p id="fee-note">Если платите за год, разделите сумму на 12. Сравниваем только стоимость подписки.</p>
+        </div>
+        <div class="saving-result">
+          <div aria-live="polite" aria-atomic="true">
+            <p id="saving-label">Сравнение расходов</p>
+            <div class="saving-amount"><strong id="saving-rub">—</strong><span id="saving-percent" hidden></span></div>
+          </div>
+          <div id="saving-bars" hidden>
+            <p>Ваша CRM <b id="saving-current"></b></p>
+            <div class="saving-track"><i id="bar-current"></i></div>
+            <p>Молния <b id="saving-price"></b></p>
+            <div class="saving-track"><i id="bar-price"></i></div>
+          </div>
+          <p id="saving-note">Сравните стоимость подписки с годовым тарифом «Молнии».</p>
+          <div class="saving-actions">
+            <a class="mt-btn mt-btn-cta" href="/pricing?plan=12">Перейти на Молнию →</a>
+            <a href="#beta">Помогите с переездом</a>
+          </div>
+        </div>
+      </section>
+        <p class="saving-more"><a href="/economy">Как перейти с другой CRM и сократить расходы →</a></p>
 
         <div id="product-preview" class="mt-hero-col mt-hero-col--media">
           <div class="mt-hero-media-motion">
@@ -816,6 +858,7 @@
 
   </div>
 
-  <script src="script.js?v=season-26"></script>
+  <script src="script.js?v=lead-1"></script>
+  <script src="/economy.js?v=1"></script>
 </body>
 </html>

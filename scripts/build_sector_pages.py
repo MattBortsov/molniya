@@ -19584,7 +19584,7 @@ def sync_sitemap():
         "saunas", "glamping", "furniture-cleaning", "window-cleaning", "pest-control",
         "barbershop", "nails", "brows", "epilation", "detailing", "tire-service", "dance", "tattoo", "kids-center", "massage", "stretching", "yoga", "trainers", "martial-arts", "psychologist", "psychotherapist",
     ]
-    for slug in subniche_slugs:
+    for slug in [*subniche_slugs, "economy"]:
         loc = f"https://molniya-tech.ru/{slug}"
         if loc not in content:
             url_entry = f"  <url>\n    <loc>{loc}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n"

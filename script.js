@@ -796,6 +796,7 @@ function initLeadForm() {
         }
 
         form.reset();
+        try { window.ym?.(110503215, 'reachGoal', 'lead_success'); } catch (_) {}
         status.dataset.state = 'success';
         if (form.closest('.mt-connect')) {
           status.textContent = 'Спасибо! Заявка отправлена. Мы свяжемся с вами.';

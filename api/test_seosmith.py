@@ -85,6 +85,7 @@ class SeoSmithWebhookTests(unittest.TestCase):
         self.assertIn("/blog/first-post", self.get("/blog"))
         sitemap = self.get("/sitemap.xml")
         self.assertIn("/blog/first-post", sitemap)
+        self.assertIn("/economy", sitemap)
         self.assertIn("/calendar", sitemap)
         self.assertIn("/inn", sitemap)
         self.assertIn("/margin", sitemap)
