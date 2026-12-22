@@ -37,6 +37,8 @@ def deliver(path,event):
              f"Имя: {contact.get('name','')}\nТелефон: {contact.get('phone','')}\nEmail: {contact.get('email','')}")
     if payer.get("inn"):
         message+=f"\nПлательщик: {payer.get('name','')}\nИНН: {payer['inn']}"
+    if payer.get("source") == "manual":
+        message += "\nРеквизиты введены вручную. Сверьте их перед подключением."
     if event["event"]=="invoice_issued":
         message+="\nПроверьте поступление по счёту в Т-Бизнесе перед подключением."
     elif event["event"]=="payment_confirmed":

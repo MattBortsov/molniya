@@ -27,7 +27,7 @@ def check_inn(inn):
         valid=check([2,4,10,3,5,9,4,6,8],9)
     else:
         valid=check([7,2,4,10,3,5,9,4,6,8],10) and check([3,7,2,4,10,3,5,9,4,6,8],11)
-    if not valid:
+    if not valid or not inn.strip("0"):
         raise Error(400,"Проверьте контрольные цифры ИНН")
     return inn
 
@@ -52,8 +52,30 @@ def lookup(inn):
     name=row.get("n") or row.get("c")
     kpp=row.get("p") if expected=="ul" else None
     if not name or (expected=="ul" and not re.fullmatch(r"\d{9}",kpp or "")):
-        raise Error(422,"Недостаточно реквизитов. Свяжитесь с менеджером")
+        raise Error(422,"В реестре недостаточно реквизитов", "incomplete_payer")
     return {"kind":"company" if expected=="ul" else "ip","inn":inn,"name":name,"kpp":kpp}
+
+def manual_payer(data):
+    """Customer-supplied details never issue a verified payer reference."""
+    inn = check_inn(data.get("inn"))
+    company = len(inn) == 10
+    fields = ("group", "inn", "source", "name")
+    check_keys(data, fields + ("kpp",) if company else fields)
+    name = data["name"]
+    if (not isinstance(name, str) or not 2 <= len(name.strip()) <= 128
+            or not name.isprintable() or not any(c.isalpha() for c in name)):
+        raise Error(400, "Укажите наименование организации" if company else "Укажите ФИО предпринимателя")
+    name = " ".join(name.split())
+    if not company:
+        name = re.sub(r"^ИП\s+", "", name, flags=re.I)
+        if len(name.split()) < 2 or len(name) > 125:
+            raise Error(400, "Укажите фамилию и имя предпринимателя")
+        name = "ИП " + name
+    kpp = data.get("kpp")
+    if company and (not isinstance(kpp, str) or not re.fullmatch(r"[0-9]{4}[0-9A-Z]{2}[0-9]{3}", kpp) or kpp == "000000000"):
+        raise Error(400, "Проверьте КПП организации")
+    return {"source":"manual", "kind":"company" if company else "ip", "inn":inn, "name":name, "kpp":kpp}
+
 
 def payer(path, session, inn):
     details=lookup(inn)
@@ -118,6 +140,8 @@ def create(path, session, data, key, validate_contact, documents):
         if data["payer"].get("group")=="person":
             check_keys(data["payer"],("group",))
             details={"kind":"person","name":contact["name"]}
+        elif data["payer"].get("group") == "business" and data["payer"].get("source") == "manual":
+            details = manual_payer(data["payer"])
         else:
             check_keys(data["payer"],("group","inn","payer_ref"))
             if data["payer"]["group"]!="business":

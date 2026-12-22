@@ -186,3 +186,39 @@ class CheckoutTests(unittest.TestCase):
         self.assertIn("M-000001",message)
         self.assertIn("Т-Бизнесе",message)
         self.assertNotIn("/staff",message)
+
+    def test_manual_business_payers(self):
+        cases = [
+            ({"inn":"7806637461", "name":"ООО «Пример»", "kpp":"780601001"}, "company", "ООО «Пример»"),
+            ({"inn":"001234567887", "name":"Иванов Иван"}, "ip", "ИП Иванов Иван"),
+        ]
+        for fields, kind, name in cases:
+            for method in ("invoice", "card"):
+                payer = dict(fields, group="business", source="manual")
+                with self.subTest(kind=kind, method=method), patch.object(service, "lookup", side_effect=AssertionError):
+                    data = self.data(method, payer=payer)
+                    ref = self.create(data, kind+method)["ref"]
+                    self.assertEqual(self.create(data, kind+method)["ref"], ref)
+                    with store.connect(self.db) as db:
+                        row = service.order_for(db, ref, "s")
+                        details = json.loads(row["payer"])
+                        self.assertEqual(details, {"source":"manual", "kind":kind, "inn":fields["inn"],
+                                                   "name":name, "kpp":fields.get("kpp")})
+                        self.assertEqual(db.execute("SELECT count(*) FROM payers").fetchone()[0], 0)
+                    if method == "invoice":
+                        service.start_payment(self.db, "s", ref)
+                        self.assertTrue(service.snapshot(self.db, ref, "s")["invoice_ready"])
+                    else:
+                        receipt = service.card_receipt(row, "Доступ")
+                        self.assertEqual(receipt["Customer"], name)
+                        self.assertEqual(receipt["CustomerInn"], fields["inn"])
+
+    def test_invalid_manual_details(self):
+        payer = dict(group="business", source="manual", inn="7806637461", name="ООО Тест", kpp="780601001")
+        for override in ({"inn":"7806637462"}, {"inn":"0000000000"}, {"name":" "}, {"name":"Тест\nПодмена"},
+                         {"name":123}, {"kpp":None}, {"kpp":"123"}, {"payer_ref":"fake"}, {"kind":"ip"},
+                         {"inn":"001234567887"}, {"source":"verified"}):
+            with self.subTest(override=override), self.assertRaises(service.Error):
+                self.create(self.data("card", payer=dict(payer, **override)))
+        with self.assertRaises(service.Error):
+            self.create(self.data("invoice", payer=dict(group="business", source="manual", inn="001234567887", name="Иван")))

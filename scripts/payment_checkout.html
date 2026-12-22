@@ -31,6 +31,12 @@
 <label class="mt-lead-field" for="inn">ИНН организации или ИП
 <input id="inn" inputmode="numeric" autocomplete="off" placeholder="10 или 12 цифр" maxlength="12" aria-describedby="lookup"></label>
 <div id="lookup" role="status" aria-live="polite" hidden><strong id="found"></strong><span id="reg"></span></div>
+<div id="manualFields" class="fields" hidden>
+<label class="mt-lead-field wide"><span id="payerNameLabel">Наименование организации</span>
+<input id="payerName" required minlength="2" maxlength="128" autocomplete="off" disabled></label>
+<label id="kppField" class="mt-lead-field wide">КПП
+<input id="payerKpp" required maxlength="9" pattern="[0-9]{4}[0-9A-Z]{2}[0-9]{3}" title="Введите КПП из 9 знаков" placeholder="9 знаков" autocomplete="off" disabled></label>
+</div>
 <button id="retryInn" type="button" class="quiet" hidden>Повторить проверку</button>
 </div>
 </div>

@@ -9,7 +9,7 @@
     const response = await fetch(api + route, {method:"POST", headers, body:JSON.stringify(data), cache:"no-store", signal});
     if (!response.ok) {
       const error = await response.json().catch(() => ({}));
-      const failure = new Error(error.message || "Сервис временно недоступен. Попробуйте позже."); failure.status=response.status; throw failure;
+      const failure = new Error(error.message || "Сервис временно недоступен. Попробуйте позже."); failure.status=response.status; failure.code=error.code; throw failure;
     }
     return route === "/invoice" ? response.blob() : response.json();
   }
@@ -64,48 +64,85 @@
       $("dock-term").textContent = total + " месяцев";
       $("pricing-recap").textContent = total + " месяцев за " + rubles(plan.amount_kopecks);
       $("go").disabled = locked || (!second ? !Object.values(allowed).some(Boolean) :
-        !allowed[method] || (isBusiness() && !payerRef));
+        !allowed[method] || (isBusiness() && !payerRef && !manual));
       $("dock-go").disabled = $("end-go").disabled = $("go").disabled;
       updateDock();
     }
-    let payerRequest;
-    const connectionHint = "Проверьте подключение к интернету. Если используете VPN, попробуйте временно отключить его.";
+    let payerRequest, manualTimer, manual = false;
     function clearPayer() {
+      sequence++;
       payerRequest?.abort();
-      sequence++; clearTimeout(timer); payerRef = null; payerInn = "";
+      clearTimeout(timer);
+      clearTimeout(manualTimer);
+      payerRef = null;
+      payerInn = "";
+      manual = false;
+      $("manualFields").hidden = true;
+      $("payerName").disabled = $("payerKpp").disabled = true;
+      $("payerName").value = $("payerKpp").value = "";
       $("found").textContent = ""; $("reg").textContent = ""; $("lookup").hidden = true; $("retryInn").hidden = true;
     }
-    async function lookup() {
+    function scheduleLookup(delay = 0) {
       clearPayer();
+      error();
+      render();
       const inn = $("inn").value.trim();
-      if (!isBusiness() || !/^\d{10}(?:\d{2})?$/.test(inn)) { render(); return; }
+      if (!isBusiness() || !/^\d{10}(?:\d{2})?$/.test(inn)) return;
       const serial = sequence;
-      $("lookup").hidden = false; $("reg").textContent = "Проверяем ИНН…"; render();
+      payerInn = inn;
+      manualTimer = setTimeout(() => showManualFields(serial), 5000);
+      timer = setTimeout(() => lookup(inn, serial), delay);
+    }
+    async function lookup(inn, serial) {
+      $("lookup").hidden = false;
+      $("reg").textContent = "Проверяем ИНН…";
       const controller = new AbortController();
       payerRequest = controller;
-      const slow = setTimeout(() => {
-        if (serial !== sequence) return;
-        $("reg").textContent = "Проверка ИНН ещё идёт. " + connectionHint;
-        $("retryInn").hidden = false;
-      }, 5000);
-      const timeout = setTimeout(() => controller.abort(), 15000);
       try {
         const result = await request("/payer", {inn}, undefined, controller.signal);
         if (serial !== sequence || $("inn").value.trim() !== inn || !isBusiness()) return;
+        if (!result.payer_ref || result.inn !== inn) throw new Error();
+        clearTimeout(manualTimer);
         $("retryInn").hidden = true;
-        payerRef = result.payer_ref; payerInn = inn;
+        payerRef = result.payer_ref;
         $("found").textContent = result.name;
         $("reg").textContent = result.kpp ? "КПП " + result.kpp : "Индивидуальный предприниматель";
       } catch (err) {
         if (serial !== sequence) return;
-        $("reg").textContent = err.status ? err.message : "Не удалось проверить ИНН. " + connectionHint;
+        if (err.status >= 400 && err.status < 500 && ![408,429].includes(err.status) && err.code !== "incomplete_payer") {
+          clearTimeout(manualTimer);
+        }
+        $("reg").textContent = err.status ? err.message : "Не удалось получить ответ. Проверьте подключение к сайту.";
         $("retryInn").hidden = false;
       } finally {
-        clearTimeout(slow);
-        clearTimeout(timeout);
         if (payerRequest === controller) payerRequest = null;
       }
       render();
+    }
+    function showManualFields(serial) {
+      if (serial !== sequence || payerRef || !isBusiness() || payerInn !== $("inn").value.trim()) return;
+      sequence++;
+      payerRequest?.abort();
+      manual = true;
+      const company = payerInn.length === 10;
+      $("lookup").hidden = $("retryInn").hidden = false;
+      $("manualFields").hidden = $("payerName").disabled = false;
+      $("kppField").hidden = $("payerKpp").disabled = !company;
+      $("payerNameLabel").textContent = company ? "Наименование организации" : "ФИО предпринимателя";
+      $("payerName").placeholder = company ? "ООО «Название»" : "Иванов Иван Иванович";
+      $("reg").textContent = company
+        ? "Не удалось автоматически найти организацию. Проверьте ИНН. Если он верный, укажите название и КПП."
+        : "Не удалось автоматически найти ИП. Проверьте ИНН. Если он верный, укажите ФИО предпринимателя.";
+      render();
+    }
+    function payerData() {
+      if (!isBusiness()) return {group:"person"};
+      const payer = {group:"business", inn:payerInn};
+      if (!manual) return {...payer, payer_ref:payerRef};
+      payer.source = "manual";
+      payer.name = $("payerName").value.trim();
+      if (payerInn.length === 10) payer.kpp = $("payerKpp").value;
+      return payer;
     }
     function step(details, push = true) {
       second = details; $("pricing").hidden = details; $("details").hidden = !details;
@@ -151,8 +188,8 @@
     });
     window.addEventListener("popstate", () => step(location.hash === "#details", false));
     $("back").onclick = () => step(false);
-    $("inn").oninput = () => { clearPayer(); render(); timer = setTimeout(lookup,400); };
-    $("retryInn").onclick = lookup;
+    $("inn").oninput = () => scheduleLookup(400);
+    $("retryInn").onclick = () => scheduleLookup();
     document.querySelectorAll('input[name="term"],input[name="payer"],input[name="method"]').forEach(el => {
       el.onchange = () => {
         if (el.checked && (el.name === "term" || el.name === "method")) {
@@ -163,14 +200,15 @@
     $("go").onclick = async () => {
       if (!second) { goal("pricing_checkout", {term:selected("term"), payer:selected("payer")}); step(true); return; }
       if (locked) return;
-      for (const id of ["name","phone","email","terms","privacy"]) {
+      if (isBusiness() && payerInn !== $("inn").value.trim()) { scheduleLookup(); return; }
+      for (const id of ["name","phone","email","payerName","payerKpp","terms","privacy"]) {
         if (!$(id).reportValidity()) { $(id).focus(); return; }
       }
-      if (isBusiness() && (!payerRef || payerInn !== $("inn").value.trim())) return;
+      if (isBusiness() && !payerRef && !manual) return;
       locked = true; error(); render();
       const data = {plan_id:"molniya_"+selected("term"),catalog_version:catalog.catalog_version,method:selected("method"),
         contact:{name:$("name").value,phone:$("phone").value,email:$("email").value},
-        payer:isBusiness()?{group:"business",inn:payerInn,payer_ref:payerRef}:{group:"person"},
+        payer:payerData(),
         terms_version:catalog.terms_version,privacy_version:catalog.privacy_version,terms_accepted:true,privacy_accepted:true};
       try {
         let key = sessionStorage.getItem(keyKey);
