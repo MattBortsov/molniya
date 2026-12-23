@@ -12,7 +12,7 @@ def render(nav_html, footer_html):
     faq=[
         ("Когда начнётся срок подписки?", "С даты подключения. После подтверждения оплаты менеджер свяжется с вами и согласует подключение."),
         ("Можно ли платить помесячно?", "Подписка оплачивается одним платежом за весь срок. Стоимость месяца указана для сравнения двух вариантов."),
-        ("Как получить три месяца в подарок?", "В декабре 2026 года можно выбрать год за 14 000 ₽ и получить 15 месяцев доступа. За 28 000 ₽ вы получите 24 оплаченных месяца и ещё 3 в подарок. Всего 27 месяцев."),
+        ("Как получить три месяца в подарок?", "За 28 000 ₽ вы получите 24 оплаченных месяца и ещё 3 в подарок. До 31 декабря 2026 года включительно такой же бонус действует при покупке года за 14 000 ₽. Доступный срок отображается при оформлении."),
         ("Как получить счёт для ИП или организации?", "Выберите «Как юридическое лицо» и срок подписки. Перейдите к оформлению, укажите ИНН и контакты, выберите оплату по счёту и скачайте PDF."),
         ("Будут ли автоматические списания?", "Нет. Подключение оплачивается один раз. Продлить доступ можно отдельно."),
         ("Можно ли сначала попробовать CRM?", "Да, тестовый доступ предоставляется на 14 дней бесплатно."),
@@ -41,7 +41,7 @@ def render(nav_html, footer_html):
 <title>{title}</title><meta name="description" content="{description}"><link rel="canonical" href="https://molniya-tech.ru/pricing">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:type" content="website"><meta property="og:url" content="https://molniya-tech.ru/pricing"><meta property="og:image" content="https://molniya-tech.ru/assets/img/schedule.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{description}">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/styles.css?v=footer-1"><link rel="stylesheet" href="/payments.css?v=manual-1">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/styles.css?v=seo-27"><link rel="stylesheet" href="/payments.css?v=manual-1">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script></head><body><div class="mt-page"><div class="mt-content">{nav_html}
 {checkout}
 <section class="mt-payment pricing-faq" id="pricing-faq" aria-label="Вопросы и ответы"><h2>Вопросы об оплате и подключении</h2><div>{faq_html}</div></section>

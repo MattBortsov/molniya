@@ -291,6 +291,9 @@ def render_footer_nav_html() -> str:
               <a class="mt-footer-link" href="/tools/salary">Калькулятор зарплат</a>
               <a class="mt-footer-link" href="/tools/acquiring">Калькулятор эквайринга</a>
               <a class="mt-footer-link" href="/tools/inn">Проверка по ИНН</a>
+              <a class="mt-footer-link" href="/tools/calendar">Производственный календарь</a>
+              <a class="mt-footer-link" href="/tools/shifts">График смен</a>
+              <a class="mt-footer-link" href="/tools/margin">Калькулятор прибыли</a>
             </div>
             <div class="mt-footer-nav-group">
               <h3>Контакты</h3>
@@ -380,15 +383,14 @@ def _render_showcase_footer(
               <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
             </div>
             <p class="mt-footer-sub">Молния Тех — разработчик CRM для сферы услуг. В Молнии можно вести запись клиентов, управлять расписанием и рассчитывать зарплаты.</p>
-            <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
-            <a class="mt-footer-link" href="/requisites">Реквизиты</a>
+            <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург <a class="mt-footer-meta-link" href="/requisites">Подробные реквизиты</a></p>
           </div>
 {footer_nav_html}
         </div>
         <div class="mt-footer-bottom">
           <p class="mt-footer-copy">© 2026 ООО «МОЛНИЯ ТЕХ»</p>
-          <a class="mt-footer-link" href="/privacy">Конфиденциальность</a>
-          <a class="mt-footer-link" href="/terms">Пользовательское соглашение</a>
+          <a class="mt-footer-meta-link" href="/privacy">Конфиденциальность</a>
+          <a class="mt-footer-meta-link" href="/terms">Пользовательское соглашение</a>
         </div>
       </footer>'''
 
@@ -479,6 +481,23 @@ def booking_sections() -> str:
     return home[start:home.index('      <!-- PRODUCT OVERVIEW -->', start)].rstrip()
 
 
+def crm_subscription_offers() -> list[dict[str, Any]]:
+    """Published CRM prices and the explicitly named free trial."""
+    import sys
+    sys.path.insert(0, str(ROOT_DIR))
+    from api.payments.catalog import PLANS
+    offers = [
+        {"@type": "Offer", "name": "14 дней тестового доступа", "price": "0",
+         "priceCurrency": "RUB", "url": "https://molniya-tech.ru/start"},
+    ]
+    for plan_id, name in (("molniya_12", "Годовая подписка"), ("molniya_24", "Подписка на два года")):
+        offers.append({
+            "@type": "Offer", "name": name, "price": str(PLANS[plan_id].amount // 100),
+            "priceCurrency": "RUB", "url": "https://molniya-tech.ru/pricing",
+        })
+    return offers
+
+
 def build_auto_page() -> str:
     """Builds the complete auto landing page matching the exact design system."""
     nav_html = render_nav_html(active_item="auto", asset_prefix="")
@@ -531,11 +550,7 @@ def build_auto_page() -> str:
             "name": "Молния — CRM для детейлинга, автомойки и шиномонтажа",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB"
-            },
+            "offers": crm_subscription_offers(),
             "description": description,
             "url": canonical
         },
@@ -618,7 +633,7 @@ def build_auto_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -962,6 +977,8 @@ def build_auto_page() -> str:
         <p class="mt-section-sub"><a href="/pricing">Посмотреть тарифы CRM «Молния» для автобизнеса</a> и выбрать срок доступа.</p>
       </section>
 
+
+      <section class="mt-section mt-related" aria-label="Решения для смежных сфер"><h2>Решения для смежных сфер</h2><ul><li><a href="/detailing">CRM для детейлинга →</a></li><li><a href="/tire-service">CRM для шиномонтажа →</a></li></ul></section>
 {footer_html}
 
     </div>
@@ -984,7 +1001,7 @@ def build_auto_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -997,7 +1014,7 @@ def build_detailing_page() -> str:
     nav_html = render_nav_html(active_item="auto", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="detailing")
 
-    title = "CRM для детейлинга: программа для детейлинг-центра, студии автоухода и оклейки"
+    title = "CRM для детейлинга — запись, услуги и заказ-наряды"
     description = (
         "Программа для детейлинг-центров и студий оклейки: онлайн-запись 24/7, акт осмотра кузова с фото дефектов "
         "ЛКП со смартфона, расчет сметы, склад автохимии и пленок."
@@ -1047,11 +1064,7 @@ def build_detailing_page() -> str:
             "name": "Молния — CRM для детейлинга и студий оклейки",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-            },
+            "offers": crm_subscription_offers(),
         },
         {
             "@context": "https://schema.org",
@@ -1103,7 +1116,7 @@ def build_detailing_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -1443,7 +1456,7 @@ def build_detailing_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -1456,11 +1469,8 @@ def build_tire_service_page() -> str:
     nav_html = render_nav_html(active_item="auto", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="tire-service")
 
-    title = "Программа для шиномонтажа: CRM, онлайн-запись и хранение шин"
-    description = (
-        "CRM и онлайн-запись для шиномонтажа: расписание постов без живых очередей 24/7, прайс по радиусу колёс R13–R22 "
-        "и RunFlat, сезонное хранение шин по ячейкам, фотофиксация дисков и сдельная зарплата мастеров."
-    )
+    title = "CRM для шиномонтажа — запись и хранение шин"
+    description = "CRM для шиномонтажа и сезонного хранения шин. Онлайн-запись, расписание боксов, учёт заказов, клиентов и работы мастеров."
     canonical = "https://molniya-tech.ru/tire-service"
 
     faqs = [
@@ -1517,12 +1527,7 @@ def build_tire_service_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный доступ для настройки записи постов шиномонтажа и хранения шин",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -1584,7 +1589,7 @@ def build_tire_service_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -1921,7 +1926,7 @@ def build_tire_service_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -1981,11 +1986,7 @@ def build_beauty_page() -> str:
             "name": "Молния — CRM для салона красоты",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB"
-            },
+            "offers": crm_subscription_offers(),
             "description": description,
             "url": canonical
         },
@@ -2068,7 +2069,7 @@ def build_beauty_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -2451,6 +2452,8 @@ def build_beauty_page() -> str:
         <p class="mt-section-sub"><a href="/pricing">Посмотреть тарифы CRM «Молния» для салона красоты</a> и выбрать срок доступа.</p>
       </section>
 
+
+      <section class="mt-section mt-related" aria-label="Решения для смежных сфер"><h2>Решения для смежных сфер</h2><ul><li><a href="/barbershop">CRM для барбершопов →</a></li><li><a href="/nails">CRM для маникюрных студий →</a></li><li><a href="/brows">CRM для бровистов →</a></li><li><a href="/epilation">CRM для эпиляции →</a></li><li><a href="/tattoo">CRM для тату-студий →</a></li></ul></section>
 {footer_html}
 
     </div>
@@ -2473,7 +2476,7 @@ def build_beauty_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -2547,12 +2550,7 @@ def build_barbershop_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания кресел барбершопа",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -2615,7 +2613,7 @@ def build_barbershop_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -2956,7 +2954,7 @@ def build_barbershop_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -3030,12 +3028,7 @@ def build_nails_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания студии маникюра",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -3098,7 +3091,7 @@ def build_nails_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -3438,7 +3431,7 @@ def build_nails_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -3512,12 +3505,7 @@ def build_massage_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания кабинетов массажа",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -3580,7 +3568,7 @@ def build_massage_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -3920,7 +3908,7 @@ def build_massage_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -3994,12 +3982,7 @@ def build_brows_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания студии ресниц и бровей",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -4062,7 +4045,7 @@ def build_brows_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -4402,7 +4385,7 @@ def build_brows_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -4415,7 +4398,7 @@ def build_epilation_page() -> str:
     nav_html = render_nav_html(active_item="beauty", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="epilation")
 
-    title = "CRM для студии эпиляции: программа и онлайн-запись на лазер и депиляцию"
+    title = "CRM для студии эпиляции — онлайн-запись клиентов"
     description = (
         "Программа для студии эпиляции и депиляции: онлайн-запись 24/7, автоворонка курса из 6–10 сеансов, "
         "памятки до/после за 0 ₽, учет зон и абонементов."
@@ -4476,12 +4459,7 @@ def build_epilation_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания студии эпиляции",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -4544,7 +4522,7 @@ def build_epilation_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -4884,7 +4862,7 @@ def build_epilation_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -4947,11 +4925,7 @@ def build_tattoo_page() -> str:
             "name": "Молния — CRM для тату-студий и мастеров перманента",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-            },
+            "offers": crm_subscription_offers(),
         },
         {
             "@context": "https://schema.org",
@@ -5003,7 +4977,7 @@ def build_tattoo_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -5343,7 +5317,7 @@ def build_tattoo_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -5356,12 +5330,8 @@ def build_health_page() -> str:
     nav_html = render_nav_html(active_item="health", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="health")
 
-    title = "CRM для клиники, студии массажа и стоматологии — программа учета пациентов и онлайн-записи Молния"
-    description = (
-        "Программа и CRM для медицинских центров, студий массажа, клиник и частных кабинетов: "
-        "онлайн-запись пациентов 24/7, расписание кабинетов и врачей, электронная карта пациента, "
-        "расчёт сдельной зарплаты и учет расходников."
-    )
+    title = "CRM для клиники — онлайн-запись и учёт пациентов"
+    description = "CRM для клиник и медицинских кабинетов. Онлайн-запись пациентов, расписание специалистов, уведомления, клиентская база и учёт работы команды."
     canonical = "https://molniya-tech.ru/health"
 
     json_ld = {
@@ -5372,12 +5342,7 @@ def build_health_page() -> str:
         "operatingSystem": "Web, iOS, Android, macOS, Windows",
         "url": canonical,
         "description": description,
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "RUB",
-            "description": "Бесплатный демо-доступ и перенос базы пациентов"
-        },
+        "offers": crm_subscription_offers(),
         "publisher": {
             "@type": "Organization",
             "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -5456,7 +5421,7 @@ def build_health_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -5852,6 +5817,8 @@ def build_health_page() -> str:
         </div>
       </section>
 
+
+      <section class="mt-section mt-related" aria-label="Решения для смежных сфер"><h2>Решения для смежных сфер</h2><ul><li><a href="/massage">CRM для массажа →</a></li><li><a href="/psychologist">Онлайн-запись психологов →</a></li><li><a href="/psychotherapist">Запись психотерапевтов →</a></li></ul></section>
 {footer_html}
 
     </div>
@@ -5874,7 +5841,7 @@ def build_health_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -5887,11 +5854,8 @@ def build_spaces_page() -> str:
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="spaces")
 
-    title = "CRM для аренды пространств, коворкингов и залов — онлайн-бронирование и расписание Молния"
-    description = (
-        "Программа и CRM для аренды пространств, коворкингов, спортивных площадок, лофтов и фотостудий: "
-        "онлайн-бронирование 24/7, интерактивная шахматка залов, учет предоплат и депозитов без овербукинга."
-    )
+    title = "CRM для аренды пространств — бронирование и расписание"
+    description = "CRM для аренды залов и пространств. Онлайн-бронирование, календарь занятости, напоминания и учёт клиентов. Попробуйте Молнию бесплатно."
     canonical = "https://molniya-tech.ru/spaces"
 
     faqs = [
@@ -5947,12 +5911,7 @@ def build_spaces_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания площадок",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -6015,7 +5974,7 @@ def build_spaces_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -6432,6 +6391,8 @@ def build_spaces_page() -> str:
         </div>
       </section>
 
+
+      <section class="mt-section mt-related" aria-label="Решения для смежных сфер"><h2>Решения для смежных сфер</h2><ul><li><a href="/quests">CRM для квестов →</a></li><li><a href="/vr-arena">CRM для VR-арен →</a></li><li><a href="/karting">CRM для картинга →</a></li><li><a href="/anticafe">CRM для антикафе →</a></li><li><a href="/saunas">CRM для саун →</a></li><li><a href="/glamping">CRM для глэмпингов →</a></li></ul></section>
 {footer_html}
 
     </div>
@@ -6454,7 +6415,7 @@ def build_spaces_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -6467,11 +6428,8 @@ def build_photostudios_page() -> str:
     nav_html = render_nav_html(active_item="photostudios", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="photostudios")
 
-    title = "CRM для фотостудий и видеопавильонов — онлайн-бронирование залов и расписание Молния"
-    description = (
-        "Программа и CRM для фотостудий, циклорам, видеопавильонов и аренды оборудования: "
-        "онлайн-бронирование 24/7, шахматка залов, учет света и предоплат без овербукинга."
-    )
+    title = "CRM для фотостудий — бронирование залов и расписание"
+    description = "CRM для аренды фотозалов. Онлайн-бронирование по часам, расписание залов, учёт услуг, клиентов и оплаты в одной системе."
     canonical = "https://molniya-tech.ru/photostudios"
 
     faqs = [
@@ -6527,12 +6485,7 @@ def build_photostudios_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания студии",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -6595,7 +6548,7 @@ def build_photostudios_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -6621,7 +6574,7 @@ def build_photostudios_page() -> str:
         <div class="mt-hero-lead sector-lead">
           <div class="sector-copy">
             <h1 class="mt-hero-title">
-              CRM для фотостудий,<br><span class="mt-hero-accent">видеопавильонов и аренды залов</span>
+              CRM для фотостудий<br><span class="mt-hero-accent">и аренды фотозалов</span>
             </h1>
             <p class="mt-hero-sub">Онлайн-бронирование 24/7, интерактивная шахматка залов, учет света и техники, напоминания арендаторам и защита от накладок</p>
             {sector_experiment("фотостудии")}
@@ -6931,6 +6884,8 @@ def build_photostudios_page() -> str:
         </div>
       </section>
 
+
+      <section class="mt-section mt-related" aria-label="Решения для смежных сфер"><h2>Решения для смежных сфер</h2><ul><li><a href="/videopavilion">CRM для видеопавильонов →</a></li><li><a href="/recording-studio">CRM для звукозаписи →</a></li><li><a href="/equipment-rental">CRM для аренды техники →</a></li></ul></section>
 {footer_html}
 
     </div>
@@ -6953,7 +6908,7 @@ def build_photostudios_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -6966,7 +6921,7 @@ def build_cleaning_page() -> str:
     nav_html = render_nav_html(active_item="cleaning", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="cleaning")
 
-    title = "CRM для клининга и выездных бригад — программа учета уборок и онлайн-запись Молния"
+    title = "CRM для клининга — учёт уборок и онлайн-запись"
     description = (
         "Программа и CRM для клининговых компаний, выездных бригад, уборки квартир и химчистки: "
         "онлайн-запись 24/7, расписание клинеров, калькулятор метража и сдельная зарплата."
@@ -7026,12 +6981,7 @@ def build_cleaning_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка калькулятора клининга",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -7094,7 +7044,7 @@ def build_cleaning_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -7462,6 +7412,8 @@ def build_cleaning_page() -> str:
         </div>
       </section>
 
+
+      <section class="mt-section mt-related" aria-label="Решения для смежных сфер"><h2>Решения для смежных сфер</h2><ul><li><a href="/furniture-cleaning">Химчистка мебели →</a></li><li><a href="/window-cleaning">Мойка окон →</a></li><li><a href="/pest-control">Дезинсекция и дезинфекция →</a></li></ul></section>
 {footer_html}
 
     </div>
@@ -7484,7 +7436,7 @@ def build_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -7497,11 +7449,8 @@ def build_psychologist_page() -> str:
     nav_html = render_nav_html(active_item="health", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="psychologist")
 
-    title = "Подключить онлайн-запись для психолога — CRM и расписание"
-    description = (
-        "Программа и онлайн-запись для частнопрактикующих психологов и психотерапевтов: "
-        "персональная страница 24/7, слоты по 50 минут с буфером на отдых, формы приёма и профиль клиента с личными заметками."
-    )
+    title = "Онлайн-запись для психолога — CRM и расписание"
+    description = "Онлайн-запись для психологов и частных кабинетов. Расписание сеансов, напоминания клиентам, учёт посещений и оплат в CRM Молния."
     canonical = "https://molniya-tech.ru/psychologist"
 
     faqs = [
@@ -7558,12 +7507,7 @@ def build_psychologist_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка персональной страницы записи",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -7626,7 +7570,7 @@ def build_psychologist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -7984,7 +7928,7 @@ def build_psychologist_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -7997,7 +7941,7 @@ def build_psychotherapist_page() -> str:
     nav_html = render_nav_html(active_item="health", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="psychotherapist")
 
-    title = "Онлайн-запись и CRM для психотерапевта — программа для частной практики"
+    title = "CRM для психотерапевта — запись и расписание"
     description = (
         "Программа и онлайн-запись для частнопрактикующих психотерапевтов: "
         "терапевтический сеттинг 50+10 мин, курсовая терапия, анкета первичного приёма и напоминания о сессиях."
@@ -8058,12 +8002,7 @@ def build_psychotherapist_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания сессий психотерапевта",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -8126,7 +8065,7 @@ def build_psychotherapist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -8476,7 +8415,7 @@ def build_psychotherapist_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -8489,7 +8428,7 @@ def build_stretching_page() -> str:
     nav_html = render_nav_html(active_item="health", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="stretching")
 
-    title = "Подключить онлайн-запись для студии растяжки и стретчинга — расписание и CRM"
+    title = "CRM для студии растяжки — онлайн-запись и расписание"
     description = (
         "Программа и онлайн-запись для студий растяжки, стретчинга и аэройоги: "
         "наглядное расписание залов 24/7, учёт абонементов, запись в группы и напоминания ученикам."
@@ -8550,12 +8489,7 @@ def build_stretching_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания залов студии",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -8618,7 +8552,7 @@ def build_stretching_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -8976,7 +8910,7 @@ def build_stretching_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -9052,12 +8986,7 @@ def build_yoga_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания залов студии",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -9120,7 +9049,7 @@ def build_yoga_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -9478,7 +9407,7 @@ def build_yoga_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -9512,7 +9441,7 @@ def build_thanks_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -9571,7 +9500,7 @@ def build_thanks_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
 </body>
 </html>
 """
@@ -9582,7 +9511,7 @@ def build_start_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="", beta_cta=True)
     footer_html = render_footer_html(asset_prefix="")
 
-    title = "Быстрый старт в Молния Тех — видео и регистрация в сервисе онлайн-записи"
+    title = "Бесплатный тестовый доступ к CRM Молния на 14 дней"
     description = "Посмотрите короткое видео о возможностях CRM-системы Молния Тех и получите бесплатный доступ за 15 минут. Поможем перенести базу и запустить онлайн-запись."
     canonical = "https://molniya-tech.ru/start"
 
@@ -9657,7 +9586,7 @@ def build_start_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -9739,7 +9668,7 @@ def build_start_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
 </body>
 </html>
 """
@@ -9750,17 +9679,28 @@ def build_calendar_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="calendar")
 
-    title = "Производственный календарь 2026 и 2027 — нормы рабочего времени и калькулятор рабочих дней | Молния"
+    title = "Производственный календарь на 2027 год в России | Молния"
     description = (
-        "Официальный производственный календарь России на 2026 и 2027 год: нормы рабочего времени по ТК РФ (40, 36, 24 ч), "
-        "праздники, перенос выходных и онлайн-калькулятор рабочих дней, смен и заработной платы."
+        "Производственный календарь России на 2027 год для пятидневки. Праздники, переносы выходных, сокращённые дни, нормы часов и калькулятор рабочих дней за период."
     )
     canonical = "https://molniya-tech.ru/tools/calendar"
 
     faqs = [
         (
+            "Сколько рабочих дней в 2027 году?",
+            "При пятидневке в России 247 рабочих дней и 118 выходных и праздничных дней. По кварталам получается 56, 62, 66 и 63 рабочих дня соответственно.",
+        ),
+        (
+            "Какие выходные перенесли в 2027 году?",
+            "Выходной со 2 января перенесли на 5 ноября, с 3 января — на 31 декабря, с 20 февраля — на 22 февраля. Поэтому в субботу 20 февраля рабочий день короче на час, а с 21 по 23 февраля можно отдыхать.",
+        ),
+        (
+            "Как отдыхаем на праздники в 2027 году?",
+            "При пятидневке длинные выходные приходятся на 1–10 января, 21–23 февраля, 6–8 марта, 1–3 и 8–10 мая, 12–14 июня и 4–7 ноября. Пятница 31 декабря также выходной.",
+        ),
+        (
             "Как рассчитывается норма рабочего времени по статье 91 Трудового кодекса РФ?",
-            "Порядок утверждён приказом Минздравсоцразвития РФ № 588н. Норма рассчитывается по расчетному графику пятидневной рабочей недели с двумя выходными днями (суббота и воскресенье). Продолжительность рабочей недели (40, 36 или 24 часа) делится на 5, затем умножается на количество рабочих дней в конкретном месяце или году по пятидневке, и из полученного значения вычитается количество часов, на которое сокращается рабочее время накануне нерабочих праздничных дней. Например, в 2026 году при 40-часовой неделе: 243 рабочих дня × 8 часов − 4 предпраздничных часа = 1 940 рабочих часов.",
+            "Разделите продолжительность рабочей недели на пять, умножьте на число рабочих дней и вычтите по часу за каждый сокращённый день. В 2027 году таких дней четыре — 20 февраля, 30 апреля, 11 июня и 3 ноября. Для 40-часовой недели получится 247 × 8 − 4 = 1 972 часа.",
         ),
         (
             "Какие нерабочие праздничные дни установлены статьей 112 ТК РФ в России?",
@@ -9776,7 +9716,7 @@ def build_calendar_page() -> str:
         ),
         (
             "Как правильно рассчитать зарплату сотрудника, отработавшего неполный месяц по окладу?",
-            "Оклад делится на норму рабочих дней по производственному календарю именно в текущем расчетном месяце и умножается на фактически отработанные сотрудником дни. Из-за этого стоимость одного рабочего дня меняется от месяца к месяцу: например, в январе 2026 года (15 рабочих дней) каждый рабочий день стоит существенно дороже (оклад / 15), чем в июле 2026 года (23 рабочих дня, оклад / 23). Поэтому сотрудникам выгоднее брать ежегодный оплачиваемый отпуск в месяцах с максимальным количеством рабочих дней.",
+            "При пятидневке разделите оклад на число рабочих дней месяца и умножьте на количество отработанных дней. Например, в январе 2027 года 15 рабочих дней. При окладе 60 000 ₽ за 10 отработанных дней получится 40 000 ₽ до вычета налога.",
         ),
         (
             "Как рассчитывается заработная плата при сменных графиках (2/2, 3/3) и суммированном учете?",
@@ -9806,7 +9746,8 @@ def build_calendar_page() -> str:
         {
             "@context": "https://schema.org",
             "@type": "WebApplication",
-            "name": "Производственный календарь и калькулятор рабочих дней Молния",
+            "name": "Производственный календарь на 2027 год и калькулятор рабочих дней",
+            "inLanguage": "ru-RU",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
@@ -9874,19 +9815,19 @@ def build_calendar_page() -> str:
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(description)}">
   <meta property="og:url" content="{canonical}">
-  <meta property="og:image" content="https://molniya-tech.ru/assets/img/schedule.jpg">
+  <meta property="og:image" content="https://molniya-tech.ru/assets/img/tools/calendar.jpg">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{html.escape(title)}">
   <meta name="twitter:description" content="{html.escape(description)}">
-  <meta name="twitter:image" content="https://molniya-tech.ru/assets/img/schedule.jpg">
+  <meta name="twitter:image" content="https://molniya-tech.ru/assets/img/tools/calendar.jpg">
 
   <script type="application/ld+json">{json_ld_str}</script>
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=calendar-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -9907,7 +9848,7 @@ def build_calendar_page() -> str:
 {nav_html}
 
       <!-- HERO -->
-      <section class="mt-hero mt-hero--tool" data-screen-label="Календарь и нормы">
+      <section class="mt-hero mt-hero--tool mt-calendar-hero" data-screen-label="Календарь и нормы">
         <div class="mt-hero-lead sector-lead">
           <div class="sector-copy">
             <nav class="mt-breadcrumbs" aria-label="Хлебные крошки">
@@ -9933,22 +9874,36 @@ def build_calendar_page() -> str:
               <span><strong>5.0</strong> (1 902 оценки предпринимателей и бухгалтеров)</span>
             </div>
             <h1 class="mt-hero-title">
-              Производственный календарь<br><span class="mt-hero-accent">и калькулятор рабочих дней 2026–2027</span>
+              Производственный календарь <span class="mt-hero-accent">на 2027 год</span>
             </h1>
-            <p class="mt-hero-sub">Официальные нормы рабочего времени по ТК РФ, государственные праздники, перенос нерабочих дней и моментальный расчет рабочих дней, смен и зарплаты для любого графика.</p>
+            <p class="mt-hero-sub">В России при пятидневке в 2027 году 247 рабочих дней и 118 выходных и праздничных. Проверьте даты праздников и рассчитайте рабочие дни и часы за любой период.</p>
             <div class="sector-actions">
-              <a class="mt-btn mt-btn-hero" href="#calculator">Перейти к калькулятору ↓</a>
+              <a class="mt-btn mt-btn-hero" href="#workday-calculator">Рассчитать рабочие дни ↓</a>
+              <a class="mt-link-accent" href="#calculator">Календарь по месяцам ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <div class="mt-cal-quarter">
+            <table>
+              <caption>Нормы на 2027 год</caption>
+              <thead><tr><th scope="col">Период</th><th scope="col">Рабочих дней</th><th scope="col">Часов</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">I квартал</th><td>56</td><td>447</td></tr>
+                <tr><th scope="row">II квартал</th><td>62</td><td>494</td></tr>
+                <tr><th scope="row">III квартал</th><td>66</td><td>528</td></tr>
+                <tr><th scope="row">IV квартал</th><td>63</td><td>503</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">За год</th><td>247</td><td>1 972</td></tr></tfoot>
+            </table>
+            <p>Для пятидневки с 40-часовой рабочей неделей. На час короче 20 февраля, 30 апреля, 11 июня и 3 ноября.</p>
+          </div>
         </div>
       </section>
 
       <!-- CALENDAR & CALCULATOR APP -->
       <section class="mt-section mt-reveal" id="calculator" data-screen-label="Календарь и калькулятор" data-mt-reveal>
         <div class="mt-section-head mt-section-head--center">
-          <h2 class="mt-section-title">Календарная сетка и нормы рабочего времени <span class="mt-overview-hook">по месяцам и кварталам</span></h2>
-          <p class="mt-section-sub">Переключайте год, чтобы увидеть точное распределение рабочих и праздничных дней, сокращенные предпраздничные смены и нормативы для бухгалтерии, кадрового учета и расчета выплат.</p>
+          <h2 class="mt-section-title">Нормы рабочего времени <span class="mt-overview-hook">по месяцам и кварталам</span></h2>
+          <p class="mt-section-sub">Переносы выходных на 2027 год учтены по <a href="https://www.consultant.ru/document/cons_doc_LAW_544706/" class="mt-link-accent">постановлению Правительства РФ от 17.09.2026 № 1187</a>. Для сравнения доступны 2025 и 2026 годы.</p>
         </div>
 
         <div id="mt-calendar-app" class="mt-cal-wrap">
@@ -9956,8 +9911,8 @@ def build_calendar_page() -> str:
           <div class="mt-cal-top-bar">
             <div class="mt-cal-year-tabs" role="tablist" aria-label="Выбор года календаря">
               <button class="mt-cal-year-btn" type="button" data-cal-year="2025" role="tab" aria-selected="false">2025 год</button>
-              <button class="mt-cal-year-btn is-active" type="button" data-cal-year="2026" role="tab" aria-selected="true">2026 год</button>
-              <button class="mt-cal-year-btn" type="button" data-cal-year="2027" role="tab" aria-selected="false">2027 год</button>
+              <button class="mt-cal-year-btn" type="button" data-cal-year="2026" role="tab" aria-selected="false">2026 год</button>
+              <button class="mt-cal-year-btn is-active" type="button" data-cal-year="2027" role="tab" aria-selected="true">2027 год</button>
             </div>
 
             <div class="mt-cal-legend" aria-label="Обозначения календаря">
@@ -9974,7 +9929,7 @@ def build_calendar_page() -> str:
               <span class="mt-cal-summary-sub">Официальный календарь</span>
             </div>
             <div class="mt-cal-summary-card">
-              <span class="mt-cal-summary-val mt-cal-summary-val--accent" data-cal-work-days>243</span>
+              <span class="mt-cal-summary-val mt-cal-summary-val--accent" data-cal-work-days>247</span>
               <span class="mt-cal-summary-label">Рабочих дня</span>
               <span class="mt-cal-summary-sub">Включая <strong data-cal-short-days>4</strong> предпраздничных</span>
             </div>
@@ -9984,15 +9939,15 @@ def build_calendar_page() -> str:
               <span class="mt-cal-summary-sub">С учётом переносов ТК РФ</span>
             </div>
             <div class="mt-cal-summary-card">
-              <span class="mt-cal-summary-val mt-cal-summary-val--accent" data-cal-hours-40>1 940 ч</span>
+              <span class="mt-cal-summary-val mt-cal-summary-val--accent" data-cal-hours-40>1 972 ч</span>
               <span class="mt-cal-summary-label">Норма при 40ч неделе</span>
-              <span class="mt-cal-summary-sub">36ч: <strong data-cal-hours-36>1 745.6 ч</strong> · 24ч: <strong data-cal-hours-24>1 162.4 ч</strong></span>
+              <span class="mt-cal-summary-sub">36ч: <strong data-cal-hours-36>1 774,4 ч</strong> · 24ч: <strong data-cal-hours-24>1 181,6 ч</strong></span>
             </div>
           </div>
 
           <div class="mt-cal-months-grid" data-cal-months></div>
 
-          <div class="mt-cal-calc-panel">
+          <div class="mt-cal-calc-panel" id="workday-calculator">
             <div class="mt-cal-calc-head">
               <h3 class="mt-cal-calc-title">Калькулятор рабочих дней и расчет зарплаты по сменам</h3>
               <p class="mt-cal-calc-sub">Выберите период, график работы и оклад сотрудника. Калькулятор моментально определит количество рабочих дней, отработанных часов, стоимость рабочего дня и сумму к начислению.</p>
@@ -10004,7 +9959,7 @@ def build_calendar_page() -> str:
                 <div class="mt-cal-field-group">
                   <label class="mt-cal-label">Период расчета</label>
                   <div class="mt-cal-presets" aria-label="Быстрый выбор периода">
-                    <button class="mt-cal-preset-btn is-active" type="button" data-cal-preset="current-month">Текущий месяц</button>
+                    <button class="mt-cal-preset-btn is-active" type="button" data-cal-preset="current-month">Январь</button>
                     <button class="mt-cal-preset-btn" type="button" data-cal-preset="q1">I квартал</button>
                     <button class="mt-cal-preset-btn" type="button" data-cal-preset="q2">II квартал</button>
                     <button class="mt-cal-preset-btn" type="button" data-cal-preset="q3">III квартал</button>
@@ -10014,11 +9969,11 @@ def build_calendar_page() -> str:
                   <div class="mt-cal-date-row">
                     <div>
                       <span style="font-size:12px; color:var(--mt-text-muted); display:block; margin-bottom:4px;">С даты:</span>
-                      <input class="mt-cal-input" data-cal-from type="date" value="2026-10-01">
+                      <input class="mt-cal-input" data-cal-from type="date" min="2025-01-01" max="2027-12-31" value="2027-01-01">
                     </div>
                     <div>
                       <span style="font-size:12px; color:var(--mt-text-muted); display:block; margin-bottom:4px;">По дату:</span>
-                      <input class="mt-cal-input" data-cal-to type="date" value="2026-10-31">
+                      <input class="mt-cal-input" data-cal-to type="date" min="2025-01-01" max="2027-12-31" value="2027-01-31">
                     </div>
                   </div>
                 </div>
@@ -10054,19 +10009,19 @@ def build_calendar_page() -> str:
                   </div>
                   <div class="mt-cal-breakdown-row">
                     <span>Рабочих дней / смен:</span>
-                    <strong data-cal-res-work-days>22 дн.</strong>
+                    <strong data-cal-res-work-days>15 дн.</strong>
                   </div>
                   <div class="mt-cal-breakdown-row">
                     <span>Отработано часов:</span>
-                    <strong data-cal-res-hours>176 ч</strong>
+                    <strong data-cal-res-hours>120 ч</strong>
                   </div>
                   <div class="mt-cal-breakdown-row">
                     <span>Стоимость 1 рабочего дня:</span>
-                    <strong data-cal-res-day-rate>3 182 ₽</strong>
+                    <strong data-cal-res-day-rate>4 667 ₽</strong>
                   </div>
                   <div class="mt-cal-breakdown-row">
                     <span>Стоимость 1 часа работы:</span>
-                    <strong data-cal-res-hour-rate>398 ₽</strong>
+                    <strong data-cal-res-hour-rate>583 ₽</strong>
                   </div>
                 </div>
 
@@ -10310,7 +10265,7 @@ def build_calendar_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=rating-1"></script>
 </body>
 </html>
 '''
@@ -10322,11 +10277,8 @@ def build_inn_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="inn")
 
-    title = "Проверка контрагента по ИНН бесплатно — сервис проверки компаний и ИП по ФНС | Молния"
-    description = (
-        "Бесплатная онлайн-проверка контрагентов по ИНН и ОГРН: статус организации и ИП в ФНС России, "
-        "выписка ЕГРЮЛ с ЭЦП, риски банкротства, директор, адрес и копирование реквизитов для договора."
-    )
+    title = "Проверка контрагента по ИНН бесплатно | Молния"
+    description = "Проверьте ИНН организации или ИП. Найдите название, статус и доступные реквизиты контрагента онлайн на основе данных ФНС."
     canonical = "https://molniya-tech.ru/tools/inn"
 
     faqs = [
@@ -10458,7 +10410,7 @@ def build_inn_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -10512,7 +10464,7 @@ def build_inn_page() -> str:
               <a class="mt-btn mt-btn-hero" href="#tool">Перейти к проверке ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <aside class="mt-tool-overview"><h2>Проверка ИНН</h2><p>Введите ИНН из 10 или 12 цифр. Посмотрите доступные данные организации или ИП перед заключением договора.</p></aside>
         </div>
       </section>
 
@@ -10877,7 +10829,7 @@ def build_inn_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=rating-1"></script>
 </body>
 </html>
 '''
@@ -10889,11 +10841,8 @@ def build_margin_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="margin")
 
-    title = "Калькулятор доходности и маржинальности бизнеса в сфере услуг — расчет прибыли и загрузки | Молния"
-    description = (
-        "Бесплатный онлайн-калькулятор юнит-экономики для салонов красоты, автосервисов, студий и клиник: "
-        "расчет выручки, точки безубыточности, упущенной выгоды от простоя и чистой прибыли при разной загрузке."
-    )
+    title = "Калькулятор прибыли и маржинальности бизнеса | Молния"
+    description = "Рассчитайте выручку, расходы, прибыль, маржу и точку безубыточности бизнеса в сфере услуг. Бесплатный калькулятор для предпринимателей."
     canonical = "https://molniya-tech.ru/tools/margin"
 
     faqs = [
@@ -11025,7 +10974,7 @@ def build_margin_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -11079,7 +11028,7 @@ def build_margin_page() -> str:
               <a class="mt-btn mt-btn-hero" href="#calculator">Перейти к калькулятору ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <aside class="mt-tool-overview"><h2>Результат расчёта</h2><p>Укажите число клиентов, средний чек и расходы. Калькулятор покажет выручку, прибыль и маржинальность.</p></aside>
         </div>
       </section>
 
@@ -11290,7 +11239,7 @@ def build_margin_page() -> str:
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                   <span>Скопировать расчет для бизнес-плана</span>
                 </button>
-                <a class="mt-margin-cta-btn" href="#lead-form">
+                <a class="mt-margin-cta-btn" href="#beta-title">
                   <span>Внедрить онлайн-запись и увеличить загрузку →</span>
                 </a>
               </div>
@@ -11533,7 +11482,7 @@ def build_margin_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=rating-1"></script>
 </body>
 </html>
 '''
@@ -11545,7 +11494,7 @@ def build_carwash_weather_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="carwash_weather")
 
-    title = "Индекс мойки авто онлайн — прогноз погоды и чистоты кузова на 5 дней | Молния"
+    title = "Индекс мойки авто — когда лучше мыть машину | Молния"
     description = (
         "Узнайте, стоит ли мыть машину сегодня: интерактивный расчет индекса чистоты автомобиля на 5 дней по данным метеорадаров, осадков и слякоти на дорогах в 20 городах РФ."
     )
@@ -11680,7 +11629,7 @@ def build_carwash_weather_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -11734,7 +11683,7 @@ def build_carwash_weather_page() -> str:
               <a class="mt-btn mt-btn-hero" href="#weather-app">Проверить свой город ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <aside class="mt-tool-overview"><h2>Когда планировать мойку</h2><p>Выберите город, чтобы оценить прогноз осадков и состояние дорог на ближайшие дни.</p></aside>
         </div>
       </section>
 
@@ -12074,7 +12023,7 @@ def build_carwash_weather_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=rating-1"></script>
 </body>
 </html>
 '''
@@ -12087,11 +12036,8 @@ def build_qr_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="qr")
 
-    title = "Генератор QR-кодов для бизнеса с логотипом — онлайн бесплатно | Молния"
-    description = (
-        "Бесплатный онлайн-генератор QR-кодов для бизнеса: онлайн-запись, оплата по СБП, гостевой Wi-Fi, Telegram и визитки vCard. "
-        "Фирменные цвета, логотип в центре, векторный экспорт в SVG и печать тейбл-тентов без потери качества."
-    )
+    title = "Генератор QR-кодов с логотипом бесплатно | Молния"
+    description = "Создавайте QR-коды для сайта, записи клиентов, контактов и ссылок. Настройте цвет и добавьте логотип. Бесплатный онлайн-генератор."
     canonical = "https://molniya-tech.ru/tools/qr"
 
     faqs = [
@@ -12219,7 +12165,7 @@ def build_qr_page() -> str:
   <meta name="twitter:description" content="{html.escape(description)}">
   <meta name="twitter:image" content="https://molniya-tech.ru/assets/img/logo/molniya-logo-horizontal.svg">
 
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
   {json_ld_str}
   </script>
@@ -12269,7 +12215,7 @@ def build_qr_page() -> str:
               <a class="mt-btn mt-btn-hero" href="#qr-generator">Создать QR-код ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <aside class="mt-tool-overview"><h2>QR-код для бизнеса</h2><p>Вставьте ссылку или текст, настройте внешний вид и скачайте QR-код.</p></aside>
         </div>
       </section>
 
@@ -12656,7 +12602,7 @@ def build_qr_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=rating-1"></script>
 </body>
 </html>
 '''
@@ -12670,11 +12616,8 @@ def build_salary_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="salary")
 
-    title = "Калькулятор зарплаты мастеров и сдельного процента — расчет мотивации и ФОТ | Молния"
-    description = (
-        "Бесплатный онлайн-калькулятор сдельной оплаты труда для сферы услуг: расчет зарплаты мастера за смену и месяц, "
-        "процент от услуг и витрины, вычет расходников по техкартам, контроль доли ФОТ в выручке и сравнение 3 моделей мотивации."
-    )
+    title = "Калькулятор зарплаты мастеров и процентов | Молния"
+    description = "Рассчитайте оплату труда мастеров по окладу и проценту от услуг. Онлайн-калькулятор начислений для салонов и сервисного бизнеса."
     canonical = "https://molniya-tech.ru/tools/salary"
 
     faqs = [
@@ -12802,7 +12745,7 @@ def build_salary_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -12856,7 +12799,7 @@ def build_salary_page() -> str:
               <a class="mt-btn mt-btn-hero" href="#calculator">Перейти к калькулятору ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <aside class="mt-tool-overview"><h2>Расчёт начислений</h2><p>Укажите исходные данные по работе мастера. Сравните расчёт оплаты по выбранной схеме.</p></aside>
         </div>
       </section>
 
@@ -13087,7 +13030,7 @@ def build_salary_page() -> str:
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                   <span>Скопировать расчетный листок для мастера</span>
                 </button>
-                <a class="mt-salary-cta-btn" href="#lead-form">
+                <a class="mt-salary-cta-btn" href="#beta-title">
                   <span>Автоматизировать расчет зарплаты в Молнии →</span>
                 </a>
               </div>
@@ -13331,7 +13274,7 @@ def build_salary_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=rating-1"></script>
 </body>
 </html>
 '''
@@ -13344,11 +13287,8 @@ def build_education_page() -> str:
     nav_html = render_nav_html(active_item="education", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="education")
 
-    title = "CRM для учебных центров, школ танцев и курсов — онлайн-запись и расписание Молния"
-    description = (
-        "Программа и CRM для образовательных центров, студий танцев, языковых школ и секций: "
-        "учет абонементов и посещаемости, расписание групп и преподавателей, онлайн-запись на пробные уроки."
-    )
+    title = "CRM для учебных центров и школ — запись и расписание"
+    description = "CRM для учебных центров и школ. Расписание занятий, онлайн-запись, группы, учёт посещений и абонементов. Попробуйте Молнию бесплатно."
     canonical = "https://molniya-tech.ru/education"
 
     faqs = [
@@ -13404,12 +13344,7 @@ def build_education_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания групп",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -13472,7 +13407,7 @@ def build_education_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -13833,6 +13768,8 @@ def build_education_page() -> str:
         </div>
       </section>
 
+
+      <section class="mt-section mt-related" aria-label="Решения для смежных сфер"><h2>Решения для смежных сфер</h2><ul><li><a href="/dance">CRM для танцев →</a></li><li><a href="/kids-center">CRM для детских центров →</a></li><li><a href="/trainers">Запись к тренеру →</a></li><li><a href="/martial-arts">CRM для единоборств →</a></li><li><a href="/stretching">CRM для стретчинга →</a></li><li><a href="/yoga">CRM для йоги →</a></li></ul></section>
 {footer_html}
 
     </div>
@@ -13855,7 +13792,7 @@ def build_education_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -13868,7 +13805,7 @@ def build_dance_page() -> str:
     nav_html = render_nav_html(active_item="education", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="dance")
 
-    title = "CRM для студии танцев: программа для танцевальной школы и онлайн-запись"
+    title = "CRM для студии танцев — расписание и абонементы"
     description = (
         "Программа для студии танцев и хореографии: онлайн-запись на пробные уроки 24/7, расписание залов, "
         "абонементы на 8–12 занятий, автонапоминания за 0 ₽, зарплата хореографов."
@@ -13918,11 +13855,7 @@ def build_dance_page() -> str:
             "name": "Молния — CRM для студий танцев и школ хореографии",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-            },
+            "offers": crm_subscription_offers(),
         },
         {
             "@context": "https://schema.org",
@@ -13974,7 +13907,7 @@ def build_dance_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -14314,7 +14247,7 @@ def build_dance_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -14327,7 +14260,7 @@ def build_kids_center_page() -> str:
     nav_html = render_nav_html(active_item="education", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="kids-center")
 
-    title = "CRM для детского центра: программа для детского клуба, онлайн-запись и абонементы"
+    title = "CRM для детского центра — запись и абонементы"
     description = (
         "Программа для детских развивающих центров и клубов: онлайн-запись детей по возрастам, "
         "учет абонементов и справок о болезни, автоуведомления родителям за 0 ₽, зарплата педагогов."
@@ -14377,11 +14310,7 @@ def build_kids_center_page() -> str:
             "name": "Молния — CRM для детских центров и развивающих клубов",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-            },
+            "offers": crm_subscription_offers(),
         },
         {
             "@context": "https://schema.org",
@@ -14433,7 +14362,7 @@ def build_kids_center_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -14773,7 +14702,7 @@ def build_kids_center_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -14846,12 +14775,7 @@ def build_pets_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания столов груминга",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -14914,7 +14838,7 @@ def build_pets_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -15274,7 +15198,7 @@ def build_pets_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -15347,12 +15271,7 @@ def build_repair_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка учета ремонтов",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -15415,7 +15334,7 @@ def build_repair_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -15775,7 +15694,7 @@ def build_repair_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -15798,8 +15717,8 @@ def build_dikidi_page() -> str:
     nav_html = render_nav_html(active_item="dikidi", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", dikidi_variant=True)
 
-    title = "Переходите с DIKIDI на Молнию: 3 месяца бесплатно | Молния Тех"
-    description = "Специальные условия перехода с DIKIDI Business на Молнию: 3 месяца в подарок, бесплатный перенос базы клиентов, расписания и прайса за 15 минут. Без дорогих SMS и с полной защитой базы."
+    title = "Аналог DIKIDI — перенос данных в CRM Молния"
+    description = "Переходите с DIKIDI на Молнию. Поможем перенести клиентов, услуги и записи, настроить расписание и подключить онлайн-запись."
     canonical = "https://molniya-tech.ru/dikidi"
 
     faq_items = [
@@ -15845,11 +15764,7 @@ def build_dikidi_page() -> str:
             "name": "Молния — Переход с DIKIDI Business",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB"
-            },
+            "offers": crm_subscription_offers(),
             "description": description,
             "url": canonical
         },
@@ -15926,7 +15841,7 @@ def build_dikidi_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -15958,7 +15873,7 @@ def build_dikidi_page() -> str:
             <h1 class="mt-hero-title">
               Переходите с DIKIDI на Молнию:<br><span class="mt-hero-accent">3 месяца работы в подарок</span>
             </h1>
-            <p class="mt-hero-sub">Все привычные возможности DIKIDI Business — онлайн-запись, журнал, расчет зарплат и склад — в сверхбыстрой CRM. Бесплатный перенос базы за 15 минут, уведомления в мессенджер за 0 ₽ и надёжная защита от ухода клиентов к конкурентам.</p>
+            <p class="mt-hero-sub">Все привычные возможности DIKIDI Business — онлайн-запись, журнал, расчет зарплат и склад — в сверхбыстрой CRM. Помощь с переносом базы, уведомления в мессенджер за 0 ₽ и надёжная защита от ухода клиентов к конкурентам.</p>
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить 3 месяца бесплатно</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -16167,7 +16082,7 @@ def build_dikidi_page() -> str:
               </tr>
               <tr>
                 <td>Уведомления и напоминания</td>
-                <td><span class="mt-compare-warn">⚠ Платные SMS и WhatsApp (от 5 000 до 30 000 ₽/мес)</span></td>
+                <td><span class="mt-compare-warn">Есть бесплатные push и платные каналы уведомлений</span></td>
                 <td><span class="mt-compare-check">✓ Бесплатный бот в мессенджере (0 ₽/мес без лимитов)</span></td>
               </tr>
               <tr>
@@ -16192,24 +16107,25 @@ def build_dikidi_page() -> str:
               </tr>
               <tr>
                 <td>Скорость работы интерфейса</td>
-                <td>Замедляется при росте базы</td>
-                <td><span class="mt-compare-star">★ Мгновенный отклик за 0.3 сек на любом устройстве</span></td>
+                <td>Проверьте скорость на своём устройстве</td>
+                <td><span class="mt-compare-star">✓ Можно оценить скорость на тестовом доступе</span></td>
               </tr>
               <tr>
                 <td>Перенос базы и запуск</td>
                 <td>Самостоятельно по инструкциям</td>
-                <td><span class="mt-compare-check">✓ Бесплатно под ключ за 15 минут нашей службой заботы</span></td>
+                <td><span class="mt-compare-check">✓ Помощь команды при переносе данных</span></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="mt-compare-source"><a class="mt-link-accent" href="https://support.dikidi.net/ru/knowledge-bases/4/articles/199-kak-pravilno-vyibrat-tarif-v-dikidi" rel="nofollow noopener" target="_blank">Тарифы DIKIDI</a> и <a class="mt-link-accent" href="https://support.dikidi.net/ru/knowledge-bases/4/articles/1035-gajd-kak-pravilno-nastroit-avtomaticheskie-uvedomleniya-v-dikidi" rel="nofollow noopener" target="_blank">условия уведомлений</a> по справке сервиса. Данные проверены 23 декабря 2026 года. Условия Молнии — <a class="mt-link-accent" href="/pricing">на странице тарифов</a>.</p>
       </section>
 
       <!-- MIGRATION SECTION -->
       <section class="mt-migration mt-reveal" data-screen-label="Перенос базы из DIKIDI" data-mt-reveal>
         <div class="mt-migration-inner">
           <div class="mt-migration-head">
-            <h2 class="mt-section-title">Переезжайте с <span class="mt-hero-accent">DIKIDI на Молнию за 15 минут</span></h2>
+            <h2 class="mt-section-title">Переезжайте с <span class="mt-hero-accent">DIKIDI на Молнию за 3 шага</span></h2>
             <p class="mt-section-sub">Никаких остановок в записи и ручного ввода. Наша служба заботы бесплатно импортирует вашу базу, а вы получаете 3 месяца работы в подарок.</p>
           </div>
 
@@ -16234,7 +16150,7 @@ def build_dikidi_page() -> str:
               <div class="mt-migration-destination">
                 <div class="mt-migration-destination-head">
                   <div class="mt-migration-destination-icon">
-                    <img src="/assets/img/logo/molniya-mark-mono-white-32.png" alt="Молния">
+                    <img src="/assets/img/logo/molniya-mark-mono-white-32.png" alt="Молния" width="32" height="32">
                   </div>
                   <div>
                     <strong>Молния CRM</strong>
@@ -16264,7 +16180,7 @@ def build_dikidi_page() -> str:
                   <div class="mt-migration-number">02</div>
                   <div>
                     <h3>Служба заботы переносит всё за вас</h3>
-                    <p>Отправляете файл нашему специалисту — мы аккуратно загрузим клиентов, историю визитов, прайс и графики мастеров за 15 минут.</p>
+                    <p>Отправляете файл нашему специалисту — мы аккуратно загрузим клиентов, историю визитов, прайс и графики мастеров после согласования состава данных.</p>
                   </div>
                 </li>
                 <li>
@@ -16348,7 +16264,7 @@ def build_dikidi_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=1"></script>
 </body>
 </html>
@@ -16361,8 +16277,8 @@ def build_yclients_page() -> str:
     nav_html = render_nav_html(active_item="yclients", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", yclients_variant=True)
 
-    title = "Аналог YCLIENTS: быстрый переход на Молнию — 3 месяца бесплатно | Альтернатива YCLIENTS"
-    description = "Ищете современный аналог YCLIENTS? Переходите на CRM Молнию: 3 месяца работы в подарок, бесплатный перенос базы клиентов за 15 минут, уведомления в мессенджер за 0 ₽ вместо дорогих SMS."
+    title = "Аналог YCLIENTS — переход на CRM Молния"
+    description = "Альтернатива YCLIENTS для сферы услуг. Узнайте, как перенести клиентов и расписание, сравните функции и стоимость подписки Молнии."
     canonical = "https://molniya-tech.ru/yclients"
 
     faq_items = [
@@ -16372,7 +16288,7 @@ def build_yclients_page() -> str:
         },
         {
             "q": "Почему Молния — выгодная альтернатива YCLIENTS?",
-            "a": "Молния решает главные проблемы пользователей YCLIENTS: отправка сервисных уведомлений в мессенджере за 0 ₽ вместо дорогих SMS (экономия до 35 000 ₽/мес), чистый и быстрый интерфейс без перегруженных меню (время отклика 0.2 сек) и прозрачный тариф без наценок за каждого нового мастера в штате."
+            "a": "В Молнии доступны онлайн-запись, расписание, клиентская база и расчёт зарплат. Сравните расходы на текущую CRM и уведомления с нашими тарифами. Поможем перенести данные и настроить сервис."
         },
         {
             "q": "Не потеряются ли контакты клиентов, история визитов и прайс-лист?",
@@ -16408,11 +16324,7 @@ def build_yclients_page() -> str:
             "name": "Молния — Быстрый аналог YCLIENTS",
             "applicationCategory": "BusinessApplication",
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB"
-            },
+            "offers": crm_subscription_offers(),
             "description": description,
             "url": canonical
         },
@@ -16490,7 +16402,7 @@ def build_yclients_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -16522,7 +16434,7 @@ def build_yclients_page() -> str:
             <h1 class="mt-hero-title">
               Быстрый аналог YCLIENTS:<br><span class="mt-hero-accent">3 месяца работы в подарок</span>
             </h1>
-            <p class="mt-hero-sub">Все привычные возможности YCLIENTS — онлайн-запись, журнал мастеров, склад и расчет зарплат — в лёгкой и современной CRM. Бесплатный перенос базы за 15 минут, уведомления в мессенджер за 0 ₽ и честный тариф без доплат за каждого нового сотрудника.</p>
+            <p class="mt-hero-sub">Все привычные возможности YCLIENTS — онлайн-запись, журнал мастеров, склад и расчет зарплат — в лёгкой и современной CRM. Помощь с переносом базы, уведомления в мессенджер за 0 ₽ и честный тариф без доплат за каждого нового сотрудника.</p>
             <div class="sector-actions saving-hero-actions">
               <a class="mt-btn mt-btn-hero" href="#beta">Получить 3 месяца бесплатно</a>
               <a class="sector-saving-link" href="#savings">Рассчитать экономию ↓</a>
@@ -16644,14 +16556,14 @@ def build_yclients_page() -> str:
         <div class="mt-overview-grid">
           <article class="mt-overview-card">
             <h3>Уведомления в мессенджер <span class="mt-overview-hook">за 0 ₽ вместо дорогих SMS</span></h3>
-            <p>В YCLIENTS рассылки и напоминания требуют платных пакетов SMS (от 4–7 ₽ за сообщение) или сторонних ботов (от 3 000 до 6 000 ₽/мес). Салон на 1 500 записей тратит на SMS до 35 000 ₽ ежемесячно. В Молнии сервисный бот в мессенджере отправляет напоминания и чеки совершенно бесплатно.</p>
+            <p>Расходы на уведомления зависят от канала связи и числа записей. Сравните свою текущую подписку и дополнительные услуги со стоимостью Молнии в <a class="mt-link-accent" href="/economy">калькуляторе экономии</a>.</p>
             <div class="mt-overview-preview mt-overview-preview--clients" aria-hidden="true">
               <div class="mt-overview-ui-head"><span>Сервисный бот в мессенджере</span><span>0 ₽ / без лимитов</span></div>
               <div class="mt-overview-message">
                 Анна, напоминаем о записи завтра в 14:00 к мастеру Елене. Ждём вас!
                 <span class="mt-overview-reaction">👍</span>
               </div>
-              <div class="mt-overview-client-row"><span>Экономия на SMS</span><strong>до 35 000 ₽ / мес →</strong></div>
+              <div class="mt-overview-client-row"><span>Экономия на SMS</span><strong>Рассчитать свою экономию →</strong></div>
             </div>
           </article>
 
@@ -16662,7 +16574,7 @@ def build_yclients_page() -> str:
               <div class="mt-overview-ui-head"><span>Интуитивный экран</span><span>Старт за 1 день</span></div>
               <div class="mt-overview-stages"><span>Запись</span><i></i><span>Визит</span><i></i><span>Расчёт</span></div>
               <div class="mt-overview-check">✓ <span>Без лишних окон и запутанных вкладок</span></div>
-              <div class="mt-overview-check">✓ <span>Обучение администратора за 15 минут</span></div>
+              <div class="mt-overview-check">✓ <span>Помощь с обучением администратора</span></div>
             </div>
           </article>
 
@@ -16726,18 +16638,18 @@ def build_yclients_page() -> str:
               </tr>
               <tr>
                 <td>Тарификация сотрудников</td>
-                <td><span class="mt-compare-warn">⚠ Доплата за каждого нового мастера</span></td>
+                <td><span class="mt-compare-warn">Тариф зависит от диапазона численности команды</span></td>
                 <td><span class="mt-compare-star">★ Единый честный тариф без штрафа за рост команды</span></td>
               </tr>
               <tr>
                 <td>Уведомления и напоминания</td>
-                <td><span class="mt-compare-warn">⚠ Платные SMS и боты (от 10 000 до 35 000 ₽/мес)</span></td>
+                <td><span class="mt-compare-warn">Стоимость зависит от подключённых каналов</span></td>
                 <td><span class="mt-compare-check">✓ Бесплатный бот в мессенджере (0 ₽/мес без лимитов)</span></td>
               </tr>
               <tr>
                 <td>Простота интерфейса</td>
-                <td><span class="mt-compare-warn">⚠ Перегружен функциями, долгое обучение</span></td>
-                <td><span class="mt-compare-check">✓ Интуитивный экран, команда работает в 1-й же день</span></td>
+                <td><span class="mt-compare-warn">Интерфейс с модулями для разных задач бизнеса</span></td>
+                <td><span class="mt-compare-check">✓ Поможем настроить рабочие процессы</span></td>
               </tr>
               <tr>
                 <td>Онлайн-запись 24/7</td>
@@ -16761,24 +16673,25 @@ def build_yclients_page() -> str:
               </tr>
               <tr>
                 <td>Скорость работы интерфейса</td>
-                <td>Замедляется при росте базы</td>
-                <td><span class="mt-compare-star">★ Мгновенный отклик за 0.2 сек на любом устройстве</span></td>
+                <td>Проверьте скорость на своём устройстве</td>
+                <td><span class="mt-compare-star">✓ Можно оценить скорость на тестовом доступе</span></td>
               </tr>
               <tr>
                 <td>Перенос базы и запуск</td>
                 <td>Самостоятельно по инструкциям</td>
-                <td><span class="mt-compare-check">✓ Бесплатно под ключ за 15 минут нашей службой заботы</span></td>
+                <td><span class="mt-compare-check">✓ Помощь команды при переносе данных</span></td>
               </tr>
             </tbody>
           </table>
         </div>
+        <p class="mt-compare-source"><a class="mt-link-accent" href="https://support.yclients.ru/1011--izmenenie-tarifov-na-licenzii-avgust-2026" rel="nofollow noopener" target="_blank">Тарифная сетка YCLIENTS</a> по справке сервиса. Данные проверены 23 декабря 2026 года. Условия Молнии — <a class="mt-link-accent" href="/pricing">на странице тарифов</a>.</p>
       </section>
 
       <!-- MIGRATION SECTION -->
       <section class="mt-migration mt-reveal" data-screen-label="Перенос базы из YCLIENTS" data-mt-reveal>
         <div class="mt-migration-inner">
           <div class="mt-migration-head">
-            <h2 class="mt-section-title">Переезжайте с <span class="mt-hero-accent">YCLIENTS на Молнию за 15 минут</span></h2>
+            <h2 class="mt-section-title">Переезжайте с <span class="mt-hero-accent">YCLIENTS на Молнию за 3 шага</span></h2>
             <p class="mt-section-sub">Никаких остановок в записи и ручного ввода. Наша служба заботы бесплатно импортирует вашу базу, а вы получаете 3 месяца работы в подарок.</p>
           </div>
 
@@ -16803,7 +16716,7 @@ def build_yclients_page() -> str:
               <div class="mt-migration-destination">
                 <div class="mt-migration-destination-head">
                   <div class="mt-migration-destination-icon">
-                    <img src="/assets/img/logo/molniya-mark-mono-white-32.png" alt="Молния">
+                    <img src="/assets/img/logo/molniya-mark-mono-white-32.png" alt="Молния" width="32" height="32">
                   </div>
                   <div>
                     <strong>Молния CRM</strong>
@@ -16833,7 +16746,7 @@ def build_yclients_page() -> str:
                   <div class="mt-migration-number">02</div>
                   <div>
                     <h3>Служба заботы переносит всё за вас</h3>
-                    <p>Отправляете файл нашему специалисту — мы аккуратно загрузим клиентов, историю визитов, прайс и графики мастеров за 15 минут.</p>
+                    <p>Отправляете файл нашему специалисту — мы аккуратно загрузим клиентов, историю визитов, прайс и графики мастеров после согласования состава данных.</p>
                   </div>
                 </li>
                 <li>
@@ -16917,7 +16830,7 @@ def build_yclients_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=1"></script>
 </body>
 </html>
@@ -16934,11 +16847,8 @@ def build_pricelist_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="pricelist")
 
-    title = "Онлайн-конструктор прайс-листов услуг — печать A4, экспорт в PDF и готовые шаблоны | Молния"
-    description = (
-        "Бесплатный онлайн-конструктор печатных прайс-листов для сферы услуг: готовые шаблоны для салонов красоты, "
-        "барбершопов, автосервисов, массажа и клининга. 3 темы оформления, фирменные точки-лидеры, экспорт в PDF и моментальная печать A4."
-    )
+    title = "Конструктор прайс-листов услуг онлайн | Молния"
+    description = "Создайте прайс-лист услуг онлайн. Добавьте категории, цены и контакты, выберите оформление и сохраните готовый прайс-лист."
     canonical = "https://molniya-tech.ru/tools/pricelist"
 
     faqs = [
@@ -17066,7 +16976,7 @@ def build_pricelist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -17120,7 +17030,7 @@ def build_pricelist_page() -> str:
               <a class="mt-btn mt-btn-hero" href="#calculator">Создать свой прайс-лист ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <aside class="mt-tool-overview"><h2>Прайс-лист услуг</h2><p>Добавьте услуги и цены, оформите прайс-лист и подготовьте его к печати.</p></aside>
         </div>
       </section>
 
@@ -17464,7 +17374,7 @@ def build_pricelist_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=lead-2" defer></script>
+    <script src="/script.js?v=rating-1" defer></script>
   </div>
 </body>
 </html>'''
@@ -17479,11 +17389,8 @@ def build_acquiring_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="acquiring")
 
-    title = "Калькулятор эквайринга и экономии на СБП — расчет комиссий и выгоды онлайн | Молния"
-    description = (
-        "Бесплатный онлайн-калькулятор торгового эквайринга для сферы услуг: расчет комиссии банков, сравнение с Системой быстрых платежей (0.4%–0.7%), "
-        "расчет чистой годовой экономии на комиссиях, окупаемости POS-терминалов и скорости зачисления выручки."
-    )
+    title = "Калькулятор эквайринга и экономии на СБП | Молния"
+    description = "Рассчитайте комиссию эквайринга и сравните расходы при оплате картой и через СБП. Бесплатный калькулятор для предпринимателей и сферы услуг."
     canonical = "https://molniya-tech.ru/tools/acquiring"
 
     faqs = [
@@ -17611,7 +17518,7 @@ def build_acquiring_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -17665,7 +17572,7 @@ def build_acquiring_page() -> str:
               <a class="mt-btn mt-btn-hero" href="#calculator">Рассчитать экономию ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <aside class="mt-tool-overview"><h2>Сравнение комиссий</h2><p>Укажите оборот и ставки эквайринга. Сравните расходы при оплате картой и через СБП.</p></aside>
         </div>
       </section>
 
@@ -17854,7 +17761,7 @@ def build_acquiring_page() -> str:
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                   <span>Скопировать расчет экономии</span>
                 </button>
-                <a class="mt-acquiring-cta-btn" href="#lead-form">
+                <a class="mt-acquiring-cta-btn" href="#beta-title">
                   <span>Автоматизировать учет оплат и онлайн-запись в Молнии →</span>
                 </a>
               </div>
@@ -18085,7 +17992,7 @@ def build_acquiring_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=lead-2" defer></script>
+    <script src="/script.js?v=rating-1" defer></script>
   </div>
 </body>
 </html>'''
@@ -18100,11 +18007,8 @@ def build_tools_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="tools")
 
-    title = "Каталог бесплатных инструментов для предпринимателей — калькуляторы и сервисы | Молния"
-    description = (
-        "9 бесплатных онлайн-инструментов для малого бизнеса в сфере услуг: генератор QR-кодов, конструктор прайс-листов с печатью A4, генератор графиков смен мастеров 2/2 и 3/3, "
-        "калькуляторы сдельной зарплаты, эквайринга, маржинальности, проверка контрагентов по ИНН и производственный календарь 2026."
-    )
+    title = "Бесплатные онлайн-инструменты для бизнеса | Молния"
+    description = "Бесплатные инструменты для бизнеса. Создавайте QR-коды, прайс-листы и графики смен, проверяйте ИНН, считайте зарплаты, комиссии и рабочие дни."
     canonical = "https://molniya-tech.ru/tools"
 
     tools_data = [
@@ -18166,9 +18070,9 @@ def build_tools_page() -> str:
         },
         {
             "slug": "calendar",
-            "title": "Производственный календарь 2026",
-            "badges": ["Нормы Минтруда", "Праздники 2026", "Бесплатно"],
-            "desc": "Рабочие, праздничные и сокращенные дни 2026 года, квартальные нормы рабочего времени при 40, 36 и 24-часовой неделе для кадрового учета.",
+            "title": "Производственный календарь 2027",
+            "badges": ["Нормы Минтруда", "Праздники 2027", "Бесплатно"],
+            "desc": "Рабочие, праздничные и сокращённые дни 2027 года, квартальные нормы рабочего времени при 40, 36 и 24-часовой неделе для кадрового учета.",
             "img": "/assets/img/tools/calendar.jpg",
             "btn_text": "Открыть календарь",
         },
@@ -18320,7 +18224,7 @@ def build_tools_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -18403,13 +18307,13 @@ def build_tools_page() -> str:
           </article>
 
           <article class="mt-overview-card">
-            <h3>Актуальность 2026 года <span class="mt-overview-hook">по законам и тарифам РФ</span></h3>
-            <p>Учитываем актуальные нормы ТК РФ, перенос выходных дней Минтруда, тарифы СБП Центрального Банка (0.4%–0.7%) и официальные базы данных ФНС России.</p>
+            <h3>Рабочее время <span class="mt-overview-hook">в 2027 году</span></h3>
+            <p>В <a href="/tools/calendar" class="mt-link-accent">производственном календаре на 2027 год</a> уже учтены переносы выходных. Выберите месяц или квартал, чтобы рассчитать рабочие дни и часы.</p>
             <div class="mt-overview-preview" aria-hidden="true">
-              <div class="mt-overview-ui-head"><span>Нормативная база</span><span>2026 год</span></div>
-              <div class="mt-overview-price-row"><span>Ставки ЦБ и СБП</span><strong>0.4% / 0.7%</strong></div>
-              <div class="mt-overview-price-row"><span>Календарь Минтруда</span><strong>243 рабочих дня</strong></div>
-              <div class="mt-overview-price-tag">100% юридическая достоверность</div>
+              <div class="mt-overview-ui-head"><span>Пятидневная неделя</span><span>2027 год</span></div>
+              <div class="mt-overview-price-row"><span>Рабочие дни</span><strong>247</strong></div>
+              <div class="mt-overview-price-row"><span>Выходные и праздники</span><strong>118</strong></div>
+              <div class="mt-overview-price-tag">1 972 часа при 40-часовой неделе</div>
             </div>
           </article>
         </div>
@@ -18431,7 +18335,7 @@ def build_tools_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
 </body>
 </html>'''
 
@@ -18443,11 +18347,8 @@ def build_shifts_page() -> str:
     nav_html = render_nav_html(active_item="", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="shifts")
 
-    title = "Генератор графиков смен 2/2 и 3/3 онлайн — расписание сотрудников с печатью А4 | Молния"
-    description = (
-        "Бесплатный онлайн-генератор графиков смен 2/2, 3/3 и 5/2 для салонов красоты, барбершопов, автосервисов и клиник: "
-        "чередование смен, автоподсчет отработанных часов, подсветка недоукомплектованности, чистая печать на А4 и экспорт в Telegram."
-    )
+    title = "Генератор графиков смен 2/2 и 3/3 онлайн | Молния"
+    description = "Создайте график смен сотрудников 2/2, 3/3 или по собственному режиму. Проверьте загрузку команды и подготовьте расписание к печати."
     canonical = "https://molniya-tech.ru/tools/shifts"
 
     faqs = [
@@ -18575,7 +18476,7 @@ def build_shifts_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -18629,7 +18530,7 @@ def build_shifts_page() -> str:
               <a class="mt-btn mt-btn-hero" href="#calculator">Составить график смен ↓</a>
             </div>
           </div>
-          {booking_orbit("Стрижка")}
+          <aside class="mt-tool-overview"><h2>Расписание сотрудников</h2><p>Выберите график и период. Настройте смены сотрудников и подготовьте расписание к печати.</p></aside>
         </div>
       </section>
 
@@ -18955,7 +18856,7 @@ def build_shifts_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=rating-1"></script>
 </body>
 </html>'''
 
@@ -19166,7 +19067,7 @@ RSS_ITEMS: list[dict[str, Any]] = [
     {
         "title": "Каталог бесплатных инструментов и калькуляторов для сервисного бизнеса",
         "slug": "tools",
-        "description": "8 бесплатных онлайн-инструментов для малого бизнеса в сфере услуг: генератор брендовых QR-кодов, конструктор печатных прайс-листов, калькуляторы зарплат мастеров, эквайринга, маржинальности, проверка ИНН и календарь 2026.",
+        "description": "8 бесплатных онлайн-инструментов для малого бизнеса в сфере услуг: генератор брендовых QR-кодов, конструктор печатных прайс-листов, калькуляторы зарплат мастеров, эквайринга, маржинальности, проверка ИНН и календарь 2027.",
         "pub_date": datetime(2026, 10, 24, 14, 0, tzinfo=MSK_TZ),
         "category": "Инструменты",
     },
@@ -19220,9 +19121,9 @@ RSS_ITEMS: list[dict[str, Any]] = [
         "category": "Инструменты",
     },
     {
-        "title": "Производственный календарь 2026 года для бизнеса",
+        "title": "Производственный календарь 2027 года для бизнеса",
         "slug": "tools/calendar",
-        "description": "Интерактивный производственный календарь России на 2026 год: праздничные и предпраздничные дни, переносы выходных, нормы рабочего времени при 40, 36 и 24 часах и экспорт в CSV.",
+        "description": "Интерактивный производственный календарь России на 2027 год: праздничные и предпраздничные дни, переносы выходных, нормы рабочего времени при 40, 36 и 24 часах и калькулятор рабочих дней.",
         "pub_date": datetime(2026, 10, 23, 11, 0, tzinfo=MSK_TZ),
         "category": "Инструменты",
     },
@@ -19521,7 +19422,7 @@ def build_about_page() -> str:
     nav_html = render_nav_html(active_item="about", asset_prefix="", beta_cta=True)
     footer_html = render_footer_html(asset_prefix="", lead_source="about")
 
-    title = "О компании Молния Тех — разработчик CRM-платформы для сервисного бизнеса"
+    title = "О компании Молния Тех — разработчик CRM"
     description = "«Молния Тех» помогает бизнесу в сфере услуг принимать записи онлайн, управлять загрузкой и сокращать ручную работу. Расписание, клиенты и расчёты с командой в одной CRM."
     canonical = "https://molniya-tech.ru/about"
 
@@ -19599,7 +19500,7 @@ def build_about_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -19629,7 +19530,7 @@ def build_about_page() -> str:
             <a class="mt-btn mt-btn-cta" href="#beta-title">Попробовать 14 дней бесплатно →</a>
           </div>
           <div class="company-photo">
-            <img src="/assets/img/blog/crm_front_desk_client.jpg" alt="Администратор встречает клиента" fetchpriority="high">
+            <img src="/assets/img/blog/crm_front_desk_client.jpg" alt="Администратор встречает клиента" fetchpriority="high" width="1376" height="768">
             <img src="/assets/img/logo/molniya-mark-mono-white.svg" alt="" width="64" height="64">
           </div>
         </section>
@@ -19769,7 +19670,7 @@ def build_about_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
 </body>
 </html>
 """
@@ -19806,7 +19707,7 @@ def build_404_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -19866,7 +19767,7 @@ def build_404_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
 </body>
 </html>
 """
@@ -19935,7 +19836,7 @@ def build_requisites_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20132,7 +20033,7 @@ def build_requisites_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
 </body>
 </html>
 """
@@ -20170,6 +20071,7 @@ def build_privacy_page() -> str:
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(description)}">
   <link rel="canonical" href="{canonical}">
+  <meta name="robots" content="noindex, follow">
   <link rel="alternate" type="application/rss+xml" title="Молния Тех — RSS" href="https://molniya-tech.ru/rss.xml">
   <meta name="theme-color" content="#FFFEFD">
 
@@ -20192,7 +20094,7 @@ def build_privacy_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20476,7 +20378,7 @@ def build_privacy_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
 </body>
 </html>
 """
@@ -20541,7 +20443,7 @@ def build_terms_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20757,7 +20659,7 @@ def build_terms_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
 </body>
 </html>
 """
@@ -20831,12 +20733,7 @@ def build_trainers_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания тренировок",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -20899,7 +20796,7 @@ def build_trainers_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -21239,7 +21136,7 @@ def build_trainers_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -21314,12 +21211,7 @@ def build_martial_arts_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания залов единоборств",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -21382,7 +21274,7 @@ def build_martial_arts_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -21722,7 +21614,7 @@ def build_martial_arts_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -21797,12 +21689,7 @@ def build_quests_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания сеансов квестов",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -21848,7 +21735,7 @@ def build_quests_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -22179,7 +22066,7 @@ def build_quests_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -22193,7 +22080,7 @@ def build_vr_arena_page() -> str:
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="vr-arena")
 
-    title = "Онлайн-запись на VR-арену и в клуб виртуальной реальности — CRM и расписание"
+    title = "CRM для VR-арены — онлайн-запись и расписание"
     description = (
         "Программа для VR-арен и клубов виртуальной реальности: онлайн-запись 24/7, "
         "свободное перемещение Free-Roam, учёт шлемов, буфер на дезинфекцию и пакеты праздников."
@@ -22254,12 +22141,7 @@ def build_vr_arena_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания сеансов VR-арены",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -22305,7 +22187,7 @@ def build_vr_arena_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -22636,7 +22518,7 @@ def build_vr_arena_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -22711,12 +22593,7 @@ def build_karting_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка расписания заездов картинг-центра",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -22762,7 +22639,7 @@ def build_karting_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -23093,7 +22970,7 @@ def build_karting_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -23168,12 +23045,7 @@ def build_anticafe_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка бронирования комнат и столов антикафе",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -23219,7 +23091,7 @@ def build_anticafe_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -23550,7 +23422,7 @@ def build_anticafe_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -23625,12 +23497,7 @@ def build_saunas_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка шахматки парных банного комплекса",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -23676,7 +23543,7 @@ def build_saunas_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -24007,7 +23874,7 @@ def build_saunas_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -24082,12 +23949,7 @@ def build_glamping_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и настройка шахматки глэмпинг-парка",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -24133,7 +23995,7 @@ def build_glamping_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -24464,7 +24326,7 @@ def build_glamping_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -24478,11 +24340,8 @@ def build_furniture_cleaning_page() -> str:
     nav_html = render_nav_html(active_item="cleaning", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="furniture-cleaning")
 
-    title = "Программа для химчистки мебели: CRM, калькулятор посадочных мест и выезд мастеров"
-    description = (
-        "CRM для выездной химчистки мягкой мебели и ковров: калькулятор стоимости по посадочным местам диванов 24/7, "
-        "маршруты мастеров с экстракторами, фото пятен «до/после» и сдельная зарплата."
-    )
+    title = "CRM для химчистки мебели — заявки и выезд мастеров"
+    description = "CRM для химчистки мебели. Принимайте заявки онлайн, планируйте выезды мастеров, ведите клиентскую базу и контролируйте выполнение заказов."
     canonical = "https://molniya-tech.ru/furniture-cleaning"
 
     faqs = [
@@ -24539,12 +24398,7 @@ def build_furniture_cleaning_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и калькулятор посадочных мест для химчистки",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -24605,7 +24459,7 @@ def build_furniture_cleaning_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -24945,7 +24799,7 @@ def build_furniture_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -25019,12 +24873,7 @@ def build_window_cleaning_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и калькулятор створок для мойки окон",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -25070,7 +24919,7 @@ def build_window_cleaning_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -25401,7 +25250,7 @@ def build_window_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -25476,12 +25325,7 @@ def build_pest_control_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и калькулятор дезинсекции для службы СЭС",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -25527,7 +25371,7 @@ def build_pest_control_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -25858,7 +25702,7 @@ def build_pest_control_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -25934,12 +25778,7 @@ def build_videopavilion_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и шахматка смен для видеопавильона",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -25985,7 +25824,7 @@ def build_videopavilion_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -26295,6 +26134,8 @@ def build_videopavilion_page() -> str:
         </div>
       </section>
 
+
+      <section class="mt-section mt-related" aria-label="Решения для смежных сфер"><h2>Решения для смежных сфер</h2><ul><li><a href="/photostudios">Бронирование фотозалов →</a></li><li><a href="/equipment-rental">Аренда съёмочной техники →</a></li></ul></section>
 {footer_html}
 
     </div>
@@ -26317,7 +26158,7 @@ def build_videopavilion_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -26332,11 +26173,8 @@ def build_recording_studio_page() -> str:
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="recording-studio")
 
-    title = "Онлайн-запись в студию звукозаписи — CRM для подкастных и студий звука"
-    description = (
-        "Система онлайн-бронирования для студий звукозаписи и подкастных: "
-        "почасовая сетка с режиссером и без, микрофоны Shure SM7B, видеосъемка подкастов на 4 камеры, сведение и онлайн-оплата."
-    )
+    title = "CRM для студии звукозаписи и подкастов — бронирование"
+    description = "Онлайн-бронирование студий звукозаписи и подкастов. Управляйте расписанием, арендуемыми залами, услугами, клиентами и оплатой."
     canonical = "https://molniya-tech.ru/recording-studio"
 
     faqs = [
@@ -26393,12 +26231,7 @@ def build_recording_studio_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и почасовая шахматка для студии звукозаписи",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -26444,7 +26277,7 @@ def build_recording_studio_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -26776,7 +26609,7 @@ def build_recording_studio_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -26791,7 +26624,7 @@ def build_equipment_rental_page() -> str:
     nav_html = render_nav_html(active_item="spaces", asset_prefix="")
     footer_html = render_footer_html(asset_prefix="", lead_source="equipment-rental")
 
-    title = "Учет и онлайн-бронирование рентала съемочной техники — CRM для кинорентала"
+    title = "CRM для аренды съёмочной техники — учёт и бронирование"
     description = (
         "Программа для рентала фото- и видеотехники: "
         "суточная шахматка камер Sony FX3/FX6/RED, кинооптики и света, залоги и скоринг, электронные акты приема-передачи."
@@ -26852,12 +26685,7 @@ def build_equipment_rental_page() -> str:
             "operatingSystem": "Web, iOS, Android, macOS, Windows",
             "url": canonical,
             "description": description,
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "RUB",
-                "description": "Бесплатный демо-доступ и шахматка техники для кинорентала",
-            },
+            "offers": crm_subscription_offers(),
             "publisher": {
                 "@type": "Organization",
                 "name": "ООО «МОЛНИЯ ТЕХ»",
@@ -26903,7 +26731,7 @@ def build_equipment_rental_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=footer-1">
+  <link rel="stylesheet" href="/styles.css?v=seo-27">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -27235,7 +27063,7 @@ def build_equipment_rental_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-2"></script>
+  <script src="/script.js?v=seo-27"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>

@@ -109,6 +109,7 @@ services:
       - default
     volumes:
       - ./api:/app:ro
+      - ./sitemap.xml:/sitemap.xml:ro
       - ./blog:/blog-template:ro
       - blog-data:/data
       - leads-data:/leads-data

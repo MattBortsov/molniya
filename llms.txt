@@ -1,0 +1,22 @@
+# Молния Тех
+
+> CRM для сервисного бизнеса. Онлайн-запись, расписание, клиентская база, управление работой сотрудников и расчёт зарплат.
+
+## Сервис
+
+- [Главная](https://molniya-tech.ru/)
+- [Тарифы и условия подключения](https://molniya-tech.ru/pricing)
+- [О компании](https://molniya-tech.ru/about)
+- [Перенос данных из YCLIENTS](https://molniya-tech.ru/yclients)
+- [Перенос данных из DIKIDI](https://molniya-tech.ru/dikidi)
+
+## Бесплатные инструменты
+
+- [Каталог инструментов](https://molniya-tech.ru/tools)
+- [Производственный календарь на 2027 год](https://molniya-tech.ru/tools/calendar)
+- [Калькулятор зарплаты](https://molniya-tech.ru/tools/salary)
+- [Генератор графиков смен](https://molniya-tech.ru/tools/shifts)
+- [Калькулятор экономии на CRM](https://molniya-tech.ru/economy)
+- [Блог](https://molniya-tech.ru/blog)
+
+Карта сайта: https://molniya-tech.ru/sitemap.xml

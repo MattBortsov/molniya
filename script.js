@@ -989,7 +989,7 @@ function initCalendarTool() {
     'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
   ];
 
-  var currentYear = 2026;
+  var currentYear = Number(app.querySelector('[data-cal-year][aria-selected="true"]').dataset.calYear);
   var yearBtns = app.querySelectorAll('[data-cal-year]');
   var monthsGrid = app.querySelector('[data-cal-months]');
   var fromInput = app.querySelector('[data-cal-from]');
@@ -1126,7 +1126,7 @@ function initCalendarTool() {
         var isWeekend = (weekday === 5 || weekday === 6);
 
         if (dayCode === '0') {
-          dayCell.classList.add(isWeekend ? 'mt-cal-day-cell--weekend' : 'mt-cal-day-cell--work');
+          dayCell.classList.add('mt-cal-day-cell--work');
           mWork++;
         } else if (dayCode === '2') {
           dayCell.classList.add('mt-cal-day-cell--short');
@@ -1135,7 +1135,7 @@ function initCalendarTool() {
           mShort++;
         } else {
           dayCell.classList.add(isWeekend ? 'mt-cal-day-cell--weekend' : 'mt-cal-day-cell--holiday');
-          if (!isWeekend) dayCell.title = 'Праздничный день';
+          if (!isWeekend) dayCell.title = 'Выходной или праздничный день';
           mOff++;
         }
 
@@ -1166,7 +1166,13 @@ function initCalendarTool() {
 
     var fromStr = fromInput.value;
     var toStr = toInput.value;
-    if (!fromStr || !toStr) return;
+    if (!fromStr || !toStr || !fromInput.validity.valid || !toInput.validity.valid) {
+      [resPayout, resNet, resCalDays, resWorkDays, resHours, resDayRate, resHourRate].forEach(function(el) {
+        if (el) el.textContent = '—';
+      });
+      if (resNet) resNet.textContent = 'Выберите даты с 2025 по 2027 год';
+      return;
+    }
 
     var fromDate = new Date(fromStr + 'T00:00:00');
     var toDate = new Date(toStr + 'T00:00:00');
@@ -1189,14 +1195,30 @@ function initCalendarTool() {
 
     var cur = new Date(fromDate.getTime());
     var dayCounter = 0;
+    var gross = 0;
+    var dayRate, hourRate, monthDayRate, monthHourRate;
 
     while (cur <= toDate) {
       calDays++;
       var curY = cur.getFullYear();
       var curM = cur.getMonth();
       var curD = cur.getDate();
-      var dataStr = CALENDAR_DATA[curY] || CALENDAR_DATA[2026];
+      var dataStr = CALENDAR_DATA[curY];
       var dayIdx = getDayOfYear(curY, curM, curD);
+      // A period can span months with different working time norms.
+      if (dayCounter === 0 || curD === 1) {
+        var start = dayIdx - curD + 1;
+        var month = dataStr.slice(start, start + getDaysInMonth(curY, curM));
+        var days = month.replace(/1/g, '').length;
+        var hours = days * 8 - month.replace(/[^2]/g, '').length;
+        monthDayRate = salary / days;
+        monthHourRate = salary / hours;
+        if (dayCounter === 0) {
+          dayRate = monthDayRate;
+          hourRate = monthHourRate;
+        }
+      }
+      var previousHours = workHours;
       var code = dataStr.charAt(dayIdx) || '0';
 
       if (schedule === '5/2') {
@@ -1224,39 +1246,11 @@ function initCalendarTool() {
         }
       }
 
+      if (workHours > previousHours) {
+        gross += schedule === '5/2' ? monthDayRate : (workHours - previousHours) * monthHourRate;
+      }
       cur.setDate(cur.getDate() + 1);
       dayCounter++;
-    }
-
-    var baseM = fromDate.getMonth();
-    var baseY = fromDate.getFullYear();
-    var baseData = CALENDAR_DATA[baseY] || CALENDAR_DATA[2026];
-    var baseDaysInM = getDaysInMonth(baseY, baseM);
-    var baseWorkDays = 0;
-    var baseHours = 0;
-
-    for (var d = 1; d <= baseDaysInM; d++) {
-      var dIdx = getDayOfYear(baseY, baseM, d);
-      var c = baseData.charAt(dIdx) || '0';
-      if (c === '0') {
-        baseWorkDays++;
-        baseHours += 8;
-      } else if (c === '2') {
-        baseWorkDays++;
-        baseHours += 7;
-      }
-    }
-    if (baseWorkDays === 0) baseWorkDays = 21;
-    if (baseHours === 0) baseHours = 168;
-
-    var dayRate = salary / baseWorkDays;
-    var hourRate = salary / baseHours;
-
-    var gross = 0;
-    if (schedule === '5/2') {
-      gross = workDays * dayRate;
-    } else {
-      gross = workHours * hourRate;
     }
 
     var net = gross * 0.87;
@@ -1266,8 +1260,9 @@ function initCalendarTool() {
     if (resCalDays) resCalDays.textContent = calDays + ' дн.';
     if (resWorkDays) resWorkDays.textContent = workDays + (schedule === '5/2' ? ' дн.' : ' смен');
     if (resHours) resHours.textContent = workHours.toLocaleString('ru-RU') + ' ч';
-    if (resDayRate) resDayRate.textContent = formatMoney(dayRate);
-    if (resHourRate) resHourRate.textContent = formatMoney(hourRate);
+    var singleMonth = fromStr.slice(0, 7) === toStr.slice(0, 7);
+    if (resDayRate) resDayRate.textContent = singleMonth || !workDays ? formatMoney(dayRate) : formatMoney(gross / workDays) + ' в среднем';
+    if (resHourRate) resHourRate.textContent = singleMonth || !workHours ? formatMoney(hourRate) : formatMoney(gross / workHours) + ' в среднем';
   }
 
   function setPreset(presetKey) {
@@ -1277,6 +1272,7 @@ function initCalendarTool() {
     if (presetKey === 'current-month') {
       var today = new Date();
       var m = (today.getFullYear() === nowY) ? today.getMonth() : 0;
+      app.querySelector('[data-cal-preset="current-month"]').textContent = MONTH_NAMES[m];
       var lastD = getDaysInMonth(nowY, m);
       fromInput.value = nowY + '-' + pad(m + 1) + '-01';
       toInput.value = nowY + '-' + pad(m + 1) + '-' + pad(lastD);
@@ -1314,6 +1310,7 @@ function initCalendarTool() {
 
         for (var j = 0; j < yearBtns.length; j++) {
           yearBtns[j].classList.toggle('is-active', yearBtns[j] === btn);
+          yearBtns[j].setAttribute('aria-selected', String(yearBtns[j] === btn));
         }
 
         renderCalendar(currentYear);
@@ -1935,16 +1932,22 @@ function initToolRating() {
       var countEl = wrapper.querySelector('[data-rating-count]');
       var statusEl = wrapper.querySelector('[data-rating-status]');
       var storageKey = 'molniya_rated_' + toolSlug;
-      var baseCount = 1902;
+      var baseCount = countEl ? Number(countEl.textContent.replace(/[^0-9]/g, '')) : 0;
 
+      var savedVote = 0;
       var hasVoted = false;
       try {
-        hasVoted = !!localStorage.getItem(storageKey);
+        savedVote = Number(localStorage.getItem(storageKey));
+        hasVoted = savedVote >= 1 && savedVote <= 5;
       } catch (e) {}
 
       if (hasVoted && countEl) {
         countEl.textContent = (baseCount + 1).toLocaleString('ru-RU');
         if (statusEl) statusEl.textContent = 'Вы уже оценили этот инструмент';
+      }
+
+      if (hasVoted) {
+        for (var i = 0; i < stars.length; i++) stars[i].classList.toggle('is-active', i < savedVote);
       }
 
       function highlightStars(upto) {
@@ -4531,10 +4534,10 @@ function initApp() {
   initVisibilityGallery();
   initRequisitesCopy();
   initCalendarTool();
+  initToolRating();
   initInnChecker();
   initMarginCalculator();
   initCarwashWeather();
-  initToolRating();
   initQrGenerator();
   initSalaryCalculator();
   initPricelistConstructor();

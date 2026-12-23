@@ -9,6 +9,7 @@ import os
 import re
 import threading
 import uuid
+from xml.etree import ElementTree
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -260,10 +261,112 @@ def render_blog(articles: list[dict[str, Any]] | None = None) -> str:
     return page.split("<!-- POSTS START -->", 1)[0] + content + page.split("<!-- POSTS END -->", 1)[1]
 
 
+# Editorial links for the published articles. New articles retain the content sent by SeoSmith.
+ARTICLE_SEO = {
+    'analitika-i-prognozy-sprosa-ii-dlya-servisnogo-biznesa': (
+        'Аналитика и прогноз спроса в сервисном бизнесе',
+        [
+            ('/tools/margin', 'рассчитать маржинальность бизнеса'),
+            ('/pricing', 'посмотреть тарифы Молнии'),
+        ],
+    ),
+    'chto-delat-esli-master-uvel-klientov-iz-salona-ili': (
+        'Как защитить базу клиентов, если мастер ушёл',
+        [
+            ('/beauty', 'CRM для салона красоты'),
+            ('/about', 'возможности Молнии'),
+        ],
+    ),
+    'crm-dlia-vyezdnogo-servisa-kak-molniia-optimiziruet': (
+        None,
+        [
+            ('/cleaning', 'CRM для клининга'),
+            ('/tools/shifts', 'график смен выездной команды'),
+        ],
+    ),
+    'crm-raschet-zarplaty-masterov-kak-avtomatizirovat': (
+        'CRM для расчёта зарплаты мастеров',
+        [
+            ('/tools/salary', 'калькулятор зарплаты мастеров'),
+            ('/tools/shifts', 'график смен'),
+        ],
+    ),
+    'kak-mebelnym-shourumam-uvelichit-prodazhi-s-primerkoy-v-interiere': (
+        'Как мебельным шоурумам увеличить продажи',
+        [
+            ('/spaces', 'онлайн-бронирование пространств'),
+        ],
+    ),
+    'kak-organizovat-zapis-klientov-bez-nakladok-v-raspisanii': (
+        None,
+        [
+            ('/tools/shifts', 'составить график смен'),
+            ('/tools/calendar', 'рассчитать рабочие дни'),
+        ],
+    ),
+    'kak-perenesti-klientov-i-budushchie-zapisi-iz-tablits-v-crm': (
+        None,
+        [
+            ('/yclients', 'перейти с YCLIENTS'),
+            ('/dikidi', 'перейти с DIKIDI'),
+        ],
+    ),
+    'kak-rasschityvat-zarplatu-masterov-po-vypolnennym-rabotam': (
+        None,
+        [
+            ('/tools/salary', 'рассчитать зарплату мастеров'),
+            ('/tools/calendar', 'нормы рабочего времени'),
+        ],
+    ),
+    'kak-vybrat-crm-dlia-servisnogo-biznesa-poshagovoe': (
+        None,
+        [
+            ('/economy', 'сравнить расходы на CRM'),
+            ('/pricing', 'тарифы Молнии'),
+        ],
+    ),
+    'obnovleniya-molnii-dinamicheskie-tseny-telegram-i-novye-roli': (
+        'Обновления Молнии — цены, роли и уведомления',
+        [
+            ('/about', 'обзор платформы'),
+            ('/start', 'попробовать Молнию'),
+        ],
+    ),
+    'pochemu-chat-boty-dlia-biznesa-ne-spasaiut-servis': (
+        None,
+        [
+            ('/beauty', 'CRM для записи клиентов'),
+            ('/tools/qr', 'создать QR-код записи'),
+        ],
+    ),
+    'poshagovyj-gajd-po-nastrojke-molnii-pod-vash-biznes': (
+        'Как настроить CRM Молния под свой бизнес',
+        [
+            ('/start', 'получить тестовый доступ'),
+            ('/tools/shifts', 'настроить график смен'),
+        ],
+    ),
+}
+
+
+def _article_body(article: dict[str, Any]) -> str:
+    body = article["body_html"]
+    # Internal links must preserve the session's original marketing attribution.
+    body = re.sub(r'(href=["\']https://molniya-tech\.ru/spaces)\?utm_source=molniya_blog[^"\'<>]*(?=["\'])', r'\1', body)
+    _, related = ARTICLE_SEO.get(article["slug"], (None, ()))
+    related = [(url, label) for url, label in related if f'href="{url}"' not in body and f'href="{SITE_URL}{url}"' not in body]
+    if related:
+        links = ", ".join('<a href="' + _escape(url) + '">' + _escape(label) + '</a>' for url, label in related)
+        body += '<p class="mt-article-related">Материалы и инструменты по теме — ' + links + '.</p>'
+    return body
+
+
 def render_article(article: dict[str, Any]) -> str:
     page = (TEMPLATE_DIR / "index.html").read_text(encoding="utf-8")
-    title = article["meta"].get("title") or article["title"]
+    title = ARTICLE_SEO.get(article["slug"], (None, ()))[0] or article["meta"].get("title") or article["title"]
     description = _description(article)
+    if article["slug"] == "chto-delat-esli-master-uvel-klientov-iz-salona-ili":
+        description = "Что делать, если сотрудник уводит клиентов. Как организовать доступ к клиентской базе, связь с посетителями и работу команды в CRM."
     canonical = f"{SITE_URL}/blog/{quote(article['slug'])}"
     keywords = article["meta"].get("keywords") or ""
     if isinstance(keywords, list):
@@ -323,7 +426,7 @@ def render_article(article: dict[str, Any]) -> str:
         '<a class="mt-article-back" href="/blog">← Все статьи</a>'
         '<div class="mt-eyebrow">Блог Молнии</div>'
         '<h1 class="mt-section-title">' + _escape(article["title"]) + '</h1>'
-        + intro + summary + '<div class="mt-article-body">' + article["body_html"] + '</div>'
+        + intro + summary + '<div class="mt-article-body">' + _article_body(article) + '</div>'
         + faq_html
         + '</div></section>\n'
     )
@@ -332,7 +435,19 @@ def render_article(article: dict[str, Any]) -> str:
 
 def render_sitemap(articles: list[dict[str, Any]] | None = None) -> str:
     rows = articles if articles is not None else (row for _, row in _articles())
-    urls = ["/", "/auto", "/detailing", "/tire-service", "/beauty", "/barbershop", "/nails", "/brows", "/epilation", "/tattoo", "/health", "/massage", "/psychologist", "/psychotherapist", "/stretching", "/yoga", "/trainers", "/martial-arts", "/spaces", "/photostudios", "/videopavilion", "/recording-studio", "/equipment-rental", "/quests", "/vr-arena", "/karting", "/anticafe", "/saunas", "/glamping", "/cleaning", "/furniture-cleaning", "/window-cleaning", "/pest-control", "/education", "/dance", "/kids-center", "/pets", "/repair", "/pricing", "/economy", "/dikidi", "/yclients", "/about", "/requisites", "/privacy", "/terms", "/calendar", "/inn", "/margin", "/carwash-weather", "/qr", "/blog"] + [f"/blog/{quote(row['slug'])}" for row in rows]
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
-        f'  <url><loc>{xml_escape(SITE_URL + path)}</loc></url>\n' for path in urls
-    ) + '</urlset>\n'
+    sitemap_path = Path(__file__).resolve().parent.parent / "sitemap.xml"
+    sitemap = ElementTree.parse(sitemap_path)
+    namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    entries = []
+    for entry in sitemap.findall("s:url", namespace):
+        url = entry.findtext("s:loc", namespaces=namespace)
+        if not url or not url.startswith(SITE_URL + "/"):
+            continue
+        lastmod = entry.findtext("s:lastmod", namespaces=namespace)
+        lastmod_xml = f"<lastmod>{xml_escape(lastmod)}</lastmod>" if lastmod else ""
+        entries.append(f"  <url><loc>{xml_escape(url)}</loc>{lastmod_xml}</url>\n")
+    entries.extend(
+        f'  <url><loc>{xml_escape(SITE_URL + "/blog/" + quote(row["slug"]))}</loc></url>\n'
+        for row in rows
+    )
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(entries) + '</urlset>\n'

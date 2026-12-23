@@ -861,7 +861,7 @@ class MolniyaApiHandler(BaseHTTPRequestHandler):
     def _handle_calendar(self) -> None:
         from urllib.parse import parse_qs
         query = parse_qs(urlsplit(self.path).query)
-        year_param = query.get("year", ["2026"])[0]
+        year_param = query.get("year", ["2027"])[0]
         try:
             year = int(year_param)
             if not (2020 <= year <= 2035):
