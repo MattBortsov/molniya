@@ -14,6 +14,7 @@ from typing import Any
 
 
 SITE_ROOT = Path(__file__).resolve().parent.parent
+SUBMIT_CONSENT_TEXT = "Нажимая на кнопку, вы соглашаетесь на обработку персональных данных в соответствии с политикой конфиденциальности."
 CONSENT_TEXT = "Я даю своё согласие на обработку персональных данных в соответствии с политикой конфиденциальности."
 POLICY_URL = "https://molniya-tech.ru/privacy"
 FORM_NAMES = {
@@ -192,6 +193,8 @@ def init_db() -> None:
             connection.execute("ALTER TABLE leads ADD COLUMN source_slug TEXT NOT NULL DEFAULT 'home'")
         if "form_name" not in columns:
             connection.execute("ALTER TABLE leads ADD COLUMN form_name TEXT NOT NULL DEFAULT 'Главная — бесплатный доступ'")
+        if "consent_method" not in columns:
+            connection.execute("ALTER TABLE leads ADD COLUMN consent_method TEXT NOT NULL DEFAULT 'checkbox'")
         if "utm_json" not in columns:
             connection.execute("ALTER TABLE leads ADD COLUMN utm_json TEXT NOT NULL DEFAULT '{}'")
 
@@ -210,7 +213,8 @@ def save_lead(lead: dict[str, Any]) -> dict[str, Any]:
         "phone": lead["phone"],
         "source_slug": lead.get("source_slug", "home"),
         "form_name": lead.get("form_name", FORM_NAMES["home"]),
-        "consent_text": CONSENT_TEXT,
+        "consent_method": lead.get("consent_method", "checkbox"),
+        "consent_text": SUBMIT_CONSENT_TEXT if lead.get("consent_method") == "submit_v1" else CONSENT_TEXT,
         "consent_document_sha256": policy_sha256,
         "utm": utm,
     }
@@ -222,12 +226,12 @@ def save_lead(lead: dict[str, Any]) -> dict[str, Any]:
         connection.execute(
             """INSERT INTO leads
                (id, received_at_utc, name, email, phone, source_slug, form_name,
-                consent_checked, consent_text, consent_document_sha256, utm_json)
-               VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?)""",
+                consent_checked, consent_method, consent_text, consent_document_sha256, utm_json)
+               VALUES (?, ?, ?, ?, ?, ?, ?, 1, ?, ?, ?, ?)""",
             (
                 record["id"], record["received_at_utc"], record["name"], record["email"],
                 record["phone"], record["source_slug"], record["form_name"],
-                record["consent_text"], record["consent_document_sha256"],
+                record["consent_method"], record["consent_text"], record["consent_document_sha256"],
                 json.dumps(utm, ensure_ascii=False),
             ),
         )
@@ -252,7 +256,7 @@ def pending_telegram_leads(limit: int = 20) -> list[dict[str, Any]]:
     with closing(_connect()) as connection:
         rows = connection.execute(
             """SELECT id, received_at_utc, name, email, phone, source_slug, form_name,
-                      consent_text, consent_document_sha256, utm_json
+                      consent_method, consent_text, consent_document_sha256, utm_json
                FROM leads
                WHERE telegram_sent_at_utc IS NULL
                  AND (telegram_last_attempt_at_utc IS NULL OR telegram_last_attempt_at_utc <= ?)

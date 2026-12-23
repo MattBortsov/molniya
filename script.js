@@ -311,8 +311,8 @@ function initContacts() {
           <label class="mt-lead-field">Email<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
         </div>
         <input class="mt-lead-honeypot" name="website" type="text" tabindex="-1" aria-hidden="true" autocomplete="off">
-        <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Соглашаюсь на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
         <button type="submit" class="mt-btn mt-btn-cta mt-lead-submit">Оставить заявку</button>
+        <p class="mt-lead-consent" data-consent="submit_v1">Нажимая на кнопку, вы соглашаетесь на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</p>
         <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
       </form>
       <div class="mt-messengers">
@@ -784,7 +784,7 @@ function initLeadForm() {
             email: form.elements.email.value.trim(),
             phone: form.elements.phone.value.trim(),
             source: form.dataset.leadSource,
-            consent: form.elements.consent.checked,
+            consent: form.querySelector('[data-consent]')?.dataset.consent ?? form.elements.consent?.checked,
             website: form.elements.website.value,
             utm: collectLeadUtms()
           }),

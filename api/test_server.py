@@ -98,6 +98,17 @@ class LeadFormTests(unittest.TestCase):
         send.assert_called_once()
         self.assertEqual(send.call_args.args[0]["id"], stored[0]["id"])
 
+    def test_submit_notice_saved_without_checkbox(self) -> None:
+        payload = {"name": "Анна", "email": "anna@example.com", "phone": "+79991234567", "consent": "submit_v1"}
+        with patch("server.rate_limit_allows", return_value=True), patch("server.send_lead_to_telegram"):
+            self.assertEqual(self.post_lead(payload)[0], 200)
+        stored = self.stored_leads()[0]
+        self.assertEqual(stored["consent_method"], "submit_v1")
+        self.assertEqual(stored["consent_text"], lead_store.SUBMIT_CONSENT_TEXT)
+        for invalid in (None, False, 1, "unknown"):
+            with self.assertRaises(ValueError):
+                validate_lead(dict(payload, consent=invalid))
+
     def test_invalid_contact_or_missing_consent_is_rejected(self) -> None:
         payload = {"name": "А", "email": "wrong", "phone": "123", "consent": False}
         with patch("server.rate_limit_allows", return_value=True), patch("server.send_lead_to_telegram") as send:

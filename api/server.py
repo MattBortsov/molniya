@@ -599,7 +599,8 @@ def _clean_utm(payload: dict[str, Any]) -> dict[str, str]:
 
 def validate_lead(payload: Any) -> dict[str, Any]:
     """Accept contact fields, source, and sanitized UTM parameters."""
-    if not isinstance(payload, dict) or payload.get("consent") is not True:
+    consent = payload.get("consent") if isinstance(payload, dict) else None
+    if consent is not True and consent != "submit_v1":
         raise ValueError("Подтвердите согласие на обработку данных")
 
     fields: dict[str, Any] = {}
@@ -619,6 +620,7 @@ def validate_lead(payload: Any) -> dict[str, Any]:
     source = payload.get("source", "home")
     if not isinstance(source, str) or source not in lead_store.FORM_NAMES:
         raise ValueError("Неизвестная форма заявки")
+    fields["consent_method"] = "checkbox" if consent is True else "submit_v1"
     fields["source_slug"] = source
     fields["form_name"] = lead_store.FORM_NAMES[source]
     fields["utm"] = _clean_utm(payload)

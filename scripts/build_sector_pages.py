@@ -293,12 +293,6 @@ def render_footer_nav_html() -> str:
               <a class="mt-footer-link" href="/tools/inn">Проверка по ИНН</a>
             </div>
             <div class="mt-footer-nav-group">
-              <h3>Информация</h3>
-              <a class="mt-footer-link" href="/requisites">Реквизиты</a>
-              <a class="mt-footer-link" href="/privacy">Конфиденциальность</a>
-              <a class="mt-footer-link" href="/terms">Пользовательское соглашение</a>
-            </div>
-            <div class="mt-footer-nav-group">
               <h3>Контакты</h3>
               <a class="mt-footer-link mt-footer-contact-item" href="tel:+78127242124">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
@@ -313,7 +307,7 @@ def render_footer_nav_html() -> str:
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.3 2.9 11.64c-1.07.43-1.06 1.03-.2 1.3l4.88 1.52 1.88 5.78c.23.63.41.88.86.88.45 0 .64-.2.88-.5l2.35-2.28 4.9 3.62c.9.5 1.55.24 1.78-.83l3.2-15.1c.33-1.31-.5-1.9-1.37-1.5z"/></svg>
                 </a>
                 <a class="mt-footer-social-btn" href="https://vk.ru/molniya_tech" target="_blank" rel="nofollow noopener noreferrer" aria-label="ВКонтакте" title="ВКонтакте">
-                  <img src="/assets/img/channels/vk.svg" width="20" height="20" alt="">
+                  <span class="mt-footer-vk" aria-hidden="true"></span>
                 </a>
                 <a class="mt-footer-social-btn" href="https://www.linkedin.com/company/molniya-tech" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.68 1.68 0 0 0 0-3.36 1.68 1.68 0 0 0 0 3.36m1.39 9.74v-8.37H5.07v8.37z"/></svg>
@@ -353,8 +347,8 @@ def _render_showcase_footer(
                   <label class="mt-lead-field" for="{field_prefix}-email">Почта<input id="{field_prefix}-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required></label>
                 </div>
                 <div class="mt-lead-honeypot" aria-hidden="true"><label for="{field_prefix}-website">Сайт</label><input id="{field_prefix}-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-                <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
                 <button class="mt-btn mt-btn-cta mt-lead-submit" type="submit">{html.escape(submit_label)}</button>
+                <p class="mt-lead-consent" data-consent="submit_v1">Нажимая на кнопку, вы соглашаетесь на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</p>
                 <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
               </form>
             </div>
@@ -385,13 +379,16 @@ def _render_showcase_footer(
             <div class="mt-footer-brand">
               <img class="mt-footer-brand-logo" src="/assets/img/logo/molniya-logo-horizontal-white.svg" width="327" height="96" alt="Молния Тех">
             </div>
-            <p class="mt-footer-sub">Больше записей. Меньше ручной работы.</p>
+            <p class="mt-footer-sub">Молния Тех — разработчик CRM для сферы услуг. В Молнии можно вести запись клиентов, управлять расписанием и рассчитывать зарплаты.</p>
             <p class="mt-footer-legal">ООО «МОЛНИЯ ТЕХ» · ИНН 7806637461 · ОГРН 1267800068458 · Санкт-Петербург</p>
+            <a class="mt-footer-link" href="/requisites">Реквизиты</a>
           </div>
 {footer_nav_html}
         </div>
         <div class="mt-footer-bottom">
           <p class="mt-footer-copy">© 2026 ООО «МОЛНИЯ ТЕХ»</p>
+          <a class="mt-footer-link" href="/privacy">Конфиденциальность</a>
+          <a class="mt-footer-link" href="/terms">Пользовательское соглашение</a>
         </div>
       </footer>'''
 
@@ -621,7 +618,7 @@ def build_auto_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -987,7 +984,7 @@ def build_auto_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -1106,7 +1103,7 @@ def build_detailing_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -1446,7 +1443,7 @@ def build_detailing_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -1587,7 +1584,7 @@ def build_tire_service_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -1924,7 +1921,7 @@ def build_tire_service_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -2071,7 +2068,7 @@ def build_beauty_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -2476,7 +2473,7 @@ def build_beauty_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -2618,7 +2615,7 @@ def build_barbershop_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -2959,7 +2956,7 @@ def build_barbershop_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -3101,7 +3098,7 @@ def build_nails_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -3441,7 +3438,7 @@ def build_nails_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -3583,7 +3580,7 @@ def build_massage_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -3923,7 +3920,7 @@ def build_massage_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -4065,7 +4062,7 @@ def build_brows_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -4405,7 +4402,7 @@ def build_brows_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -4547,7 +4544,7 @@ def build_epilation_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -4887,7 +4884,7 @@ def build_epilation_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -5006,7 +5003,7 @@ def build_tattoo_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -5346,7 +5343,7 @@ def build_tattoo_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -5459,7 +5456,7 @@ def build_health_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -5877,7 +5874,7 @@ def build_health_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -6018,7 +6015,7 @@ def build_spaces_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -6457,7 +6454,7 @@ def build_spaces_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -6598,7 +6595,7 @@ def build_photostudios_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -6956,7 +6953,7 @@ def build_photostudios_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -7097,7 +7094,7 @@ def build_cleaning_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -7487,7 +7484,7 @@ def build_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -7629,7 +7626,7 @@ def build_psychologist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -7987,7 +7984,7 @@ def build_psychologist_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -8129,7 +8126,7 @@ def build_psychotherapist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -8479,7 +8476,7 @@ def build_psychotherapist_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -8621,7 +8618,7 @@ def build_stretching_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -8979,7 +8976,7 @@ def build_stretching_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -9123,7 +9120,7 @@ def build_yoga_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -9481,7 +9478,7 @@ def build_yoga_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -9515,7 +9512,7 @@ def build_thanks_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -9574,7 +9571,7 @@ def build_thanks_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 """
@@ -9660,7 +9657,7 @@ def build_start_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -9710,8 +9707,8 @@ def build_start_page() -> str:
                     </label>
                   </div>
                   <div class="mt-lead-honeypot" aria-hidden="true"><label for="lead-website">Сайт</label><input id="lead-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-                  <label class="mt-lead-consent"><input name="consent" type="checkbox" required><span>Я даю своё согласие на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</span></label>
                   <button class="mt-btn mt-btn-cta mt-lead-submit mt-start-submit" type="submit">Получить тестовый доступ</button>
+                  <p class="mt-lead-consent" data-consent="submit_v1">Нажимая на кнопку, вы соглашаетесь на обработку персональных данных в соответствии с <a href="/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</p>
                   <p class="mt-lead-status" data-lead-status role="status" aria-live="polite"></p>
                 </form>
               </div>
@@ -9742,7 +9739,7 @@ def build_start_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 """
@@ -9889,7 +9886,7 @@ def build_calendar_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -10313,7 +10310,7 @@ def build_calendar_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 '''
@@ -10461,7 +10458,7 @@ def build_inn_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -10880,7 +10877,7 @@ def build_inn_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 '''
@@ -11028,7 +11025,7 @@ def build_margin_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -11536,7 +11533,7 @@ def build_margin_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 '''
@@ -11683,7 +11680,7 @@ def build_carwash_weather_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -12077,7 +12074,7 @@ def build_carwash_weather_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 '''
@@ -12222,7 +12219,7 @@ def build_qr_page() -> str:
   <meta name="twitter:description" content="{html.escape(description)}">
   <meta name="twitter:image" content="https://molniya-tech.ru/assets/img/logo/molniya-logo-horizontal.svg">
 
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
   {json_ld_str}
   </script>
@@ -12659,7 +12656,7 @@ def build_qr_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 '''
@@ -12805,7 +12802,7 @@ def build_salary_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -13334,7 +13331,7 @@ def build_salary_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 '''
@@ -13475,7 +13472,7 @@ def build_education_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -13858,7 +13855,7 @@ def build_education_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -13977,7 +13974,7 @@ def build_dance_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -14317,7 +14314,7 @@ def build_dance_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -14436,7 +14433,7 @@ def build_kids_center_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -14776,7 +14773,7 @@ def build_kids_center_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -14917,7 +14914,7 @@ def build_pets_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -15277,7 +15274,7 @@ def build_pets_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -15418,7 +15415,7 @@ def build_repair_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -15778,7 +15775,7 @@ def build_repair_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -15929,7 +15926,7 @@ def build_dikidi_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -16351,7 +16348,7 @@ def build_dikidi_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=1"></script>
 </body>
 </html>
@@ -16493,7 +16490,7 @@ def build_yclients_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -16920,7 +16917,7 @@ def build_yclients_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=1"></script>
 </body>
 </html>
@@ -17069,7 +17066,7 @@ def build_pricelist_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -17467,7 +17464,7 @@ def build_pricelist_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=lead-1" defer></script>
+    <script src="/script.js?v=lead-2" defer></script>
   </div>
 </body>
 </html>'''
@@ -17614,7 +17611,7 @@ def build_acquiring_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -18088,7 +18085,7 @@ def build_acquiring_page() -> str:
       <button class="mt-cookie-btn" id="mt-cookie-accept" type="button">Хорошо</button>
     </div>
 
-    <script src="/script.js?v=lead-1" defer></script>
+    <script src="/script.js?v=lead-2" defer></script>
   </div>
 </body>
 </html>'''
@@ -18323,7 +18320,7 @@ def build_tools_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -18434,7 +18431,7 @@ def build_tools_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>'''
 
@@ -18578,7 +18575,7 @@ def build_shifts_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -18958,7 +18955,7 @@ def build_shifts_page() -> str:
     </div>
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>'''
 
@@ -19524,9 +19521,15 @@ def build_about_page() -> str:
     nav_html = render_nav_html(active_item="about", asset_prefix="", beta_cta=True)
     footer_html = render_footer_html(asset_prefix="", lead_source="about")
 
-    title = "О компании Молния Тех — разработчик CRM платформы для сервисного бизнеса"
+    title = "О компании Молния Тех — разработчик CRM-платформы для сервисного бизнеса"
     description = "«Молния Тех» помогает бизнесу в сфере услуг принимать записи онлайн, управлять загрузкой и сокращать ручную работу. Расписание, клиенты и расчёты с командой в одной CRM."
     canonical = "https://molniya-tech.ru/about"
+
+    motto = "Меньше времени на таблицы. Больше внимания клиентам."
+    motto_html = " ".join(
+        f'<span data-mt-reveal data-mt-delay="{i * 75}">{word}</span>'
+        for i, word in enumerate(motto.split())
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="ru">
@@ -19596,7 +19599,7 @@ def build_about_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -19617,128 +19620,62 @@ def build_about_page() -> str:
 
 {nav_html}
 
-      <main class="mt-main" id="main-content">
-
-        <!-- ABOUT HERO -->
-        <section class="mt-section mt-hero--about mt-reveal" data-screen-label="О компании" data-mt-reveal>
-          <div class="mt-about-hero-full">
-            <h1 class="mt-about-hero-title">Молния Тех: наводим порядок в операциях сервисного бизнеса</h1>
-            <p class="mt-about-hero-anchor">Принимайте записи онлайн, следите за выполнением работ и рассчитывайтесь с командой в одной системе. Меньше ручных операций — больше времени на клиентов.</p>
-            <p class="mt-about-hero-lead">«Молния Тех» создаёт операционно-аналитическую платформу для сервисного бизнеса: автосервисов, детейлинга, салонов красоты, клиник, груминга и аренды пространств. Мы убрали перегруженные меню, зависания и скрытые доплаты за мастеров, чтобы команды управляли записью, процессами и финансами на высокой скорости и с полным контролем.</p>
+      <main class="mt-main company" id="main-content">
+        <section class="company-intro" data-screen-label="О компании">
+          <div>
+            <p class="company-label">Молния Тех · Санкт-Петербург</p>
+            <h1>Делаем CRM для тех, кто работает с людьми</h1>
+            <p>Мы создаём «Молнию» для салонов, мастерских и других команд в сфере услуг. Собираем запись, склад и расчёт зарплат в одной системе, чтобы у вас оставалось больше времени на клиентов.</p>
+            <a class="mt-btn mt-btn-cta" href="#beta-title">Попробовать 14 дней бесплатно →</a>
+          </div>
+          <div class="company-photo">
+            <img src="/assets/img/blog/crm_front_desk_client.jpg" alt="Администратор встречает клиента" fetchpriority="high">
+            <img src="/assets/img/logo/molniya-mark-mono-white.svg" alt="" width="64" height="64">
           </div>
         </section>
 
-        <!-- MISSION & PRINCIPLES -->
-        <section class="mt-section mt-reveal" data-mt-reveal>
-          <div class="mt-section-head">
-            <h2 class="mt-section-title">Каким должен быть софт для сферы услуг</h2>
-            <p class="mt-section-sub">Сервисный бизнес зарабатывает на качестве и внимании к клиентам, а не на борьбе с медленными программами.</p>
-          </div>
-          <div class="mt-overview-grid mt-overview-grid--split-3">
-            <article class="mt-overview-card">
-              <h3>Скорость отклика <span class="mt-overview-hook">0.2 секунды</span></h3>
-              <p>Программа мгновенно открывается в браузере любого устройства — на смартфонах мастеров, планшетах администраторов и ноутбуках. Никаких подвисаний в часы пик.</p>
-            </article>
-            <article class="mt-overview-card">
-              <h3>Честные тарифы <span class="mt-overview-hook">без скрытых доплат</span></h3>
-              <p>Фиксированная стоимость без поборов за каждого нового мастера в штате и наценок на SMS — сервисные уведомления клиентам уходят в мессенджер бесплатно.</p>
-            </article>
-            <article class="mt-overview-card">
-              <h3>Единая система <span class="mt-overview-hook">вместо десятка сервисов</span></h3>
-              <p>Запись, этапы выполнения работ, списание материалов со склада по себестоимости и расчёт зарплат объединены без ручных таблиц и костылей.</p>
-            </article>
+        <section class="company-values">
+          <h2>{motto_html}</h2>
+          <div>
+            <article><h3>Доступ с любого экрана</h3><p>Мастер видит записи на телефоне, администратор управляет сменой на компьютере. Обоим достаточно браузера.</p></article>
+            <article><h3>Одна цена для команды</h3><p>Наняли ещё одного мастера? Добавьте его в расписание. Стоимость подписки останется прежней.</p><a href="/pricing">Посмотреть тарифы →</a></article>
+            <article><h3>Помощь при переходе</h3><p>Вместе решим, что перенести из вашей CRM. Поможем с выгрузкой и настроим услуги, роли и расписание.</p><a href="#beta-title">Обсудить перенос →</a></article>
           </div>
         </section>
 
-        <!-- PRODUCT OVERVIEW -->
-        <section class="mt-section mt-reveal" data-mt-reveal>
-          <div class="mt-section-head">
-            <h2 class="mt-section-title">Что умеет платформа Молния</h2>
-            <p class="mt-section-sub">Все ключевые инструменты для управления записью, процессами и финансами.</p>
+        <section class="company-day">
+          <div>
+            <p class="company-label">Внутри продукта</p>
+            <h2>Рабочий день с Молнией</h2>
+            <img src="/assets/img/schedule.jpg" width="1710" height="983" loading="lazy" alt="Журнал записи в Молнии с расписанием по рабочим местам">
           </div>
-          <div class="mt-overview-grid mt-overview-grid--split-6">
-            <article class="mt-overview-card">
-              <h3><span class="mt-overview-hook">Онлайн-запись</span> и календарь</h3>
-              <p>Удобный виджет 24/7 для сайта, карт и соцсетей. Клиенты сами бронируют слоты, а расписание защищено от накладок и пустых окон.</p>
-            </article>
-            <article class="mt-overview-card">
-              <h3>Уведомления <span class="mt-overview-hook">в мессенджер</span></h3>
-              <p>Автоматические подтверждения и напоминания о визите за 24 и 2 часа без платных пакетов SMS (0 ₽ за отправку сообщений).</p>
-            </article>
-            <article class="mt-overview-card">
-              <h3>Этапы и <span class="mt-overview-hook">чек-листы работ</span></h3>
-              <p>Кастомные цепочки статусов под ваше направление: от фотофиксации при приёмке до чек-листа мастера и контроля качества при выдаче.</p>
-            </article>
-            <article class="mt-overview-card">
-              <h3>Склад и <span class="mt-overview-hook">расходные материалы</span></h3>
-              <p>Автоматическое списание запчастей и материалов со склада по себестоимости в момент закрытия заказ-наряда.</p>
-            </article>
-            <article class="mt-overview-card">
-              <h3>Расчёт зарплат <span class="mt-overview-hook">и мотивация</span></h3>
-              <p>Гибкие сдельные ставки, проценты от услуг и продаж. Прозрачные начисления рассчитываются автоматически за смену.</p>
-            </article>
-            <article class="mt-overview-card">
-              <h3>AI-прогнозирование <span class="mt-overview-hook">— в разработке</span></h3>
-              <p>Развиваем подсказки по спросу, загрузке и выручке на данных бизнеса. Уже сейчас фактические показатели помогают видеть результаты работы.</p>
-            </article>
-          </div>
+          <ol>
+            <li><h3>До визита</h3><p>Клиент выбирает время на сайте, в соцсетях или на картах. Запись появляется в журнале, а напоминание приходит в мессенджер.</p></li>
+            <li><h3>Во время работы</h3><p>Мастер отмечает этапы в чек-листе. Администратор видит, как идёт работа. Когда заказ готов, система списывает материалы со склада.</p></li>
+            <li><h3>В конце смены</h3><p>Руководитель видит выручку за день. Молния считает зарплату каждого сотрудника с учётом ставок и процентов от услуг и продаж.</p></li>
+          </ol>
         </section>
 
-        <!-- SECTORS -->
-        <section class="mt-section mt-reveal" data-mt-reveal>
-          <div class="mt-section-head">
-            <h2 class="mt-section-title">Решения под особенности вашего бизнеса</h2>
-            <p class="mt-section-sub">Каждая отрасль получает готовую конфигурацию с нужными статусами и спецификой.</p>
-          </div>
-          <div class="mt-about-grid-4">
-            <a class="mt-about-card" href="/auto">
-              <h3><span class="mt-overview-hook">Автобизнес →</span></h3>
-              <p>Детейлинг, автомойки, автосервисы и шиномонтаж: учет боксов, чек-листы кузова, склад автозапчастей и нормы времени.</p>
-            </a>
-            <a class="mt-about-card" href="/beauty">
-              <h3><span class="mt-overview-hook">Красота →</span></h3>
-              <p>Салоны красоты, барбершопы, ногтевые студии: график мастеров, карточки гостей, формулы окрашивания и списание косметики.</p>
-            </a>
-            <a class="mt-about-card" href="/health">
-              <h3><span class="mt-overview-hook">Здоровье →</span></h3>
-              <p>Клиники, стоматологии, массажные центры: электронные медкарты, протоколы приемов и учет расходных материалов.</p>
-            </a>
-            <a class="mt-about-card" href="/spaces">
-              <h3><span class="mt-overview-hook">Аренда пространств →</span></h3>
-              <p>Коворкинги, лофты, спортивные залы: интерактивная шахматка броней, учет залогов и доп. оборудования без накладок.</p>
-            </a>
-            <a class="mt-about-card" href="/photostudios">
-              <h3><span class="mt-overview-hook">Фотостудии →</span></h3>
-              <p>Интерьерные фотостудии, циклорамы, видеопавильоны: интерактивная шахматка залов, учет света, насадок и предоплат.</p>
-            </a>
-            <a class="mt-about-card" href="/cleaning">
-              <h3><span class="mt-overview-hook">Клининг →</span></h3>
-              <p>Уборка квартир, офисов, химчистка мебели: расписание выездных бригад, калькулятор метража и сдельная зарплата клинеров.</p>
-            </a>
-            <a class="mt-about-card" href="/education">
-              <h3><span class="mt-overview-hook">Образование →</span></h3>
-              <p>Курсы, студии танцев, языковые школы: расписание аудиторий, учет абонементов, посещаемость и зарплаты преподавателей.</p>
-            </a>
-            <a class="mt-about-card" href="/pets">
-              <h3><span class="mt-overview-hook">Груминг →</span></h3>
-              <p>Груминг-салоны: учет питомцев, пород, расписание столов и мастеров, автонапоминания владельцам о повторной стрижке.</p>
-            </a>
-            <a class="mt-about-card" href="/repair">
-              <h3><span class="mt-overview-hook">Ремонт техники →</span></h3>
-              <p>Сервисные центры: заказ-наряды с актами дефектовки, склад деталей, зарплаты инженеров и печать гарантийных талонов.</p>
-            </a>
-            <a class="mt-about-card mt-about-card--cta" href="#beta">
-              <h3><span class="mt-overview-hook">Другие сферы →</span></h3>
-              <p>Гибкая настройка этапов работ, статусов заказов, склада и расчета зарплат под специфику любого сервисного бизнеса.</p>
-            </a>
+        <section class="company-sectors">
+          <h2>Для кого мы создаём Молнию</h2>
+          <div>
+            <a href="/auto">Автобизнес<span aria-hidden="true">↗</span></a>
+            <a href="/beauty">Красота<span aria-hidden="true">↗</span></a>
+            <a href="/health">Здоровье<span aria-hidden="true">↗</span></a>
+            <a href="/spaces">Аренда пространств<span aria-hidden="true">↗</span></a>
+            <a href="/photostudios">Фотостудии<span aria-hidden="true">↗</span></a>
+            <a href="/cleaning">Клининг<span aria-hidden="true">↗</span></a>
+            <a href="/education">Образование<span aria-hidden="true">↗</span></a>
+            <a href="/pets">Груминг<span aria-hidden="true">↗</span></a>
+            <a href="/repair">Ремонт техники<span aria-hidden="true">↗</span></a>
+            <a href="#beta">Другие сферы<span aria-hidden="true">↗</span></a>
           </div>
         </section>
 
         <!-- SOCIAL NETWORKS -->
-        <section class="mt-section mt-reveal" data-mt-reveal>
+        <section class="company-social">
           <div class="mt-section-head">
-            <h2 class="mt-section-title">Социальные сети и сообщество</h2>
-            <p class="mt-section-sub">Следите за обновлениями продукта, кейсами внедрения и развитием экосистемы Молнии на наших официальных страницах.</p>
+            <h2>Где читать наши новости</h2>
           </div>
           <div class="mt-about-social-grid">
             <a class="mt-about-social-card" href="https://t.me/molniya_tex" target="_blank" rel="noopener">
@@ -19787,12 +19724,12 @@ def build_about_page() -> str:
 
 
         <!-- LEGAL & REQUISITES -->
-        <section class="mt-section mt-reveal" data-mt-reveal>
-          <div class="mt-section-head mt-about-legal-head">
-            <h2 class="mt-section-title">Юридическая информация</h2>
+        <section class="company-legal">
+          <div class="mt-section-head">
+            <h2>Реквизиты компании</h2>
           </div>
           <div class="mt-requisites-card">
-            <table class="mt-requisites-table">
+            <table>
               <tbody>
                 <tr><td>Организация</td><td>ООО «МОЛНИЯ ТЕХ»</td></tr>
                 <tr><td>ИНН / КПП</td><td>7806637461 / 780601001</td></tr>
@@ -19832,7 +19769,7 @@ def build_about_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 """
@@ -19869,7 +19806,7 @@ def build_404_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -19929,7 +19866,7 @@ def build_404_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 """
@@ -19998,7 +19935,7 @@ def build_requisites_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20195,7 +20132,7 @@ def build_requisites_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 """
@@ -20255,7 +20192,7 @@ def build_privacy_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20416,7 +20353,7 @@ def build_privacy_page() -> str:
 
         <section class="mt-privacy-section">
           <h2>5. Заявка на доступ и консультацию</h2>
-          <p>Для обработки заявки на доступ к Молнии и связи с заявителем субъект персональных данных дает согласие на обработку его ПДн посредством проставления галочки при заполнении формы на главной странице или на страницах отраслевых решений сайта.</p>
+          <p>Для обработки заявки на доступ к Молнии и связи с заявителем субъект персональных данных даёт согласие на обработку своих персональных данных, нажимая кнопку отправки заявки. Под кнопкой размещены текст согласия и ссылка на Политику.</p>
 
           <p><strong>В форме необходимо указать следующие персональные данные:</strong></p>
           <ul>
@@ -20425,7 +20362,7 @@ def build_privacy_page() -> str:
             <li>Адрес электронной почты.</li>
           </ul>
 
-          <p>Заявка, отметка о согласии, время её получения и действовавшая редакция Политики сохраняются в базе данных Оператора. Уведомление о заявке также направляется через мессенджер в указанный Оператором канал для обработки заявки и ответа заявителю.</p>
+          <p>Заявка, текст и способ подтверждения согласия, время её получения и действовавшая редакция Политики сохраняются в базе данных Оператора. Уведомление о заявке также направляется через мессенджер в указанный Оператором канал для обработки заявки и ответа заявителю.</p>
           <p>Основанием для обработки персональных данных субъекта ПДн в данном случае является согласие на обработку персональных данных. Согласие на обработку ПДн действует в течение срока использования субъектом ПДн Сайта и услуг Оператора.</p>
 
           <p>Обработка ПДн в указанной цели прекращается в течение 30 дней с момента истечения срока действия согласия на обработку ПДн. Также субъект ПДн вправе отозвать свое согласие на обработку его персональных данных. В таком случае обработка ПДн в указанной цели прекращается в течение 30 дней с момента получения от субъекта ПДн отзыва согласия на обработку персональных данных в свободной форме в соответствии с п. 5 ст. 21 Федерального закона от 27.07.2006 г. № 152-ФЗ «О персональных данных».</p>
@@ -20539,7 +20476,7 @@ def build_privacy_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 """
@@ -20604,7 +20541,7 @@ def build_terms_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=season-26">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
 </head>
 <body>
@@ -20820,7 +20757,7 @@ def build_terms_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=season-26"></script>
+  <script src="/script.js?v=lead-2"></script>
 </body>
 </html>
 """
@@ -20962,7 +20899,7 @@ def build_trainers_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -21302,7 +21239,7 @@ def build_trainers_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -21445,7 +21382,7 @@ def build_martial_arts_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -21785,7 +21722,7 @@ def build_martial_arts_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -21911,7 +21848,7 @@ def build_quests_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -22242,7 +22179,7 @@ def build_quests_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -22368,7 +22305,7 @@ def build_vr_arena_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -22699,7 +22636,7 @@ def build_vr_arena_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -22825,7 +22762,7 @@ def build_karting_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -23156,7 +23093,7 @@ def build_karting_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -23282,7 +23219,7 @@ def build_anticafe_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -23613,7 +23550,7 @@ def build_anticafe_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -23739,7 +23676,7 @@ def build_saunas_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -24070,7 +24007,7 @@ def build_saunas_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -24196,7 +24133,7 @@ def build_glamping_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -24527,7 +24464,7 @@ def build_glamping_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -24668,7 +24605,7 @@ def build_furniture_cleaning_page() -> str:
 
   <link rel="preload" href="/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script src="/metrika.js" defer></script>
   <link rel="stylesheet" href="/economy.css?v=1">
 </head>
@@ -25008,7 +24945,7 @@ def build_furniture_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -25133,7 +25070,7 @@ def build_window_cleaning_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -25464,7 +25401,7 @@ def build_window_cleaning_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -25590,7 +25527,7 @@ def build_pest_control_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -25921,7 +25858,7 @@ def build_pest_control_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -26048,7 +25985,7 @@ def build_videopavilion_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -26380,7 +26317,7 @@ def build_videopavilion_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -26507,7 +26444,7 @@ def build_recording_studio_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -26839,7 +26776,7 @@ def build_recording_studio_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
@@ -26966,7 +26903,7 @@ def build_equipment_rental_page() -> str:
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=sector-27">
+  <link rel="stylesheet" href="/styles.css?v=footer-1">
   <script type="application/ld+json">
 {json_ld_str}
   </script>
@@ -27298,7 +27235,7 @@ def build_equipment_rental_page() -> str:
 
   </div>
 
-  <script src="/script.js?v=lead-1"></script>
+  <script src="/script.js?v=lead-2"></script>
   <script src="/economy.js?v=sector-1"></script>
 </body>
 </html>
